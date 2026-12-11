@@ -1,0 +1,10 @@
+[
+  {"no": 7, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "round", "tier": "Оч", "status": "open"},
+  {"no": 1, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "round", "tier": "Оч", "status": "open"},
+  {"no": 2, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "lighter", "tier": "Оч", "status": "open"},
+  {"no": 3, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "round", "tier": "Оч", "status": "open"},
+  {"no": 6, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "lighter", "tier": "Оч", "status": "open"},
+  {"no": 8, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "square", "tier": "Оч", "status": "open"},
+  {"no": 9, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "square", "tier": "Оч", "status": "open"},
+  {"no": 10, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "square", "tier": "Оч", "status": "open"}
+]
