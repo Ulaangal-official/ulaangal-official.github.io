@@ -160,6 +160,11 @@ transform:translateY(16px) scale(.98);transition:transform .45s cubic-bezier(.2,
 .kick{font-size:11px;letter-spacing:.34em;color:var(--red);text-transform:uppercase}
 .card h2{font-family:"Cormorant",serif;font-style:italic;font-weight:500;font-size:40px;line-height:1.05;letter-spacing:0;margin:10px 0 12px}
 .card p{font-family:"Cormorant",serif;font-style:italic;font-size:20px;line-height:1.35;letter-spacing:0;color:#d9ccbd;margin-bottom:10px}
+.card .pstory{border-left:1px solid var(--crimson);padding:2px 0 2px 14px;margin:0 0 16px}
+.card .pstory p{margin:0 0 6px}
+.card .pstory .mn p{font-family:"Cormorant",serif;font-style:italic;font-weight:500;font-size:19px;line-height:1.25;color:var(--ink)}
+.card .pstory .en{margin-top:10px}
+.card .pstory .en p{font-family:"Cormorant",serif;font-style:italic;font-weight:500;font-size:15px;line-height:1.25;color:var(--muted);margin-bottom:3px}
 .card .pnote{font-family:"Cormorant",serif;font-style:italic;font-weight:500;font-size:21px;line-height:1.2;color:var(--red);margin:-4px 0 12px}
 .card .kick{font-family:"Oswald";font-style:normal;font-size:11px;letter-spacing:.34em;color:var(--red);margin:0}
 .card .fine{font-family:"Oswald";font-style:normal;font-size:12px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;line-height:1.7}
@@ -288,6 +293,7 @@ body.haspv main{padding-bottom:calc(max(10px,env(safe-area-inset-bottom)) + 92px
     <p class="kick" id="p-no"></p>
     <h2 id="p-h"></h2>
     <p class="pnote" id="p-note"></p>
+    <div class="pstory" id="p-story" hidden><div class="mn"></div><div class="en" lang="en"></div></div>
     <div class="pfit" id="p-fit" hidden></div>
     <p>Нэг л ширхэг. Дахин хийгдэхгүй.</p>
     <div class="prow"><span class="fine" id="p-tier"></span><strong id="p-price"></strong></div>
@@ -352,7 +358,7 @@ const FITS = {
   square:  { t: "Том дөрвөлжин уруулын будаг багтана", s: "YSL, Dior", i: '<rect x="11" y="18" width="18" height="19"/><path d="M14 18v-8l12-4v12"/>' },
 };
 const fitSvg = k => `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">${FITS[k].i}</svg>`;
-const PRODUCTS = [{"no": 7, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "round", "tier": "Оч", "status": "open"}, {"no": 1, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "round", "tier": "Оч", "status": "open"}, {"no": 2, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "lighter", "tier": "Оч", "status": "open"}, {"no": 3, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "round", "tier": "Оч", "status": "open"}, {"no": 6, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "lighter", "tier": "Оч", "status": "open"}, {"no": 8, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "square", "tier": "Оч", "status": "open"}, {"no": 9, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "square", "tier": "Оч", "status": "open"}, {"no": 10, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "square", "tier": "Оч", "status": "open"}];
+const PRODUCTS = [{"no": 1, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "round", "tier": "Оч", "status": "open"}, {"no": 4, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "round", "tier": "Оч", "status": "open"}, {"no": 6, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "square", "tier": "Оч", "status": "open"}, {"no": 5, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "square", "tier": "Оч", "status": "open"}, {"no": 2, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "square", "tier": "Оч", "status": "open"}, {"no": 19, "name": "Хар мустанг", "note": "Сүр жавхаагаа өөртөө нэм.", "fit": "lighter", "img": "assets/img/case-black-mustang.webp", "tier": "Оч", "status": "open", "reveal": true, "story": {"mn": ["Хар морь хэзээд толгойгоо өндөр барьдаг.", "Зэрлэг. Зоригтой. Хийморьлог.", "Үүнээс сэдэвлэн бүтээсэн Хар мустанг танд эр зориг, хийморь, өөртөө итгэх итгэлийг өгнө гэж найдаж байна.", "Ганц л хийгдсэн."], "en": ["A black horse always holds its head high.", "Wild. Brave. Full of spirit.", "Black Mustang was made from that feeling. I hope it gives you courage, spirit and faith in yourself.", "Only one was made."]}}];
 /* Test buttons on the page for you. Set to false before the site goes public. */
 const PREVIEW = false;
 const HIDDEN = () => 25;           // burnt silhouettes shown before launch
@@ -435,6 +441,7 @@ function buildRings() {
 const ITEM_R = 35.5; // % of disc
 let ring = [], winIdx = -1;
 let ringOpen = false;  // true once the ring holds the real pieces (not the 25 silhouettes)
+const TEASED = i => !isOpen ? PRODUCTS.find(p => p.reveal && p.no === i + 1) : null;  // pieces shown before launch
 function buildItems() {
   const box = $("#items"); box.innerHTML = ""; ring = []; winIdx = -1;
   ringOpen = isOpen;
@@ -446,15 +453,15 @@ function buildItems() {
   $("#groovei").setAttribute("r", (355 - band / 2).toFixed(0)); $("#groovee").setAttribute("r", (355 + band / 2).toFixed(0));
   const lift = ITEM_R / (iw / .72) * 100;          // translateY in % of the item's own height
   for (let i = 0; i < n; i++) {
-    const p = isOpen ? PRODUCTS[i] : null;
+    const p = isOpen ? PRODUCTS[i] : null, tp = TEASED(i);
     const b = document.createElement("button");
-    b.className = "item" + (isOpen ? (p.status === "sold" ? " sold" : "") : " ghost");
+    b.className = "item" + (isOpen ? (p.status === "sold" ? " sold" : "") : tp ? " teased" : " ghost");
     b.style.setProperty("--d", (-(i * 0.37) % 2.6).toFixed(2) + "s");
-    b.innerHTML = `<img src="${isOpen ? p.img : `assets/img/shade/${pad(i + 1)}.webp`}" alt="" draggable="false">`;
+    b.innerHTML = `<img src="${isOpen ? p.img : tp ? tp.img : `assets/img/shade/${pad(i + 1)}.webp`}" alt="" draggable="false">`;
     b.dataset.i = i;
     b.setAttribute("aria-label", isOpen
       ? `№${pad(p.no)} ${p.name}, ${p.tier} ${TIERS[p.tier]}${p.status === "sold" ? ", авсан" : ""}`
-      : `№${pad(i + 1)}, нууц. 12.20-нд нээгдэнэ`);
+      : tp ? `№${pad(tp.no)} ${tp.name}, ${tp.tier} ${TIERS[tp.tier]}. 12.20-нд нээгдэнэ` : `№${pad(i + 1)}, нууц. 12.20-нд нээгдэнэ`);
     b.addEventListener("click", e => { if (e.detail === 0) tapItem(i); }); // keyboard
     b.addEventListener("pointerenter", () => hold = true);
     b.addEventListener("pointerleave", () => hold = false);
@@ -488,6 +495,7 @@ function sellPiece(i) {
 function tapItem(i) {
   if (ringOpen) return openProduct(PRODUCTS[i]);
   if (isOpen) return;
+  const tp = TEASED(i); if (tp) return openProduct(tp);
   sfx.tick(); showWin(i, true);
 }
 function showWin(i, pin) {
@@ -496,7 +504,8 @@ function showWin(i, pin) {
     const p = PRODUCTS[i];
     w.innerHTML = p.status === "sold" ? `№${pad(p.no)} · <b>${p.name}</b> · <em>АВСАН</em>`
       : `№${pad(p.no)} · <b>${p.name}</b> · <em>${TIERS[p.tier]}</em>`;
-  } else w.innerHTML = `№${pad(i + 1)} · <b>НУУЦ</b> · <em>${EARLY ? "19:00" : "12.20 · 20:00"}</em>`;
+  } else if (TEASED(i)) { const tp = TEASED(i); w.innerHTML = `№${pad(tp.no)} · <b>${tp.name}</b> · <em>${EARLY ? "19:00" : "12.20 · 20:00"}</em>`; }
+  else w.innerHTML = `№${pad(i + 1)} · <b>НУУЦ</b> · <em>${EARLY ? "19:00" : "12.20 · 20:00"}</em>`;
 }
 /* the piece passing 12 o'clock grows into the window */
 function placeItems(rot) {
@@ -554,6 +563,7 @@ function ignitionLaunch() {
 /* ---------- physics: script turns clockwise, products the other way ---------- */
 const BASE = reduce ? 0 : 7;           // deg per second, idle drift
 let hold = false, angle = 0, vel = BASE, heat = 0, dragging = false, dragMoved = false, lastA = 0, lastT = 0, ignited = false, blaze = 0;
+{ const t = !isOpen && PRODUCTS.find(p => p.reveal); if (t) angle = ((t.no - 1) / HIDDEN() * 360) / 1.15; }  // start with the revealed piece at the top
 const disc = $("#disc"), rings = $("#rings"), items = $("#items"), core = $("#core"), logo = $("#logo");
 /* crimson -> ember -> orange -> gold -> white-hot */
 const RAMP = [[0,163,13,13],[.3,214,32,10],[.55,255,106,18],[.78,255,190,60],[1,255,246,214]];
@@ -1002,6 +1012,9 @@ function openProduct(p) {
   $("#p-no").textContent = "№ " + String(p.no).padStart(2, "0") + (p.status === "sold" ? " · АВСАН" : " · ЦОР ГАНЦ");
   $("#p-h").textContent = p.name;
   $("#p-note").textContent = p.note || ""; $("#p-note").hidden = !p.note;
+  const ps = $("#p-story"), st = p.story || {};
+  for (const k of ["mn", "en"]) { const box = ps.querySelector("." + k); box.replaceChildren(...(st[k] || []).map(t => { const e = document.createElement("p"); e.textContent = t; return e; })); }
+  ps.hidden = !(st.mn && st.mn.length);
   const pf = $("#p-fit"); pf.hidden = !FITS[p.fit];
   if (FITS[p.fit]) pf.innerHTML = `${fitSvg(p.fit)}<span><b>${FITS[p.fit].t}</b><small>${FITS[p.fit].s} · таг нь дээрээсээ цухуйна</small></span>`;
   $("#p-tier").textContent = p.tier.toUpperCase() + " ЦУВРАЛ";
@@ -1010,6 +1023,7 @@ function openProduct(p) {
   $(".pimg").classList.toggle("sold", p.status === "sold"); $(".prow").classList.toggle("sold", p.status === "sold");
   $("#p-custom").hidden = p.status !== "sold";
   if (p.status === "sold") { c.textContent = "ӨӨР ХҮНИЙ ГАЛ БОЛСОН"; c.setAttribute("aria-disabled", "true"); }
+  else if (!isOpen) { c.textContent = "DM «ГАЛ» · 1 ЦАГИЙН ӨМНӨ ХОЛБООС"; c.removeAttribute("aria-disabled"); }
   else { c.textContent = "DM-ЭЭР АВАХ"; c.removeAttribute("aria-disabled"); }
   openSheet("#prodSheet");
 }
