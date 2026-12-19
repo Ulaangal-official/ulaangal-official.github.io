@@ -342,9 +342,19 @@ body.haspv main{padding-bottom:calc(max(10px,env(safe-area-inset-bottom)) + 92px
   .pnav{width:46px;height:46px;margin-top:-23px}
 }
 @media (prefers-reduced-motion:reduce){#prodSheet .pimg,#prodSheet .card{transition:opacity .3s;transform:none}.pimg.swap img{animation:none}}
+
+/* ===== deep space: the page is the sky, the wheel is the roof overhead ===== */
+#space{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;background:#030104}
+html,body{background:#030104}
+@keyframes arrive{from{transform:scale(.18);opacity:0}35%{opacity:1}to{transform:none;opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.stagewrap{animation:arrive 3.2s cubic-bezier(.12,.82,.22,1) both}
+.head,.side,header{animation:rise 1.4s cubic-bezier(.2,.8,.2,1) 2.2s both}
+@media (prefers-reduced-motion:reduce){.stagewrap,.head,.side,header{animation:none}}
 </style>
 </head>
 <body>
+<canvas id="space" aria-hidden="true"></canvas>
 <canvas id="embers" aria-hidden="true"></canvas>
 <div id="heatwash" aria-hidden="true"></div>
 <div class="flash" id="flash" aria-hidden="true"></div>
@@ -1209,6 +1219,7 @@ function frame(now) {
   disc.setAttribute("aria-valuenow", Math.round(heat * 100));
   sfx.update(Math.abs(vel), heat, blaze, dt);
   if (!reduce && speed > 120 && Math.random() < speed / 900) spawn(1 + Math.floor(heat * 4));
+  space.draw(dt, now, Math.abs(vel), !!frame.st);
   drawEmbers(dt);
   requestAnimationFrame(frame);
 }
@@ -1290,6 +1301,114 @@ async function syncProducts(first) {
   } catch (e) { /* offline or blocked: keep the built-in list */ }
 }
 
+
+/* ---------- deep space: flying up through the galaxy toward the roof ---------- */
+const space = (() => {
+  const c = $("#space"), g = c.getContext("2d");
+  let W = 0, H = 0, D = 1, stars = [], neb = [], far = null, vp = { x: 0, y: 0 }, vpT = 0, travel = 0;
+  let warp = reduce ? 0 : 1;
+  const COL = [[157,180,255],[175,195,255],[205,216,255],[246,246,255],[255,246,236],[255,226,190],[255,200,140]];
+  const WEIGHT = [.04,.08,.16,.3,.22,.13,.07];
+  const pick = () => { let r = Math.random(); for (let i = 0; i < 7; i++) { r -= WEIGHT[i]; if (r <= 0) return i; } return 3; };
+  const sprites = COL.map(([r, gg, b]) => {          // a soft star with a hot core, one per colour
+    const s = document.createElement("canvas"); s.width = s.height = 64; const x = s.getContext("2d");
+    const gr = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+    gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(.08, `rgba(${r},${gg},${b},.95)`);
+    gr.addColorStop(.25, `rgba(${r},${gg},${b},.28)`); gr.addColorStop(1, `rgba(${r},${gg},${b},0)`);
+    x.fillStyle = gr; x.fillRect(0, 0, 64, 64); return s;
+  });
+  function star(z) {
+    const a = Math.random() * Math.PI * 2, r = .03 + Math.sqrt(Math.random()) * 1.7;
+    return { x: Math.cos(a) * r, y: Math.sin(a) * r, z: z === undefined ? .05 + Math.random() * .95 : z, m: .35 + Math.pow(Math.random(), 4) * 2.6,
+             c: pick(), tw: Math.random() * 6.3, ts: 1.5 + Math.random() * 3, px: null, py: null };
+  }
+  /* value noise for the nebula clouds */
+  function noiseField(n, seed) {
+    let sd = seed; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+    const grid = []; for (let i = 0; i < 4; i++) { const k = 4 << i, a = new Float32Array((k + 1) * (k + 1)); for (let j = 0; j < a.length; j++) a[j] = rnd(); grid.push([k, a]); }
+    const out = new Float32Array(n * n);
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+      let v = 0, amp = .55, tot = 0;
+      for (const [k, a] of grid) {
+        const fx = x / n * k, fy = y / n * k, ix = fx | 0, iy = fy | 0, tx = fx - ix, ty = fy - iy;
+        const sx = tx * tx * (3 - 2 * tx), sy = ty * ty * (3 - 2 * ty), w = k + 1;
+        const v0 = a[iy * w + ix] + (a[iy * w + ix + 1] - a[iy * w + ix]) * sx, v1 = a[(iy + 1) * w + ix] + (a[(iy + 1) * w + ix + 1] - a[(iy + 1) * w + ix]) * sx;
+        v += (v0 + (v1 - v0) * sy) * amp; tot += amp; amp *= .55;
+      }
+      out[y * n + x] = v / tot;
+    }
+    return out;
+  }
+  function cloud(seed, tint) {
+    const n = 192, d = noiseField(n, seed), dust = noiseField(n, seed * 7 + 3);
+    const cv = document.createElement("canvas"); cv.width = cv.height = n; const x = cv.getContext("2d"), im = x.createImageData(n, n);
+    for (let i = 0; i < n * n; i++) {
+      const px = i % n / n - .5, py = (i / n | 0) / n - .5, fall = Math.max(0, 1 - Math.hypot(px, py) * 2.1);
+      let v = Math.max(0, d[i] - .42) * 2.4 * fall; v *= 1 - Math.max(0, dust[i] - .52) * 2.6; v = Math.max(0, Math.min(1, v));
+      const hot = v * v;
+      im.data[i * 4] = tint[0] + (255 - tint[0]) * hot * .6; im.data[i * 4 + 1] = tint[1] + (220 - tint[1]) * hot * .5; im.data[i * 4 + 2] = tint[2] + (200 - tint[2]) * hot * .4;
+      im.data[i * 4 + 3] = v * 255;
+    }
+    x.putImageData(im, 0, 0); return cv;
+  }
+  function farField() {             // the distant, unmoving sky: a dusting of faint stars and a milky band
+    const f = document.createElement("canvas"); f.width = W; f.height = H; const x = f.getContext("2d");
+    const n = Math.round(W * H / 900);
+    for (let i = 0; i < n; i++) {
+      const band = Math.random() < .55, t = Math.random();
+      let px = Math.random() * W, py = Math.random() * H;
+      if (band) { px = t * W; py = H * .78 - t * H * .6 + (Math.random() + Math.random() - 1) * H * .12; }
+      const [r, gg, b] = COL[pick()];
+      x.fillStyle = `rgba(${r},${gg},${b},${.15 + Math.random() * .45})`; x.fillRect(px, py, D * (Math.random() < .9 ? .8 : 1.6), D * (Math.random() < .9 ? .8 : 1.6));
+    }
+    return f;
+  }
+  function size() {
+    D = Math.min(1.5, devicePixelRatio || 1); W = c.width = Math.round(innerWidth * D); H = c.height = Math.round(innerHeight * D);
+    const want = Math.round(Math.min(1400, 380 + innerWidth * innerHeight / 1100));
+    while (stars.length < want) stars.push(star()); stars.length = want;
+    if (!neb.length) neb = [cloud(11, [120, 14, 24]), cloud(29, [70, 20, 90]), cloud(53, [150, 40, 20])].map((cv, i) => ({ cv, p: i / 3, r: Math.random() * 6.3, rs: (i - 1) * .012 }));
+    far = farField(); vpT = 0;
+  }
+  function draw(dt, now, spin, staged) {
+    if (!W) return;
+    if ((vpT -= dt) <= 0) { const r = disc.getBoundingClientRect(); vp.x = (r.left + r.width / 2) * D; vp.y = (r.top + r.height / 2) * D; vpT = .5; }
+    warp *= Math.exp(-dt * .85);
+    const sp = reduce ? 0 : (.055 + Math.min(1, spin / 900) * .45 + warp * 2.2 + blaze * .9) * (staged ? .45 : 1);
+    travel += sp * dt;
+    g.globalCompositeOperation = "source-over";
+    g.fillStyle = `rgba(3,1,4,${Math.min(1, .55 + (1 - Math.min(1, sp)) * .45)})`; g.fillRect(0, 0, W, H);   // a little trail at speed: motion blur
+    g.globalAlpha = .9; g.drawImage(far, 0, 0); g.globalAlpha = 1;
+    g.globalCompositeOperation = "lighter";
+    const f = Math.max(W, H) * .55;
+    for (const L of neb) {                         // clouds we fly through: each grows past us and fades, then returns from the deep
+      L.p = (L.p + sp * dt * .16) % 1; L.r += L.rs * dt;
+      const sc = .55 * Math.pow(5, L.p), a = Math.sin(L.p * Math.PI) * .55, s = f * 1.6 * sc;
+      g.save(); g.globalAlpha = a; g.translate(vp.x, vp.y); g.rotate(L.r); g.drawImage(L.cv, -s / 2, -s / 2, s, s); g.restore();
+    }
+    const t = now / 1000, streak = Math.min(1, sp * 1.6);
+    g.lineCap = "round";
+    for (let i = 0; i < stars.length; i++) {
+      let st = stars[i];
+      st.z -= sp * dt;
+      if (st.z <= .012) { st = stars[i] = star(1); }
+      const x = vp.x + st.x / st.z * f * .5, y = vp.y + st.y / st.z * f * .5;
+      if (x < -60 || x > W + 60 || y < -60 || y > H + 60) { stars[i] = star(1); continue; }
+      const near = 1 - st.z, tw = .72 + .28 * Math.sin(st.tw + t * st.ts);
+      const sz = (st.m * (.35 + near * near * 2.4)) * D, al = Math.min(1, near * 1.5) * tw;
+      if (streak > .12 && st.px !== null) {
+        const [r, gg, b] = COL[st.c];
+        g.strokeStyle = `rgba(${r},${gg},${b},${(al * .85).toFixed(3)})`; g.lineWidth = Math.max(.6 * D, sz * .45);
+        g.beginPath(); g.moveTo(st.px + (x - st.px) * (1 - streak * 2.5), st.py + (y - st.py) * (1 - streak * 2.5)); g.lineTo(x, y); g.stroke();
+      }
+      const q = sz * 3.2; g.globalAlpha = al; g.drawImage(sprites[st.c], x - q, y - q, q * 2, q * 2); g.globalAlpha = 1;
+      st.px = x; st.py = y;
+    }
+    g.globalCompositeOperation = "source-over";
+  }
+  return { size, draw };
+})();
+
 /* ---------- test buttons ---------- */
 function setPreview(mode) {
   document.querySelectorAll("#pv button").forEach(b => b.setAttribute("aria-pressed", b.dataset.pv === mode));
@@ -1309,9 +1428,9 @@ if (PREVIEW) {
 }
 
 /* ---------- start ---------- */
-addEventListener("resize", () => { drawSpray(); sizeEmbers(); sizeFlames(); sizeFuse(); });
+addEventListener("resize", () => { space.size(); drawSpray(); sizeEmbers(); sizeFlames(); sizeFuse(); });
 Promise.resolve().then(() => {
-  buildRings(); drawSpray(); sizeEmbers(); sizeFlames(); sizeFuse(); buildItems(); setMode(); tickClock();
+  space.size(); buildRings(); drawSpray(); sizeEmbers(); sizeFlames(); sizeFuse(); buildItems(); setMode(); tickClock();
   setInterval(tickClock, 1000); requestAnimationFrame(frame);
   syncProducts(true); setInterval(() => syncProducts(false), 30000);
 });
