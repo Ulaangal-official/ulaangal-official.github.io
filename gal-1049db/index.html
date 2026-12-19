@@ -329,7 +329,7 @@ body.haspv main{padding-bottom:calc(max(10px,env(safe-area-inset-bottom)) + 92px
 .pnav:hover{color:var(--ink);background:rgba(255,255,255,.05)}
 .pnav.prev{left:12px}.pnav.next{right:12px}
 #prodSheet .card{width:auto;max-height:none;height:100svh;background:linear-gradient(90deg,rgba(8,3,3,0),rgba(8,3,3,.85) 12%);border:0;border-left:1px solid var(--line);
-  padding:clamp(28px,9svh,96px) 36px 32px;display:flex;flex-direction:column;justify-content:center;transform:translateX(24px);opacity:0;
+  padding:clamp(56px,9svh,96px) 36px 32px;display:flex;flex-direction:column;justify-content:safe center;overflow-y:auto;transform:translateX(24px);opacity:0;
   transition:transform .9s cubic-bezier(.2,.8,.2,1) .35s,opacity .7s ease .35s}
 #prodSheet.open .card{transform:none;opacity:1}
 #prodSheet .card h2{font-size:clamp(44px,4.4vw,64px)}
