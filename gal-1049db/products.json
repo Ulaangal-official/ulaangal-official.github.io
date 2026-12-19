@@ -13,5 +13,6 @@
   {"no": 12, "name": "Шар үнэг", "note": "Ухаанаараа ялна.", "fit": "lighter", "img": "assets/img/case-yfox.webp", "tier": "Гал", "status": "open"},
   {"no": 13, "name": "Чоно", "note": "Сүргээ хэзээ ч орхихгүй.", "fit": "round", "img": "assets/img/case-wolf.webp", "tier": "Дөл", "status": "open"},
   {"no": 14, "name": "Тогоруу", "note": "Өндөрт, ганцаараа.", "fit": "round", "img": "assets/img/case-crane.webp", "tier": "Дөл", "status": "open"},
+  {"no": 15, "name": "Шилүүс", "note": "Харанхуйд ч тод харна.", "fit": "gloss", "img": "assets/img/case-lynx.webp", "tier": "Дөл", "status": "open"},
   {"no": 19, "name": "Хар мустанг", "note": "Сүр жавхаагаа өөртөө нэм.", "fit": "lighter", "img": "assets/img/case-mustang.webp", "tier": "Оч", "status": "open", "reveal": true, "story": {"mn": ["Хар морь хэзээд толгойгоо өндөр барьдаг.", "Зэрлэг. Зоригтой. Хийморьлог.", "Үүнээс сэдэвлэн бүтээсэн Хар мустанг танд эр зориг, хийморь, өөртөө итгэх итгэлийг өгнө гэж найдаж байна.", "Ганц л хийгдсэн."], "en": ["A black horse always holds its head high.", "Wild. Brave. Full of spirit.", "Black Mustang was made from that feeling. I hope it gives you courage, spirit and faith in yourself.", "Only one was made."]}}
 ]

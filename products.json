@@ -13,5 +13,6 @@
   {"no": 12, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "lighter", "tier": "Оч", "status": "open"},
   {"no": 13, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "round", "tier": "Оч", "status": "open"},
   {"no": 14, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "round", "tier": "Оч", "status": "open"},
+  {"no": 15, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "gloss", "tier": "Оч", "status": "open"},
   {"no": 19, "name": "Хар мустанг", "note": "Сүр жавхаагаа өөртөө нэм.", "fit": "lighter", "img": "assets/img/case-mustang.webp", "tier": "Оч", "status": "open", "reveal": true, "story": {"mn": ["Хар морь хэзээд толгойгоо өндөр барьдаг.", "Зэрлэг. Зоригтой. Хийморьлог.", "Үүнээс сэдэвлэн бүтээсэн Хар мустанг танд эр зориг, хийморь, өөртөө итгэх итгэлийг өгнө гэж найдаж байна.", "Ганц л хийгдсэн."], "en": ["A black horse always holds its head high.", "Wild. Brave. Full of spirit.", "Black Mustang was made from that feeling. I hope it gives you courage, spirit and faith in yourself.", "Only one was made."]}}
 ]
