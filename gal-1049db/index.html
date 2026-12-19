@@ -351,6 +351,20 @@ html,body{background:#030104}
 .stagewrap{animation:arrive 3.2s cubic-bezier(.12,.82,.22,1) both}
 .head,.side,header{animation:rise 1.4s cubic-bezier(.2,.8,.2,1) 2.2s both}
 @media (prefers-reduced-motion:reduce){.stagewrap,.head,.side,header{animation:none}}
+
+/* tier filter: three fires, from a spark to the full blaze */
+.cats{display:flex;justify-content:center;gap:2px;margin:0 0 10px}
+.cats button{position:relative;display:flex;flex-direction:column;align-items:center;min-width:74px;min-height:48px;padding:6px 10px 8px;color:var(--muted);transition:color .3s}
+.cats b{font-family:"Cormorant",serif;font-style:italic;font-weight:500;font-size:22px;line-height:1;letter-spacing:0}
+.cats small{font-size:10px;letter-spacing:.14em;margin-top:4px;opacity:.75}
+.cats button::after{content:"";position:absolute;left:50%;bottom:0;width:0;height:2px;background:var(--red);box-shadow:0 0 10px var(--red),0 0 2px #ffb08a;transform:translateX(-50%);transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.cats button[aria-pressed="true"]{color:var(--ink)}
+.cats button[aria-pressed="true"]::after{width:28px}
+.cats button:hover{color:var(--ink)}
+.cats button:focus-visible{outline:1px solid var(--red);outline-offset:2px}
+.cats[hidden]{display:none}
+@media (min-width:1200px){.cats{justify-content:flex-end}}
+.item.hid{opacity:0!important;pointer-events:none;transition:opacity .45s ease}
 </style>
 </head>
 <body>
@@ -412,6 +426,12 @@ html,body{background:#030104}
   </div>
 
   <aside class="side">
+    <div class="cats" id="cats" role="group" aria-label="Цувралаар шүүх">
+      <button data-cat="" aria-pressed="true"><b>Бүгд</b><small id="cat-all"></small></button>
+      <button data-cat="Оч" aria-pressed="false"><b>Оч</b><small>49,000₮</small></button>
+      <button data-cat="Дөл" aria-pressed="false"><b>Дөл</b><small>69,000₮</small></button>
+      <button data-cat="Гал" aria-pressed="false"><b>Гал</b><small>99,000₮</small></button>
+    </div>
     <div class="hint"><span id="hinttext">Дискийг эргүүл. Гал гарга.</span><span class="meter" aria-hidden="true"><i id="meter"></i></span></div>
   </aside>
 </main>
@@ -638,6 +658,25 @@ function buildItems() {
     ring.push({ el: b, a: i / n * 360, lift });
   }
   if (isOpen) $("#left").textContent = PRODUCTS.filter(p => p.status !== "sold").length;
+  $("#cats").hidden = !isOpen; $("#cat-all").textContent = PRODUCTS.length + " ширхэг";
+  applyFilter(true);
+}
+/* ---------- tier filter ---------- */
+let cat = "";
+function applyFilter(instant) {
+  const vis = ring.map((it, i) => !cat || !ringOpen || (PRODUCTS[i] && PRODUCTS[i].tier === cat));
+  const m = vis.filter(Boolean).length || 1; let k = 0;
+  ring.forEach((it, i) => {
+    it.hide = !vis[i]; it.el.classList.toggle("hid", it.hide); it.el.tabIndex = it.hide ? -1 : 0;
+    if (!it.hide) { it.at = k++ / m * 360; if (instant || it.a === undefined) it.a = it.at; }
+  });
+  if (winIdx >= 0 && ring[winIdx] && ring[winIdx].hide) { armed = false; seekIdx = -1; }
+}
+function setCat(c) {
+  cat = c; sfx.tick(); touched();
+  document.querySelectorAll("#cats button").forEach(b => b.setAttribute("aria-pressed", b.dataset.cat === c));
+  armed = false; seekIdx = -1; vel += 260;          // the wheel turns to deal the chosen pieces round
+  applyFilter(false);
 }
 function addFlame(el, rise) {
   if (el.querySelector(".sf")) return;
@@ -672,7 +711,7 @@ function openFull(i) {
 function stepFull(dir) {
   const n = ring.length; if (!n) return;
   let j = fullIdx;
-  for (let k = 0; k < n; k++) { j = (j + dir + n) % n; if (ringOpen ? PRODUCTS[j] : TEASED(j)) break; }
+  for (let k = 0; k < n; k++) { j = (j + dir + n) % n; if ((ringOpen ? PRODUCTS[j] : TEASED(j)) && !ring[j].hide) break; }
   if (j === fullIdx) return;
   const pi = $(".pimg"); pi.classList.remove("swap"); void pi.offsetWidth; pi.classList.add("swap");
   seekIdx = j; openFull(j);
@@ -708,12 +747,14 @@ function placeItems(rot) {
   swing();
   const n = ring.length, W = Math.max(16, 360 / n * 1.6), K = .18, sp = Math.min(1, Math.abs(vel) / 400);
   let best = 1e9, bi = 0;
-  for (let i = 0; i < n; i++) { const d = Math.abs(((((ring[i].a + rot) % 360) + 540) % 360) - 180); if (d < best) { best = d; bi0 = i; } } best = 1e9;
+  for (let i = 0; i < n; i++) { const it = ring[i];      // pieces glide to their new places when the filter changes
+    if (it.at !== undefined && it.a !== it.at) { let dd = ((it.at - it.a) % 360 + 540) % 360 - 180; it.a = Math.abs(dd) < .05 ? it.at : it.a + dd * .08; } }
+  for (let i = 0; i < n; i++) { if (ring[i].hide) continue; const d = Math.abs(((((ring[i].a + rot) % 360) + 540) % 360) - 180); if (d < best) { best = d; bi0 = i; } } best = 1e9;
   for (let i = 0; i < n; i++) {
     const it = ring[i], th = it.a + rot;
     let d = ((th % 360) + 540) % 360 - 180;
     const f0 = Math.max(0, 1 - Math.abs(d) / W), f = f0 * f0 * (3 - 2 * f0), sc = 1 + K * f * f;
-    if (Math.abs(d) < best) { best = Math.abs(d); bi = i; }
+    if (!it.hide && Math.abs(d) < best) { best = Math.abs(d); bi = i; }
     // upright: go round the track, then turn back so every piece stands straight
     it.el.style.transform = `rotate(${th.toFixed(2)}deg) translateY(-${(it.lift * (1 - f * f * .08)).toFixed(1)}%) rotate(${(-th).toFixed(2)}deg) scale(${sc.toFixed(3)}) translateZ(calc(var(--disc) * .075)) rotateX(calc(var(--tilt) * -1))`;
     it.dS = d;
@@ -1249,6 +1290,7 @@ document.querySelectorAll(".sheet").forEach(s => {
   s.addEventListener("click", e => { if (e.target === s || e.target.closest("[data-close]")) closeSheets(); });
 });
 addEventListener("keydown", e => { if (e.key === "Escape") closeSheets(); });
+$("#cats").addEventListener("click", e => { const b = e.target.closest("[data-cat]"); if (b && b.dataset.cat !== cat) setCat(b.dataset.cat); });
 $("#p-prev").addEventListener("click", () => stepFull(-1));
 $("#p-next").addEventListener("click", () => stepFull(1));
 addEventListener("keydown", e => { if (!$("#prodSheet").classList.contains("open")) return;
