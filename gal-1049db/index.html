@@ -363,6 +363,11 @@ html,body{background:#030104}
 .cats button:hover{color:var(--ink)}
 .cats button:focus-visible{outline:1px solid var(--red);outline-offset:2px}
 .cats[hidden]{display:none}
+.cats.kinds{margin-top:-6px}
+.cats.kinds button{min-height:40px;padding-top:4px}
+.cats.kinds b{font-size:18px}
+.cats button[aria-disabled="true"]{opacity:.28;pointer-events:none}
+@media (max-height:700px){.cats{margin-bottom:4px}.cats button{min-height:42px;padding:4px 8px 6px}.cats b{font-size:19px}.cats.kinds b{font-size:16px}}
 @media (min-width:1200px){.cats{justify-content:flex-end}}
 .item.hid{opacity:0!important;pointer-events:none;transition:opacity .45s ease}
 </style>
@@ -431,6 +436,11 @@ html,body{background:#030104}
       <button data-cat="Оч" aria-pressed="false"><b>Оч</b><small>49,000₮</small></button>
       <button data-cat="Дөл" aria-pressed="false"><b>Дөл</b><small>69,000₮</small></button>
       <button data-cat="Гал" aria-pressed="false"><b>Гал</b><small>99,000₮</small></button>
+    </div>
+    <div class="cats kinds" id="kinds" role="group" aria-label="Юу багтахаар нь шүүх">
+      <button data-kind="lip" aria-pressed="false"><b>Будаг</b><small>Dior · YSL</small></button>
+      <button data-kind="gloss" aria-pressed="false"><b>Гялгар</b><small>Lip gloss</small></button>
+      <button data-kind="lighter" aria-pressed="false"><b>Асаагуур</b><small>Lighter</small></button>
     </div>
     <div class="hint"><span id="hinttext">Дискийг эргүүл. Гал гарга.</span><span class="meter" aria-hidden="true"><i id="meter"></i></span></div>
   </aside>
@@ -658,13 +668,22 @@ function buildItems() {
     ring.push({ el: b, a: i / n * 360, lift });
   }
   if (isOpen) $("#left").textContent = PRODUCTS.filter(p => p.status !== "sold").length;
-  $("#cats").hidden = !isOpen; $("#cat-all").textContent = PRODUCTS.length + " ширхэг";
+  $("#cats").hidden = $("#kinds").hidden = !isOpen; $("#cat-all").textContent = PRODUCTS.length + " ширхэг";
   applyFilter(true);
 }
 /* ---------- tier filter ---------- */
-let cat = "";
+let cat = "", kind = "";
+const KINDS = { lip: ["round", "square"], gloss: ["gloss"], lighter: ["lighter"] };
+const fits = (p, c, k) => p && (!c || p.tier === c) && (!k || KINDS[k].includes(p.fit));
+function chips() {   // grey out any choice that would leave the wheel empty
+  document.querySelectorAll("#cats [data-cat]").forEach(b => { const c = b.dataset.cat;
+    b.setAttribute("aria-pressed", c === cat); b.setAttribute("aria-disabled", !PRODUCTS.some(p => fits(p, c, kind))); });
+  document.querySelectorAll("#kinds [data-kind]").forEach(b => { const k = b.dataset.kind;
+    b.setAttribute("aria-pressed", k === kind); b.setAttribute("aria-disabled", !PRODUCTS.some(p => fits(p, cat, k))); });
+}
 function applyFilter(instant) {
-  const vis = ring.map((it, i) => !cat || !ringOpen || (PRODUCTS[i] && PRODUCTS[i].tier === cat));
+  chips();
+  const vis = ring.map((it, i) => !ringOpen || fits(PRODUCTS[i], cat, kind));
   const m = vis.filter(Boolean).length || 1; let k = 0;
   ring.forEach((it, i) => {
     it.hide = !vis[i]; it.el.classList.toggle("hid", it.hide); it.el.tabIndex = it.hide ? -1 : 0;
@@ -672,9 +691,8 @@ function applyFilter(instant) {
   });
   if (winIdx >= 0 && ring[winIdx] && ring[winIdx].hide) { armed = false; seekIdx = -1; }
 }
-function setCat(c) {
-  cat = c; sfx.tick(); touched();
-  document.querySelectorAll("#cats button").forEach(b => b.setAttribute("aria-pressed", b.dataset.cat === c));
+function setCat(c, k) {
+  cat = c; kind = k; sfx.tick(); touched();
   armed = false; seekIdx = -1; vel += 260;          // the wheel turns to deal the chosen pieces round
   applyFilter(false);
 }
@@ -1290,7 +1308,9 @@ document.querySelectorAll(".sheet").forEach(s => {
   s.addEventListener("click", e => { if (e.target === s || e.target.closest("[data-close]")) closeSheets(); });
 });
 addEventListener("keydown", e => { if (e.key === "Escape") closeSheets(); });
-$("#cats").addEventListener("click", e => { const b = e.target.closest("[data-cat]"); if (b && b.dataset.cat !== cat) setCat(b.dataset.cat); });
+$("#cats").addEventListener("click", e => { const b = e.target.closest("[data-cat]"); if (!b) return;
+  if (b.dataset.cat === "") { if (cat || kind) setCat("", ""); } else if (b.dataset.cat !== cat) setCat(b.dataset.cat, kind); });
+$("#kinds").addEventListener("click", e => { const b = e.target.closest("[data-kind]"); if (b) setCat(cat, b.dataset.kind === kind ? "" : b.dataset.kind); });
 $("#p-prev").addEventListener("click", () => stepFull(-1));
 $("#p-next").addEventListener("click", () => stepFull(1));
 addEventListener("keydown", e => { if (!$("#prodSheet").classList.contains("open")) return;
