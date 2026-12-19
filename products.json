@@ -1,8 +1,17 @@
 [
   {"no": 1, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "round", "tier": "Оч", "status": "open"},
+  {"no": 2, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "round", "tier": "Оч", "status": "open"},
+  {"no": 3, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "round", "tier": "Оч", "status": "open"},
   {"no": 4, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "round", "tier": "Оч", "status": "open"},
-  {"no": 6, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "square", "tier": "Оч", "status": "open"},
   {"no": 5, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "square", "tier": "Оч", "status": "open"},
+  {"no": 6, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "square", "tier": "Оч", "status": "open"},
   {"no": 7, "name": "Луу", "note": "Луу эзнээ хүлээж байна.", "fit": "square", "img": "assets/img/case-luu.webp", "tier": "Гал", "status": "open", "reveal": true, "story": {"mn": ["Агуу гайхамшигт луунаас сэдэвлэсэн.", "Гал, дулаан мэдрэмжийг хайж байгаа хүнд.", "7 бол аз, Долоон бурхан.", "Ганц л хийгдсэн."], "en": ["Made from the great dragon.", "For the one who looks for fire and warmth.", "7 is luck, the seven stars.", "Only one was made."]}},
-  {"no": 19, "name": "Хар мустанг", "note": "Сүр жавхаагаа өөртөө нэм.", "fit": "lighter", "img": "assets/img/case-black-mustang.webp", "tier": "Оч", "status": "open", "reveal": true, "story": {"mn": ["Хар морь хэзээд толгойгоо өндөр барьдаг.", "Зэрлэг. Зоригтой. Хийморьлог.", "Үүнээс сэдэвлэн бүтээсэн Хар мустанг танд эр зориг, хийморь, өөртөө итгэх итгэлийг өгнө гэж найдаж байна.", "Ганц л хийгдсэн."], "en": ["A black horse always holds its head high.", "Wild. Brave. Full of spirit.", "Black Mustang was made from that feeling. I hope it gives you courage, spirit and faith in yourself.", "Only one was made."]}}
+  {"no": 8, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "lighter", "tier": "Оч", "status": "open"},
+  {"no": 9, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "gloss", "tier": "Оч", "status": "open"},
+  {"no": 10, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "gloss", "tier": "Оч", "status": "open"},
+  {"no": 11, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "lighter", "tier": "Оч", "status": "open"},
+  {"no": 12, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "lighter", "tier": "Оч", "status": "open"},
+  {"no": 13, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "round", "tier": "Оч", "status": "open"},
+  {"no": 14, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "round", "tier": "Оч", "status": "open"},
+  {"no": 19, "name": "Хар мустанг", "note": "Сүр жавхаагаа өөртөө нэм.", "fit": "lighter", "img": "assets/img/case-mustang.webp", "tier": "Оч", "status": "open", "reveal": true, "story": {"mn": ["Хар морь хэзээд толгойгоо өндөр барьдаг.", "Зэрлэг. Зоригтой. Хийморьлог.", "Үүнээс сэдэвлэн бүтээсэн Хар мустанг танд эр зориг, хийморь, өөртөө итгэх итгэлийг өгнө гэж найдаж байна.", "Ганц л хийгдсэн."], "en": ["A black horse always holds its head high.", "Wild. Brave. Full of spirit.", "Black Mustang was made from that feeling. I hope it gives you courage, spirit and faith in yourself.", "Only one was made."]}}
 ]

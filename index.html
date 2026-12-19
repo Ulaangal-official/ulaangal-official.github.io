@@ -31,7 +31,9 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 animation:grain 1s steps(4) infinite}
 @keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-1%,3%)}}
 
-#embers{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+#embers{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;opacity:.45;filter:blur(.6px)}
+/* vignette: depth, quiet edges */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:3;background:radial-gradient(120% 90% at 50% 52%,transparent 45%,rgba(0,0,0,.55) 80%,rgba(0,0,0,.85))}
 #heatwash{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:0;
 background:radial-gradient(60% 55% at 50% 50%,rgba(200,18,15,.55),rgba(120,8,6,.15) 60%,transparent 80%);mix-blend-mode:screen}
 
@@ -50,7 +52,7 @@ padding:max(14px,env(safe-area-inset-top)) 18px 0;font-size:13px;text-transform:
 
 /* stage */
 main{position:relative;z-index:2;height:100svh;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;
-padding:calc(max(14px,env(safe-area-inset-top)) + 58px) 16px calc(max(10px,env(safe-area-inset-bottom)) + 44px)}
+padding:calc(max(14px,env(safe-area-inset-top)) + 58px) 4px calc(max(10px,env(safe-area-inset-bottom)) + 44px)}
 .head{text-align:center}
 .quote{font-family:"Cormorant",serif;font-style:italic;font-weight:500;font-size:clamp(22px,3.4vw,34px);letter-spacing:0;line-height:1.1}
 .count{display:flex;gap:clamp(10px,2.4vw,26px);justify-content:center;margin-top:8px}
@@ -61,7 +63,7 @@ padding:calc(max(14px,env(safe-area-inset-top)) + 58px) 16px calc(max(10px,env(s
 .status b{color:var(--ink);font-weight:500}
 
 .stagewrap{position:relative;display:grid;grid-template-rows:minmax(0,1fr);justify-items:center;width:100%;height:100%;min-height:0}
-.discbox{container-type:size;position:relative;display:grid;place-items:center;width:100%;height:100%;min-height:0;--disc:min(100cqw,100cqh - 64px,760px)}
+.discbox{container-type:size;position:relative;display:grid;place-items:center;width:100%;height:100%;min-height:0;--disc:min(100cqw,100cqh - 10px,1000px)}
 #flames{position:absolute;left:50%;top:50%;width:calc(var(--disc) * 1.7);height:calc(var(--disc) * 1.7);transform:translate(-50%,-50%);pointer-events:none;z-index:0}
 #disc{z-index:1}
 .blaze #disc{animation:shake .5s linear 3}
@@ -85,8 +87,11 @@ background:radial-gradient(circle at 50% 60%,#1c0a08,#050202 70%);box-shadow:0 0
 #items{will-change:transform}
 #groove{pointer-events:none}
 .item{position:absolute;left:50%;top:50%;width:var(--iw);aspect-ratio:.72;margin:calc(var(--iw) / -1.44) 0 0 calc(var(--iw) / -2);display:grid;place-items:center;border-radius:4px;will-change:transform}
-.item img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 10px rgba(200,18,15,.4)) drop-shadow(0 4px 8px rgba(0,0,0,.8)) brightness(1.15);transition:filter .9s ease}
-.item.ghost img{filter:brightness(0) drop-shadow(0 0 1px #ff8a2a) drop-shadow(0 0 1.5px #ff6a00) drop-shadow(0 0 7px rgba(200,18,15,.8));animation:smoulder 2.6s ease-in-out infinite;animation-delay:var(--d)}
+.item img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 24px rgba(0,0,0,.85)) brightness(1.08);transition:filter .9s ease}
+.item{transition:filter .5s ease,opacity .5s ease}
+.item.far{filter:blur(var(--fb,1.6px));opacity:.55}
+.item.near{filter:none;opacity:1}
+.item.ghost img{filter:brightness(0) drop-shadow(0 0 .6px rgba(241,232,216,.35)) drop-shadow(0 6px 10px rgba(0,0,0,.9));opacity:.85}
 @keyframes smoulder{50%{filter:brightness(0) drop-shadow(0 0 1px #c84a10) drop-shadow(0 0 1px #a83008) drop-shadow(0 0 3px rgba(200,18,15,.45))}}
 .item.ghost.out img{animation:flareout .9s ease-in forwards}
 @keyframes flareout{35%{filter:brightness(2.4) sepia(1) saturate(6) hue-rotate(-20deg) drop-shadow(0 0 12px #ff6a00);opacity:1}100%{filter:brightness(3) blur(4px);opacity:0;transform:translateY(-30%) scale(.5)}}
@@ -127,15 +132,15 @@ background:url(assets/img/flame.png) center/contain no-repeat;-webkit-filter:dro
 .guide{position:absolute;inset:0;z-index:6;pointer-events:none;opacity:0;transition:opacity .6s}
 .guide.show{opacity:1}
 .guide svg{position:absolute;inset:0;width:100%;height:100%}
-.garc{fill:none;stroke:#ff6a1a;stroke-width:7;stroke-linecap:round;stroke-dasharray:820;stroke-dashoffset:820;filter:drop-shadow(0 0 10px #e74d02)}
+.garc{fill:none;stroke:rgba(241,232,216,.7);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:820;stroke-dashoffset:820}
 .guide.show .garc{animation:garc 2.2s cubic-bezier(.5,0,.3,1) infinite}
 @keyframes garc{0%{stroke-dashoffset:820;opacity:1}55%{stroke-dashoffset:0;opacity:1}85%,100%{stroke-dashoffset:0;opacity:0}}
-.ghead{fill:#ff6a1a;opacity:0}
+.ghead{fill:rgba(241,232,216,.8);opacity:0}
 .guide.show .ghead{animation:ghead 2.2s linear infinite}
 @keyframes ghead{0%,50%{opacity:0}56%,82%{opacity:1}92%,100%{opacity:0}}
-.gdot{fill:#fff3e8;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 18px #ff6a00)}
+.gdot{fill:#f1e8d8}
 .gtxt{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);white-space:nowrap;text-align:center;padding:10px 20px 12px;
-background:rgba(10,6,6,.86);border:1px solid rgba(200,18,15,.7);box-shadow:0 0 30px rgba(200,18,15,.35)}
+background:rgba(10,6,6,.72);border:1px solid rgba(241,232,216,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .gtxt b{display:block;font-weight:500;font-size:max(16px,calc(var(--disc) * .052));letter-spacing:.16em;color:#fff3e8;line-height:1.1}
 .gtxt span{display:block;font-family:"Cormorant",serif;font-style:italic;font-size:max(17px,calc(var(--disc) * .05));letter-spacing:0;color:var(--red);margin-top:2px}
 .guide.show .gtxt{animation:gpulse 2.2s ease-in-out infinite}
@@ -356,9 +361,10 @@ const FITS = {
   lighter: { t: "Том асаагуур багтана", s: "BIC Maxi хэмжээтэй", i: '<rect x="13" y="10" width="14" height="27" rx="3"/><path d="M15 10V5h10v5M19 3v2"/>' },
   round:   { t: "Дугуй уруулын будаг багтана", s: "Энгийн хэмжээтэй", i: '<rect x="14" y="19" width="12" height="18" rx="1"/><path d="M16 19v-8l8-5v13"/>' },
   square:  { t: "Том дөрвөлжин уруулын будаг багтана", s: "YSL", i: '<rect x="11" y="18" width="18" height="19"/><path d="M14 18v-8l12-4v12"/>' },
+  gloss:   { t: "Уруулын гялгар багтана", s: "Энгийн хэмжээтэй", i: '<rect x="15" y="17" width="10" height="20" rx="2"/><rect x="16" y="5" width="8" height="12" rx="4"/>' },
 };
 const fitSvg = k => `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">${FITS[k].i}</svg>`;
-const PRODUCTS = [{"no": 1, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "round", "tier": "Оч", "status": "open"}, {"no": 4, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "round", "tier": "Оч", "status": "open"}, {"no": 6, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "square", "tier": "Оч", "status": "open"}, {"no": 5, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "square", "tier": "Оч", "status": "open"}, {"no": 7, "name": "Луу", "note": "Луу эзнээ хүлээж байна.", "fit": "square", "img": "assets/img/case-luu.webp", "tier": "Гал", "status": "open", "reveal": true, "story": {"mn": ["Агуу гайхамшигт луунаас сэдэвлэсэн.", "Гал, дулаан мэдрэмжийг хайж байгаа хүнд.", "7 бол аз, Долоон бурхан.", "Ганц л хийгдсэн."], "en": ["Made from the great dragon.", "For the one who looks for fire and warmth.", "7 is luck, the seven stars.", "Only one was made."]}}, {"no": 19, "name": "Хар мустанг", "note": "Сүр жавхаагаа өөртөө нэм.", "fit": "lighter", "img": "assets/img/case-black-mustang.webp", "tier": "Оч", "status": "open", "reveal": true, "story": {"mn": ["Хар морь хэзээд толгойгоо өндөр барьдаг.", "Зэрлэг. Зоригтой. Хийморьлог.", "Үүнээс сэдэвлэн бүтээсэн Хар мустанг танд эр зориг, хийморь, өөртөө итгэх итгэлийг өгнө гэж найдаж байна.", "Ганц л хийгдсэн."], "en": ["A black horse always holds its head high.", "Wild. Brave. Full of spirit.", "Black Mustang was made from that feeling. I hope it gives you courage, spirit and faith in yourself.", "Only one was made."]}}];
+const PRODUCTS = [{"no": 1, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "round", "tier": "Оч", "status": "open"}, {"no": 2, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "round", "tier": "Оч", "status": "open"}, {"no": 3, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "round", "tier": "Оч", "status": "open"}, {"no": 4, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "round", "tier": "Оч", "status": "open"}, {"no": 5, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "square", "tier": "Оч", "status": "open"}, {"no": 6, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "square", "tier": "Оч", "status": "open"}, {"no": 7, "name": "Луу", "note": "Луу эзнээ хүлээж байна.", "fit": "square", "img": "assets/img/case-luu.webp", "tier": "Гал", "status": "open", "reveal": true, "story": {"mn": ["Агуу гайхамшигт луунаас сэдэвлэсэн.", "Гал, дулаан мэдрэмжийг хайж байгаа хүнд.", "7 бол аз, Долоон бурхан.", "Ганц л хийгдсэн."], "en": ["Made from the great dragon.", "For the one who looks for fire and warmth.", "7 is luck, the seven stars.", "Only one was made."]}}, {"no": 8, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "lighter", "tier": "Оч", "status": "open"}, {"no": 9, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "gloss", "tier": "Оч", "status": "open"}, {"no": 10, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "gloss", "tier": "Оч", "status": "open"}, {"no": 11, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "lighter", "tier": "Оч", "status": "open"}, {"no": 12, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "lighter", "tier": "Оч", "status": "open"}, {"no": 13, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "round", "tier": "Оч", "status": "open"}, {"no": 14, "name": "Нууц", "img": "assets/img/shade/01.webp", "fit": "round", "tier": "Оч", "status": "open"}, {"no": 19, "name": "Хар мустанг", "note": "Сүр жавхаагаа өөртөө нэм.", "fit": "lighter", "img": "assets/img/case-mustang.webp", "tier": "Оч", "status": "open", "reveal": true, "story": {"mn": ["Хар морь хэзээд толгойгоо өндөр барьдаг.", "Зэрлэг. Зоригтой. Хийморьлог.", "Үүнээс сэдэвлэн бүтээсэн Хар мустанг танд эр зориг, хийморь, өөртөө итгэх итгэлийг өгнө гэж найдаж байна.", "Ганц л хийгдсэн."], "en": ["A black horse always holds its head high.", "Wild. Brave. Full of spirit.", "Black Mustang was made from that feeling. I hope it gives you courage, spirit and faith in yourself.", "Only one was made."]}}];
 /* Test buttons on the page for you. Set to false before the site goes public. */
 const PREVIEW = false;
 const HIDDEN = () => 25;           // burnt silhouettes shown before launch
@@ -446,7 +452,7 @@ function buildItems() {
   const box = $("#items"); box.innerHTML = ""; ring = []; winIdx = -1;
   ringOpen = isOpen;
   const n = isOpen ? PRODUCTS.length : HIDDEN();
-  const iw = Math.min(12, 2 * Math.PI * ITEM_R / n * .78);
+  const iw = Math.min(isOpen ? 14 : 12, 2 * Math.PI * ITEM_R / n * .78);
   box.style.setProperty("--iw", iw + "%");
   const band = iw / .72 * 10 * 1.08;                // dark track the pieces sit in (viewBox units)
   $("#groovec").setAttribute("stroke-width", band.toFixed(0));
@@ -510,16 +516,17 @@ function showWin(i, pin) {
 /* the piece passing 12 o'clock grows into the window */
 function placeItems(rot) {
   if (!ring.length) return;
-  const n = ring.length, W = Math.max(14, 360 / n * 1.2), K = isOpen ? .55 : .8;
+  const n = ring.length, W = Math.max(16, 360 / n * 1.6), K = isOpen ? 1.9 : 2.8, sp = Math.min(1, Math.abs(vel) / 400);
   let best = 1e9, bi = 0;
   for (let i = 0; i < n; i++) {
     const it = ring[i], th = it.a + rot;
     let d = ((th % 360) + 540) % 360 - 180;
-    const f = Math.max(0, 1 - Math.abs(d) / W), sc = 1 + K * f * f;
+    const f0 = Math.max(0, 1 - Math.abs(d) / W), f = f0 * f0 * (3 - 2 * f0), sc = 1 + K * f * f;
     if (Math.abs(d) < best) { best = Math.abs(d); bi = i; }
     // upright: go round the track, then turn back so every piece stands straight
-    it.el.style.transform = `rotate(${th.toFixed(2)}deg) translateY(-${(it.lift * (1 - f * f * .1)).toFixed(1)}%) rotate(${(-th).toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+    it.el.style.transform = `rotate(${th.toFixed(2)}deg) translateY(-${(it.lift * (1 - f * f * .42)).toFixed(1)}%) rotate(${(-th).toFixed(2)}deg) scale(${sc.toFixed(3)})`;
     it.el.style.zIndex = Math.round(f * 10);
+    const far = f < .15; if (far !== it.far) { it.far = far; it.el.classList.toggle("far", far); }
   }
   if (bi !== winIdx) { const moved = winIdx >= 0; winIdx = bi; showWin(bi);
     if (moved && (dragging || Math.abs(vel) > 25)) { sfx.click(true); if (dragging && navigator.vibrate) navigator.vibrate(6); } }
@@ -949,6 +956,7 @@ function frame(now) {
   }
   drawFlames(dt, .12 + heat * .7 + blaze * 1.3);
   rings.style.transform = `rotate(${angle}deg)`;
+  { const b = Math.min(3, speed / 160); if (Math.abs(b - (frame.mb || 0)) > .2) { frame.mb = b; $("#items").style.setProperty("--fb", (1.6 + b).toFixed(1) + "px"); rings.style.filter = b > .3 ? `blur(${(b * .5).toFixed(1)}px)` : ""; } }
   { // the logo: a living flame that heats, burns away and is forged again
     const t = now / 1000, m = reduce ? 0 : 1, E = Math.min(1, heat * 1.05 + blaze);
     const idle = m * (.08 + .06 * Math.sin(t * 1.3) + .03 * Math.sin(t * 3.1));
@@ -975,7 +983,6 @@ function frame(now) {
   disc.setAttribute("aria-valuenow", Math.round(heat * 100));
   sfx.update(Math.abs(vel), heat, blaze, dt);
   if (!reduce && speed > 120 && Math.random() < speed / 900) spawn(1 + Math.floor(heat * 4));
-  if (!reduce && Math.random() < .04) spawn(1);
   drawEmbers(dt);
   requestAnimationFrame(frame);
 }
