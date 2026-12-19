@@ -643,6 +643,7 @@ function sellPiece(i) {
 }
 /* tapping a piece on the wheel rolls it round into the light; tapping the lit piece opens it full screen */
 function tapItem(i) {
+  armed = true;
   if (frame.st && i === winIdx) return openFull(i);
   sfx.tick(); touched(); seekIdx = i;
 }
@@ -761,11 +762,17 @@ function onWheel(e) {
   const dx = e.clientX - (r.left + r.width / 2), dy = (e.clientY - (r.top + r.height / 2)) / k;
   return Math.hypot(dx, dy) <= R0 * 1.02;
 }
-let seekIdx = -1, fullIdx = -1;
+let seekIdx = -1, fullIdx = -1, armed = false;   // armed: the visitor has picked on the wheel, so a piece may be spotlit
 let downItem = null;
+/* a click beside the wheel puts the spotlight away: back to the full view, the wheel rolling on its own */
+addEventListener("pointerdown", e => {
+  if (!armed || e.target.closest(".sheet, button, a, nav") || (e.target.closest("#disc") && onWheel(e))) return;
+  armed = false; seekIdx = -1;
+});
 disc.addEventListener("pointerdown", e => {
   const onStage = e.target.closest("#stage.on");
-  if (!onStage && !onWheel(e)) { downItem = null; return; }      // outside the wheel: nothing happens
+  if (!onStage && !onWheel(e)) { downItem = null; return; }      // outside the wheel: nothing happens here
+  armed = true;
   centerAngle.k = tiltCos();
   const it = e.target.closest(".item");
   downItem = onStage ? { i: +onStage.dataset.i, stage: true } : it ? { i: +it.dataset.i } : null;
@@ -791,6 +798,7 @@ const end = e => {
 disc.addEventListener("pointerup", end); disc.addEventListener("pointercancel", end);
 disc.addEventListener("keydown", e => {
   if (e.key.startsWith("Arrow")) touched();
+  if (e.key.startsWith("Arrow")) armed = true;
   if (e.key === "ArrowRight" || e.key === "ArrowUp") { vel += 120; e.preventDefault(); }
   if (e.key === "ArrowLeft" || e.key === "ArrowDown") { vel -= 120; e.preventDefault(); }
 });
@@ -1141,7 +1149,8 @@ function frame(now) {
     if (sk !== null && sk !== undefined) {                                   // rolling a tapped piece into the light
       vel += ((sk / 1.15) * 70 - vel * 15) * dt;
       if (Math.abs(sk) < 1.2 && Math.abs(vel) < 6) seekIdx = -1;
-    } else if (Math.abs(vel) > 140) vel -= vel * Math.min(1, dt * 1.5);      // free spin, slowing
+    } else if (!armed) vel += (BASE - vel) * Math.min(1, dt * 1.2);          // untouched: the whole wheel rolls slowly, nothing spotlit
+    else if (Math.abs(vel) > 140) vel -= vel * Math.min(1, dt * 1.5);      // free spin, slowing
     else vel += ((nearD / 1.15) * 70 - vel * 15) * dt;                       // detent: settles exactly on a piece
     angle += vel * dt;
   }
@@ -1151,7 +1160,7 @@ function frame(now) {
     const moving = dragging || Math.abs(vel) > 40;
     frame.rest = still ? (frame.rest || 0) + dt : 0;
     let on = frame.st;
-    if (moving) on = false; else if (frame.rest > .45) on = true;
+    if (moving || !armed) on = false; else if (frame.rest > .45) on = true;
     if (on !== frame.st || (on && winIdx !== frame.si)) { frame.st = on; frame.si = winIdx; stageShow(on ? winIdx : -1); }
     document.body.classList.toggle("spin", Math.abs(vel) > 60 || dragging); }
   const speed = Math.abs(vel);
