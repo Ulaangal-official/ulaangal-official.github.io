@@ -353,6 +353,14 @@ main{touch-action:none}
 
 /* next-drop pieces: black silhouette with the flame */
 .item.nextd img,#stage.nextd img{filter:brightness(0) drop-shadow(0 0 1px rgba(239,230,214,.65)) drop-shadow(0 0 14px rgba(163,13,14,.45))}
+
+/* copy the piece number and name for the DM */
+.pcopy{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;margin-top:16px;padding:14px 16px;border:1px dashed rgba(239,230,214,.35);background:rgba(239,230,214,.03);text-align:left}
+.pcopy[hidden]{display:none}
+.pcopy span{font-size:18px;letter-spacing:.06em;color:var(--ink)}
+.pcopy b{font-weight:500;font-size:11px;letter-spacing:.24em;color:var(--red);white-space:nowrap}
+.pcopy:hover{border-color:var(--red)}
+.pcopy + .btn{margin-top:10px}
 </style>
 </head>
 <body>
@@ -435,6 +443,7 @@ main{touch-action:none}
     <dl class="pspec" id="p-spec" hidden></dl>
     <p>Нэг л ширхэг. Дахин хийгдэхгүй.</p>
     <div class="prow"><span class="fine" id="p-tier"></span><strong id="p-price"></strong></div>
+    <button type="button" class="pcopy" id="p-copy"><span id="p-copyt"></span><b id="p-copyb">ХУУЛАХ</b></button>
     <a class="btn" id="p-cta" href="https://ig.me/m/ulaangal.official_" target="_blank" rel="noopener">DM-ЭЭР АВАХ</a>
     <div id="p-custom" hidden>
       <p style="margin-top:14px">Энэ гал дахин хийгдэхгүй. Харин чамд зориулж шинийг хийж болно.</p>
@@ -1237,7 +1246,14 @@ function fillSizes() {
     return PRODUCTS.some(p => [].concat(p.fit).includes(k) && p.status !== "sold") ? `<li>${fitSvg(k)}<span><b>${FITS[k].t}</b><small>${FITS[k].s}</small></span></li>` : "";
   }).join("");
 }
-let pImgs = [], pIdx = 0, pX = null;
+let pImgs = [], pIdx = 0, pX = null, pMsg = "";
+async function copyMsg() {
+  try { await navigator.clipboard.writeText(pMsg); }
+  catch (_) { const t = document.createElement("textarea"); t.value = pMsg; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); } catch (_) {} t.remove(); }
+  $("#p-copyb").textContent = "ХУУЛЛАА · DM-д ПАСТ ХИЙ";
+}
+$("#p-copy").addEventListener("click", copyMsg);
+$("#p-cta").addEventListener("click", () => { if (pMsg) copyMsg(); });
 function showP(k) {
   pIdx = (k + pImgs.length) % pImgs.length; $("#p-img").src = pImgs[pIdx];
   $("#p-thumbs").querySelectorAll("button").forEach((x, j) => x.toggleAttribute("aria-current", j === pIdx));
@@ -1275,6 +1291,9 @@ function openProduct(p) {
   else if (p.status === "sold") { c.textContent = "ӨӨР ХҮНИЙ ГАЛ БОЛСОН"; c.setAttribute("aria-disabled", "true"); }
   else if (!isOpen) { c.textContent = "DM «ГАЛ» · 1 ЦАГИЙН ӨМНӨ ХОЛБООС"; c.removeAttribute("aria-disabled"); }
   else { c.textContent = "DM-ЭЭР АВАХ"; c.removeAttribute("aria-disabled"); }
+  const num = "№" + String(p.no).padStart(2, "0") + " " + p.name;
+  pMsg = p.next_at ? `Сайн байна уу. ${num}-г дараагийн галд урьдчилж захиалъя.` : `Сайн байна уу. ${num} (${TIERS[p.tier]}) авъя.`;
+  $("#p-copyt").textContent = num; $("#p-copyb").textContent = "ХУУЛАХ"; $("#p-copy").hidden = p.status === "sold";
   openSheet("#prodSheet");
 }
 
