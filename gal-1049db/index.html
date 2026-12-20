@@ -468,8 +468,7 @@ html.intro #core{opacity:0}
     </div>
     <div class="cats kinds" id="kinds" role="group" aria-label="Юу багтахаар нь шүүх">
       <button data-kind="lip" aria-pressed="false"><b>Будаг</b><small>Dior · YSL</small></button>
-      <button data-kind="gloss" aria-pressed="false"><b>Гялгар</b><small>Lip gloss</small></button>
-      <button data-kind="lighter" aria-pressed="false"><b>Асаагуур</b><small>Lighter</small></button>
+      <button data-kind="lighter" aria-pressed="false"><b>Асаагуур · Гялгар</b><small>Lighter · Lip gloss</small></button>
     </div>
     <div class="hint"><span id="hinttext">Дискийг эргүүл. Гал гарга.</span><span class="meter" aria-hidden="true"><i id="meter"></i></span></div>
   </aside>
@@ -555,10 +554,10 @@ const TIERS = { "Оч": "49,000₮", "Дөл": "69,000₮", "Гал": "99,000₮
    The page checks it every 30 seconds; a piece that turns "sold" burns away live.
    This list is only the fallback if that file can't be read. */
 const FITS = {
-  lighter: { t: "Том асаагуур багтана", s: "BIC Maxi хэмжээтэй", i: '<rect x="13" y="10" width="14" height="27" rx="3"/><path d="M15 10V5h10v5M19 3v2"/>' },
+  lighter: { t: "Асаагуур эсвэл уруулын гялгар багтана", s: "BIC Maxi · Lip gloss", i: '<rect x="13" y="10" width="14" height="27" rx="3"/><path d="M15 10V5h10v5M19 3v2"/>' },
   round:   { t: "Дугуй уруулын будаг багтана", s: "Энгийн хэмжээтэй", i: '<rect x="14" y="19" width="12" height="18" rx="1"/><path d="M16 19v-8l8-5v13"/>' },
   square:  { t: "Том дөрвөлжин уруулын будаг багтана", s: "YSL", i: '<rect x="11" y="18" width="18" height="19"/><path d="M14 18v-8l12-4v12"/>' },
-  gloss:   { t: "Уруулын гялгар багтана", s: "Энгийн хэмжээтэй", i: '<rect x="15" y="17" width="10" height="20" rx="2"/><rect x="16" y="5" width="8" height="12" rx="4"/>' },
+  gloss:   { t: "Уруулын гялгар эсвэл асаагуур багтана", s: "Lip gloss · BIC Maxi", i: '<rect x="15" y="17" width="10" height="20" rx="2"/><rect x="16" y="5" width="8" height="12" rx="4"/>' },
 };
 const fitSvg = k => `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">${FITS[k].i}</svg>`;
 const PRODUCTS = [
@@ -702,7 +701,7 @@ function buildItems() {
 }
 /* ---------- tier filter ---------- */
 let cat = "", kind = "";
-const KINDS = { lip: ["round", "square"], gloss: ["gloss"], lighter: ["lighter"] };
+const KINDS = { lip: ["round", "square"], lighter: ["lighter", "gloss"] };   // a lighter and a gloss take the same size case
 const fits = (p, c, k) => p && (!c || p.tier === c) && (!k || KINDS[k].includes(p.fit));
 function chips() {   // grey out any choice that would leave the wheel empty
   document.querySelectorAll("#cats [data-cat]").forEach(b => { const c = b.dataset.cat;
