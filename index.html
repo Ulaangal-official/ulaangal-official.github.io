@@ -360,6 +360,22 @@ main{touch-action:none}
 .pcopy b{font-weight:500;font-size:11px;letter-spacing:.24em;color:var(--red);white-space:nowrap}
 .pcopy:hover{border-color:var(--red)}
 .pcopy + .btn{margin-top:10px}
+
+/* spotlight: a soft cone of light from one point above; edges fade, it fades out as it falls, and pools on the floor */
+#stage::before{content:"";position:absolute;left:-70%;right:-70%;top:-52%;bottom:-10%;z-index:-1;pointer-events:none;
+background:radial-gradient(ellipse 20% 5% at 50% 92%,rgba(255,238,218,.24),transparent 75%),
+conic-gradient(from 157deg at 50% 0%,transparent 0deg,rgba(255,240,222,.08) 10deg,rgba(255,240,222,.22) 20deg,rgba(255,240,222,.27) 23deg,rgba(255,240,222,.22) 26deg,rgba(255,240,222,.08) 36deg,transparent 46deg,transparent 360deg);
+filter:blur(12px);opacity:0;transform-origin:50% 0;transform:scaleY(.2);
+-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 55%,rgba(0,0,0,.35) 85%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 55%,rgba(0,0,0,.35) 85%,transparent 100%)}
+#stage.on::before{animation:spot .9s cubic-bezier(.3,0,.2,1) .05s forwards}
+@keyframes spot{0%{opacity:0;transform:scaleY(.2)}40%{opacity:1}100%{opacity:1;transform:scaleY(1)}}
+/* light on the piece itself: brighter top, falling off downwards, shaped exactly to the piece */
+#stage .sheen::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 90% 70% at 50% 0%,rgba(255,242,228,.42),rgba(255,236,214,.12) 45%,transparent 75%);mix-blend-mode:soft-light;opacity:0}
+#stage.on:not(.ghost):not(.sold):not(.nextd) .sheen::after{animation:onpiece .8s cubic-bezier(.3,0,.2,1) .2s forwards}
+@keyframes onpiece{to{opacity:1}}
+#stage.on:not(.ghost):not(.sold):not(.nextd) img{animation:lit .9s cubic-bezier(.3,0,.2,1) .05s both}
+@keyframes lit{0%,20%{filter:brightness(.3) drop-shadow(0 26px 30px rgba(0,0,0,.95))}100%{filter:brightness(1.06) drop-shadow(0 26px 30px rgba(0,0,0,.95))}}
+@media (prefers-reduced-motion:reduce){#stage.on::before,#stage.on img,#stage.on .sheen::after{animation:none!important}#stage.on::before{opacity:1;transform:none}#stage.on .sheen::after{opacity:1}}
 </style>
 </head>
 <body>
