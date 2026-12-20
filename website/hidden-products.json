@@ -1,0 +1,29 @@
+[
+ {
+  "no": 2,
+  "name": "Говь",
+  "note": "Үдийн нарны элсний өнгө.",
+  "fit": "lighter",
+  "img": "assets/img/case-tan.webp",
+  "tier": "Оч",
+  "status": "open"
+ },
+ {
+  "no": 3,
+  "name": "Нүүрс",
+  "note": "Хар. Гал түүнээс эхэлдэг.",
+  "fit": "round",
+  "img": "assets/img/case-navy.webp",
+  "tier": "Дөл",
+  "status": "open"
+ },
+ {
+  "no": 6,
+  "name": "Хээр",
+  "note": "Хээр морины зүсийн хүрэн.",
+  "fit": "lighter",
+  "img": "assets/img/case-burgundy.webp",
+  "tier": "Дөл",
+  "status": "open"
+ }
+]
