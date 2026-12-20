@@ -360,6 +360,21 @@ main{touch-action:none}
 .pcopy b{font-weight:500;font-size:11px;letter-spacing:.24em;color:var(--red);white-space:nowrap}
 .pcopy:hover{border-color:var(--red)}
 .pcopy + .btn{margin-top:10px}
+
+/* spotlight: when a piece comes to the front, a light switches on above it and falls down onto it */
+#stage::before{content:"";position:absolute;left:-35%;right:-35%;top:-48%;bottom:-8%;z-index:-1;pointer-events:none;
+background:radial-gradient(ellipse 30% 7% at 50% 95%,rgba(255,238,218,.32),transparent 72%),
+linear-gradient(180deg,rgba(255,242,226,.22),rgba(255,236,214,.12) 35%,rgba(255,236,214,.05) 80%,transparent);
+clip-path:polygon(45% 0,55% 0,90% 100%,10% 100%);transform-origin:50% 0;opacity:0;transform:scaleY(0)}
+#stage::after{content:"";position:absolute;left:50%;top:-48%;width:14%;height:3%;margin-left:-7%;z-index:-1;border-radius:50%;pointer-events:none;
+background:radial-gradient(ellipse at 50% 50%,rgba(255,248,236,.9),rgba(255,236,214,0) 70%);opacity:0}
+#stage.on::before{animation:spot 1.2s cubic-bezier(.2,.7,.2,1) .12s forwards}
+#stage.on::after{animation:bulb 1.2s ease-out .12s forwards}
+#stage.on:not(.ghost):not(.sold):not(.nextd) img{animation:lit 1.2s cubic-bezier(.2,.7,.2,1) .12s both}
+@keyframes spot{0%{opacity:0;transform:scaleY(0)}6%{opacity:.7}10%{opacity:.15}16%{opacity:1}100%{opacity:1;transform:scaleY(1)}}
+@keyframes bulb{0%{opacity:0}6%{opacity:1}10%{opacity:.2}16%,100%{opacity:.85}}
+@keyframes lit{0%,30%{filter:brightness(.25) drop-shadow(0 26px 30px rgba(0,0,0,.95))}100%{filter:brightness(1.06) drop-shadow(0 26px 30px rgba(0,0,0,.95))}}
+@media (prefers-reduced-motion:reduce){#stage.on::before,#stage.on::after,#stage.on img{animation:none!important}#stage.on::before{opacity:1;transform:none}#stage.on::after{opacity:.85}}
 </style>
 </head>
 <body>
