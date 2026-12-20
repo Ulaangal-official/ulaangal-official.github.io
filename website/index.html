@@ -341,6 +341,14 @@ main{padding-bottom:calc(max(14px,env(safe-area-inset-bottom)) + 18px)}
 .navb.next{right:max(6px,calc(50% - var(--disc) / 2 - 76px))}
 .discbox{touch-action:pan-y}
 #hinttext{letter-spacing:.18em}
+
+/* card: photo arrows; no spec table */
+.pspec{display:none!important}
+.pimg{touch-action:pan-y}
+.pnav{position:absolute;top:50%;margin-top:-24px;width:48px;height:48px;border-radius:50%;border:1px solid rgba(239,230,214,.28);background:rgba(0,0,0,.6);color:var(--ink);font-size:28px;line-height:1;display:grid;place-items:center;padding-bottom:4px;z-index:2}
+.pnav[hidden]{display:none}
+.pnav.prev{left:10px}.pnav.next{right:10px}
+.pnav:hover,.pnav:focus-visible{border-color:var(--red);background:rgba(163,13,14,.25)}
 </style>
 </head>
 <body>
@@ -413,7 +421,7 @@ main{padding-bottom:calc(max(14px,env(safe-area-inset-bottom)) + 18px)}
 <div class="sheet" id="prodSheet" role="dialog" aria-modal="true" aria-labelledby="p-h">
   <div class="card">
     <button class="x" data-close aria-label="Хаах">×</button>
-    <div class="pimg"><img id="p-img" alt=""></div>
+    <div class="pimg"><img id="p-img" alt=""><button type="button" class="pnav prev" aria-label="Өмнөх зураг">‹</button><button type="button" class="pnav next" aria-label="Дараах зураг">›</button></div>
     <div class="pthumbs" id="p-thumbs" hidden></div>
     <p class="kick" id="p-no"></p>
     <h2 id="p-h"></h2>
@@ -1215,6 +1223,17 @@ function fillSizes() {
     return PRODUCTS.some(p => [].concat(p.fit).includes(k) && p.status !== "sold") ? `<li>${fitSvg(k)}<span><b>${FITS[k].t}</b><small>${FITS[k].s}</small></span></li>` : "";
   }).join("");
 }
+let pImgs = [], pIdx = 0, pX = null;
+function showP(k) {
+  pIdx = (k + pImgs.length) % pImgs.length; $("#p-img").src = pImgs[pIdx];
+  $("#p-thumbs").querySelectorAll("button").forEach((x, j) => x.toggleAttribute("aria-current", j === pIdx));
+  const t = $("#p-thumbs").children[pIdx]; if (t) t.scrollIntoView({ block: "nearest", inline: "nearest" });
+}
+document.querySelector(".pnav.prev").addEventListener("click", () => showP(pIdx - 1));
+document.querySelector(".pnav.next").addEventListener("click", () => showP(pIdx + 1));
+const pimgBox = document.querySelector(".pimg");
+pimgBox.addEventListener("pointerdown", e => { if (!e.target.closest(".pnav")) pX = e.clientX; });
+pimgBox.addEventListener("pointerup", e => { if (pX !== null && Math.abs(e.clientX - pX) > 40) showP(pIdx + (e.clientX < pX ? 1 : -1)); pX = null; });
 function openProduct(p) {
   sfx.tick();
   $("#p-img").src = p.img; $("#p-img").alt = p.name;
@@ -1231,7 +1250,8 @@ function openProduct(p) {
   const th = $("#p-thumbs"), imgs = p.imgs || []; th.hidden = imgs.length < 2;
   th.replaceChildren(...imgs.map((src, i) => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", p.name + " зураг " + (i + 1));
     if (i === 0) b.setAttribute("aria-current", "true"); b.innerHTML = `<img src="${src}" alt="" loading="lazy">`;
-    b.onclick = () => { $("#p-img").src = src; th.querySelectorAll("button").forEach(x => x.removeAttribute("aria-current")); b.setAttribute("aria-current", "true"); }; return b; }));
+    b.onclick = () => showP(i); return b; }));
+  pImgs = imgs.length ? imgs : [p.img]; pIdx = 0; document.querySelectorAll(".pnav").forEach(b => b.hidden = pImgs.length < 2);
   $("#p-tier").textContent = p.tier.toUpperCase() + " ЦУВРАЛ";
   $("#p-price").textContent = TIERS[p.tier];
   const c = $("#p-cta");
