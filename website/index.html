@@ -349,6 +349,9 @@ main{touch-action:none}
 .pnav[hidden]{display:none}
 .pnav.prev{left:10px}.pnav.next{right:10px}
 .pnav:hover,.pnav:focus-visible{border-color:var(--red);background:rgba(163,13,14,.25)}
+
+/* next-drop pieces: black silhouette with the flame */
+.item.nextd img,#stage.nextd img{filter:brightness(0) drop-shadow(0 0 1px rgba(239,230,214,.65)) drop-shadow(0 0 14px rgba(163,13,14,.45))}
 </style>
 </head>
 <body>
@@ -510,15 +513,15 @@ const PRODUCTS = [
   {"no": 14, "name": "Хэрээ", "fit": ["lighter"], "img": "assets/img/case-14-kheree-item1.webp", "imgs": ["assets/img/case-14-kheree-item1.webp", "assets/img/case-14-kheree-back.webp", "assets/img/case-14-kheree-item2.webp"], "tier": "Дөл", "status": "open", "leather": "Үхрийн арьс", "clip": "Мөнгөлөг хавчаар", "studs": "мөнгөлөг хадаас, мөнгөлөг цагираг"},
   {"no": 15, "name": "Галт шувуу", "note": "Өөрийн галаас дахин мандана.", "fit": ["square"], "img": "assets/img/case-15-galtshuvuu-item1.webp", "imgs": ["assets/img/case-15-galtshuvuu-item1.webp", "assets/img/case-15-galtshuvuu-back.webp", "assets/img/case-15-galtshuvuu-item2.webp", "assets/img/case-15-galtshuvuu-detail1.webp"], "tier": "Оч", "status": "open", "leather": "Үхрийн арьс", "clip": "Хар хавчаар", "studs": "хар хадаас, улаан галын шошго", "story": {"mn": ["Галт шувуу хэзээ ч унтардаггүй.", "Ганц л хийгдсэн."], "en": ["The fire bird never goes out.", "Only one was made."]}},
   {"no": 16, "name": "Улаан үнэг", "fit": ["lighter"], "img": "assets/img/case-16-ulaanuneg-item1.webp", "imgs": ["assets/img/case-16-ulaanuneg-item1.webp", "assets/img/case-16-ulaanuneg-item2.webp", "assets/img/case-16-ulaanuneg-item3.webp"], "tier": "Оч", "status": "open", "leather": "Үхрийн арьс", "clip": "Мөнгөлөг хавчаар", "studs": "мөнгөлөг хадаас, Улаан Гал оосор"},
-  {"no": 17, "name": "Хун", "fit": ["gloss"], "img": "assets/img/case-17-khun-item1.webp", "imgs": ["assets/img/case-17-khun-item1.webp"], "tier": "Оч", "status": "open", "leather": "Илгэ", "clip": "Хар хавчаар", "studs": "хар хадаас"},
-  {"no": 18, "name": "Бар", "fit": ["round"], "img": "assets/img/case-18-bars-item1.webp", "imgs": ["assets/img/case-18-bars-item1.webp", "assets/img/case-18-bars-item2.webp"], "tier": "Гал", "status": "open", "leather": "Үхрийн арьс, Хонины арьс", "clip": "Хар хавчаар", "studs": "мөнгөлөг хадаас"},
+  {"no": 17, "name": "Хун", "fit": ["gloss"], "img": "assets/img/case-17-khun-item1.webp", "imgs": ["assets/img/case-17-khun-item1.webp"], "tier": "Оч", "status": "open", "leather": "Илгэ", "clip": "Хар хавчаар", "studs": "хар хадаас", "next_at": 10},
+  {"no": 18, "name": "Бар", "fit": ["round"], "img": "assets/img/case-18-bars-item1.webp", "imgs": ["assets/img/case-18-bars-item1.webp", "assets/img/case-18-bars-item2.webp"], "tier": "Гал", "status": "open", "leather": "Үхрийн арьс, Хонины арьс", "clip": "Хар хавчаар", "studs": "мөнгөлөг хадаас", "next_at": 20},
   {"no": 19, "name": "Зээр", "fit": ["square"], "img": "assets/img/case-19-zeer-item1.webp", "imgs": ["assets/img/case-19-zeer-item1.webp", "assets/img/case-19-zeer-item2.webp"], "tier": "Дөл", "status": "open", "leather": "Хонины арьс", "clip": "Хар хавчаар", "studs": "хар хадаас"},
-  {"no": 20, "name": "Бүргэд", "note": "Алсыг харна.", "fit": ["square"], "img": "assets/img/case-20-burged-item1.webp", "imgs": ["assets/img/case-20-burged-item1.webp", "assets/img/case-20-burged-item2.webp", "assets/img/case-20-burged-detail1.webp"], "tier": "Гал", "status": "open", "leather": "Үхрийн арьс, Хонины арьс", "clip": "Гуулин эргэдэг хавчаар", "studs": "гуулин хадаас, загалмай чимэглэл", "story": {"mn": ["Бүргэд өглөөний анхны гэрлийг хүнээс түрүүлж хардаг.", "Ганцаараа ниснэ. Тэнгэрийг захирна.", "Ганц л хийгдсэн."], "en": ["The eagle sees the first light before anyone.", "Flies alone. Rules the sky.", "Only one was made."]}},
+  {"no": 20, "name": "Бүргэд", "note": "Алсыг харна.", "fit": ["square"], "img": "assets/img/case-20-burged-item1.webp", "imgs": ["assets/img/case-20-burged-item1.webp", "assets/img/case-20-burged-item2.webp", "assets/img/case-20-burged-detail1.webp"], "tier": "Гал", "status": "open", "leather": "Үхрийн арьс, Хонины арьс", "clip": "Гуулин эргэдэг хавчаар", "studs": "гуулин хадаас, загалмай чимэглэл", "story": {"mn": ["Бүргэд өглөөний анхны гэрлийг хүнээс түрүүлж хардаг.", "Ганцаараа ниснэ. Тэнгэрийг захирна.", "Ганц л хийгдсэн."], "en": ["The eagle sees the first light before anyone.", "Flies alone. Rules the sky.", "Only one was made."]}, "next_at": 30},
   {"no": 21, "name": "Тогоруу", "note": "Өндөрт, ганцаараа.", "fit": ["lighter", "gloss"], "img": "assets/img/case-21-togoruu-item1.webp", "imgs": ["assets/img/case-21-togoruu-item1.webp", "assets/img/case-21-togoruu-item2.webp"], "tier": "Оч", "status": "open", "clip": "Мөнгөлөг эргэдэг хавчаар", "studs": "Мөнгөлөг хадаас, мөнгөлөг цагираг"},
   {"no": 22, "name": "Мануул", "note": "Чимээгүй. Ганцаараа. Догшин.", "fit": ["gloss"], "img": "assets/img/case-22-manuul-item1.webp", "imgs": ["assets/img/case-22-manuul-item1.webp", "assets/img/case-22-manuul-item2.webp", "assets/img/case-22-manuul-detail3.webp"], "tier": "Дөл", "status": "open", "clip": "Хар хавчаар", "studs": "Хар хадаас, хар цагираг, Улаан Гал сийлбэр"},
   {"no": 23, "name": "Галт гүрвэл", "note": "Галд түлэгдэхгүй.", "fit": ["gloss"], "img": "assets/img/case-23-galtgurvel-item1.webp", "imgs": ["assets/img/case-23-galtgurvel-item1.webp", "assets/img/case-23-galtgurvel-detail2.webp"], "tier": "Дөл", "status": "open", "clip": "Хар хавчаар", "studs": "Хар хадаас, Улаан Гал сийлбэр", "story": {"mn": ["Галт гүрвэл галын дунд амьдардаг.", "Улаан Гал шиг.", "Ганц л хийгдсэн."], "en": ["The salamander lives in the fire.", "Like Ulaan Gal.", "Only one was made."]}},
-  {"no": 24, "name": "Ууль", "note": "Чимээгүй. Шөнийн эзэн.", "fit": ["round"], "img": "assets/img/case-24-nuurs-1.webp", "imgs": ["assets/img/case-24-nuurs-1.webp", "assets/img/case-24-nuurs-2.webp"], "tier": "Дөл", "status": "open", "clip": "Хар хавчаар", "studs": "Мөнгөлөг хадаас, мөнгөлөг цагираг"},
-  {"no": 25, "name": "Хээр", "note": "Хээр морины зүсийн хүрэн.", "fit": ["lighter"], "img": "assets/img/case-25-kheer-1.webp", "imgs": ["assets/img/case-25-kheer-1.webp", "assets/img/case-25-kheer-2.webp"], "tier": "Дөл", "status": "open", "clip": "Хар хавчаар", "studs": "Мөнгөлөг хадаас, мөнгөлөг цагираг"}
+  {"no": 24, "name": "Ууль", "note": "Чимээгүй. Шөнийн эзэн.", "fit": ["round"], "img": "assets/img/case-24-nuurs-1.webp", "imgs": ["assets/img/case-24-nuurs-1.webp", "assets/img/case-24-nuurs-2.webp"], "tier": "Дөл", "status": "open", "clip": "Хар хавчаар", "studs": "Мөнгөлөг хадаас, мөнгөлөг цагираг", "next_at": 40},
+  {"no": 25, "name": "Хээр", "note": "Хээр морины зүсийн хүрэн.", "fit": ["lighter"], "img": "assets/img/case-25-kheer-1.webp", "imgs": ["assets/img/case-25-kheer-1.webp", "assets/img/case-25-kheer-2.webp"], "tier": "Дөл", "status": "open", "clip": "Хар хавчаар", "studs": "Мөнгөлөг хадаас, мөнгөлөг цагираг", "next_at": 50}
 ];
 /* Test buttons on the page for you. Set to false before the site goes public. */
 const PREVIEW = true;
@@ -631,7 +634,8 @@ function buildItems() {
   for (let i = 0; i < n; i++) {
     const p = isOpen ? PRODUCTS[i] : null, tp = TEASED(i);
     const b = document.createElement("button");
-    b.className = "item" + (isOpen ? (p.status === "sold" ? " sold" : "") : tp ? " teased" : " ghost");
+    const nx = isOpen && NEXTED(p); if (isOpen && p.next_at) p._nx = nx;
+    b.className = "item" + (isOpen ? (p.status === "sold" ? " sold" : nx ? " nextd" : "") : tp ? " teased" : " ghost");
     b.style.setProperty("--d", (-(i * 0.37) % 2.6).toFixed(2) + "s");
     b.innerHTML = `<img src="${isOpen ? p.img : tp ? tp.img : `assets/img/shade/${pad(i + 1)}.webp`}" alt="" draggable="false">`;
     b.dataset.i = i;
@@ -643,12 +647,22 @@ function buildItems() {
     b.addEventListener("pointerleave", () => hold = false);
     b.addEventListener("focus", () => hold = true);
     b.addEventListener("blur", () => hold = false);
-    if (isOpen && p.status === "sold") addFlame(b, false);
+    if (isOpen && (p.status === "sold" || nx)) addFlame(b, false);
     box.appendChild(b);
     ring.push({ el: b, a: i / n * 360, lift });
   }
-  if (isOpen) $("#left").textContent = PRODUCTS.filter(p => p.status !== "sold").length;
+  if (isOpen) $("#left").textContent = PRODUCTS.filter(p => p.status !== "sold" && !p.next_at).length;
 }
+/* pieces for the next drop: at their minute after 20:00 they burn into a black silhouette carrying the flame */
+const NEXTED = p => !!p.next_at && Date.now() >= LAUNCH + p.next_at * 60000;
+function burnNext(i) {
+  const p = PRODUCTS[i], it = ring[i]; if (!p || !it) return;
+  it.el.classList.add("burning"); burns.push({ el: it.el, t0: performance.now() }); sfx.flare();
+  let k = 0; const iv = setInterval(() => { for (let j = 0; j < 3; j++) sparkFrom(it.el); if (++k > 20) clearInterval(iv); }, 100);
+  setTimeout(() => addFlame(it.el, true), 1500);
+  setTimeout(() => { it.el.classList.remove("burning"); it.el.classList.add("nextd"); if (winIdx === i) stageShow(i); }, 2250);
+}
+setInterval(() => { if (!ringOpen) return; PRODUCTS.forEach((p, i) => { if (p.next_at && !p._nx && NEXTED(p)) { p._nx = true; burnNext(i); } }); }, 3000);
 function addFlame(el, rise) {
   if (el.querySelector(".sf")) return;
   const g = document.createElement("span"), f = document.createElement("span");
@@ -664,7 +678,7 @@ function sellPiece(i) {
   setTimeout(() => {
     it.el.classList.remove("burning"); it.el.classList.add("sold");
     it.el.setAttribute("aria-label", `№${pad(p.no)} ${p.name}, авсан`);
-    $("#left").textContent = PRODUCTS.filter(q => q.status !== "sold").length;
+    $("#left").textContent = PRODUCTS.filter(q => q.status !== "sold" && !q.next_at).length;
     if (winIdx === i) showWin(i);
   }, 2250);
 }
@@ -692,7 +706,7 @@ function stageShow(i) {
   if (!it) { st.classList.remove("on"); disc.classList.remove("staged"); return; }
   const src = it.el.querySelector("img").getAttribute("src"), im = st.querySelector("img");
   if (im.getAttribute("src") !== src) { im.setAttribute("src", src); st.style.setProperty("--m", `url("${src}")`); swv += reduce ? 0 : 55; }
-  st.className = "on" + (it.el.classList.contains("ghost") ? " ghost" : "") + (it.el.classList.contains("sold") ? " sold" : "");
+  st.className = "on" + (it.el.classList.contains("ghost") ? " ghost" : "") + (it.el.classList.contains("sold") ? " sold" : "") + (it.el.classList.contains("nextd") ? " nextd" : "");
   st.dataset.i = i; it.el.classList.add("on"); disc.classList.add("staged");
 }
 function swing() {
@@ -1239,7 +1253,7 @@ function openProduct(p) {
   $("#p-img").src = p.img; $("#p-img").alt = p.name;
   $("#p-no").textContent = "№ " + String(p.no).padStart(2, "0") + (p.status === "sold" ? " · АВСАН" : " · ЦОР ГАНЦ");
   $("#p-h").textContent = p.name;
-  $("#p-note").textContent = p.note || ""; $("#p-note").hidden = !p.note;
+  $("#p-note").textContent = p.next_at ? "Энэ хэлбэр дараагийн галд гарна." : p.note || ""; $("#p-note").hidden = !(p.next_at || p.note);
   const ps = $("#p-story"), st = p.story || {};
   for (const k of ["mn", "en"]) { const box = ps.querySelector("." + k); box.replaceChildren(...(st[k] || []).map(t => { const e = document.createElement("p"); e.textContent = t; return e; })); }
   ps.hidden = !(st.mn && st.mn.length);
@@ -1257,7 +1271,8 @@ function openProduct(p) {
   const c = $("#p-cta");
   $(".pimg").classList.toggle("sold", p.status === "sold"); $(".prow").classList.toggle("sold", p.status === "sold");
   $("#p-custom").hidden = p.status !== "sold";
-  if (p.status === "sold") { c.textContent = "ӨӨР ХҮНИЙ ГАЛ БОЛСОН"; c.setAttribute("aria-disabled", "true"); }
+  if (p.next_at) { c.textContent = "ДАРААГИЙН ГАЛ · DM-ЭЭР УРЬДЧИЛЖ ЗАХИАЛ"; c.removeAttribute("aria-disabled"); $("#p-no").textContent = "№ " + String(p.no).padStart(2, "0") + " · ДАРААГИЙН ГАЛ"; }
+  else if (p.status === "sold") { c.textContent = "ӨӨР ХҮНИЙ ГАЛ БОЛСОН"; c.setAttribute("aria-disabled", "true"); }
   else if (!isOpen) { c.textContent = "DM «ГАЛ» · 1 ЦАГИЙН ӨМНӨ ХОЛБООС"; c.removeAttribute("aria-disabled"); }
   else { c.textContent = "DM-ЭЭР АВАХ"; c.removeAttribute("aria-disabled"); }
   openSheet("#prodSheet");
