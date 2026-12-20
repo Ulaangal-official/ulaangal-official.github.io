@@ -99,6 +99,8 @@ background:radial-gradient(circle at 50% 58%,rgba(120,10,6,.38),rgba(20,6,5,.85)
 .item.ghost.out img{animation:flareout .9s ease-in forwards}
 @keyframes flareout{35%{filter:brightness(2.4) sepia(1) saturate(6) hue-rotate(-20deg) drop-shadow(0 0 12px #ff6a00);opacity:1}100%{filter:brightness(3) blur(4px);opacity:0;transform:translateY(-30%) scale(.5)}}
 .item.born img{filter:brightness(0) drop-shadow(0 0 2px rgba(255,110,20,.9));transition:none}
+#prodSheet.soldout :is(.ponly,#p-custom~*,#p-note,#p-story,#p-fit,#p-spec,.prow,#p-copy,#p-cta,#p-custom){display:none!important}
+#prodSheet.soldout #p-h{font-family:Oswald,sans-serif;font-style:normal;letter-spacing:.3em;color:var(--red)}
 .item.pop img{-webkit-animation:popin .65s cubic-bezier(.3,1.7,.5,1) both;animation:popin .65s cubic-bezier(.3,1.7,.5,1) both;scale:1.12}
 @keyframes popin{0%{scale:.6;opacity:.35}55%{scale:1.34;opacity:1}100%{scale:1.12}}
 .item.sold img{opacity:1;filter:grayscale(1) brightness(.5) contrast(1.4) sepia(.55) saturate(2.4) hue-rotate(-28deg) drop-shadow(0 0 1.5px rgba(239,230,214,.6)) drop-shadow(0 0 12px rgba(163,13,14,.65))}
@@ -458,7 +460,7 @@ filter:blur(12px);opacity:0;transform-origin:50% 0;transform:scaleY(.2);
     <div class="pstory" id="p-story" hidden><div class="mn"></div><div class="en" lang="en"></div></div>
     <div class="pfit" id="p-fit" hidden></div>
     <dl class="pspec" id="p-spec" hidden></dl>
-    <p>Нэг л ширхэг. Дахин хийгдэхгүй.</p>
+    <p class="ponly">Нэг л ширхэг. Дахин хийгдэхгүй.</p>
     <div class="prow"><span class="fine" id="p-tier"></span><strong id="p-price"></strong></div>
     <button type="button" class="pcopy" id="p-copy"><span id="p-copyt"></span><b id="p-copyb">ХУУЛАХ</b></button>
     <a class="btn" id="p-cta" href="https://ig.me/m/ulaangal.official_" target="_blank" rel="noopener">DM-ЭЭР АВАХ</a>
@@ -744,7 +746,7 @@ function showWin(i, pin) {
   const w = $("#win");
   if (ringOpen && PRODUCTS[i]) {
     const p = PRODUCTS[i];
-    w.innerHTML = `<span class="no"><span><i>№</i>${pad(p.no)}</span></span><b>${p.name}</b> · <em>${p.status === "sold" ? "АВСАН" : TIERS[p.tier]}</em>`;
+    w.innerHTML = `<span class="no"><span><i>№</i>${pad(p.no)}</span></span>${p.status === "sold" ? "<b>SOLD OUT</b>" : `<b>${p.name}</b> · <em>${TIERS[p.tier]}</em>`}`;
   } else if (TEASED(i)) { const tp = TEASED(i); w.innerHTML = `<span class="no"><span><i>№</i>${pad(tp.no)}</span></span><b>${tp.name}</b> · <em>${EARLY ? "19:00" : "12.20 · 20:00"}</em>`; }
   else w.innerHTML = `<span class="no"><span><i>№</i>${pad(i + 1)}</span></span><b>НУУЦ</b> · <em>${EARLY ? "19:00" : "12.20 · 20:00"}</em>`;
 }
@@ -1337,6 +1339,9 @@ function openProduct(p) {
   const num = "№" + String(p.no).padStart(2, "0") + " " + p.name;
   pMsg = p.next_at ? `Сайн байна уу. ${num}-г дараагийн галд урьдчилж захиалъя.` : `Сайн байна уу. ${num} (${TIERS[p.tier]}) авъя.`;
   $("#p-copyt").textContent = num; $("#p-copyb").textContent = "ХУУЛАХ"; $("#p-copy").hidden = p.status === "sold";
+  const sold = p.status === "sold";   // sold: the photo and SOLD OUT, nothing else
+  $("#prodSheet").classList.toggle("soldout", sold);
+  if (sold) { $("#p-no").textContent = "№ " + String(p.no).padStart(2, "0"); $("#p-h").textContent = "SOLD OUT"; $("#p-custom").hidden = true; }
   openSheet("#prodSheet");
 }
 
