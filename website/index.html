@@ -332,6 +332,15 @@ main{padding-bottom:calc(max(14px,env(safe-area-inset-bottom)) + 18px)}
 .pspec{margin:0 0 14px;border-top:1px solid rgba(239,230,214,.1)}
 .pspec div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid rgba(239,230,214,.1);font-size:13px;letter-spacing:.04em}
 .pspec dt{color:var(--muted)}.pspec dd{text-align:right;color:var(--ink)}
+
+/* arrow buttons: one tap, one piece */
+.navb{position:absolute;top:50%;z-index:8;width:56px;height:56px;margin-top:-28px;border-radius:50%;border:1px solid rgba(239,230,214,.28);background:rgba(0,0,0,.6);color:var(--ink);font-size:30px;line-height:1;display:grid;place-items:center;padding-bottom:4px;transition:border-color .2s,background .2s}
+.navb:hover,.navb:focus-visible{border-color:var(--red);background:rgba(163,13,14,.25)}
+.navb:active{transform:scale(.94)}
+.navb.prev{left:max(6px,calc(50% - var(--disc) / 2 - 76px))}
+.navb.next{right:max(6px,calc(50% - var(--disc) / 2 - 76px))}
+.discbox{touch-action:pan-y}
+#hinttext{letter-spacing:.18em}
 </style>
 </head>
 <body>
@@ -390,7 +399,7 @@ main{padding-bottom:calc(max(14px,env(safe-area-inset-bottom)) + 18px)}
   </div>
 
   <aside class="side">
-    <div class="hint"><span id="hinttext">Дискийг эргүүл. Гал гарга.</span><span class="meter" aria-hidden="true"><i id="meter"></i></span></div>
+    <div class="hint"><span id="hinttext">Гүйлгэ, эсвэл ‹ › дар. Дарж дэлгэрэнгүй үз.</span><span class="meter" aria-hidden="true"><i id="meter"></i></span></div>
   </aside>
 </main>
 
@@ -652,6 +661,7 @@ function sellPiece(i) {
   }, 2250);
 }
 function tapItem(i) {
+  if (i !== winIdx && ring[i]) { glide = (glide ?? angle) - wrapD(ring[i].a + angle); touched(); return; }
   if (ringOpen) return openProduct(PRODUCTS[i]);
   if (isOpen) return;
   const tp = TEASED(i); if (tp) return openProduct(tp);
@@ -719,7 +729,7 @@ function tickClock() {
 function setMode() {
   document.body.classList.toggle("isopen", isOpen);
   $("#pre").hidden = isOpen; $("#post").hidden = !isOpen;
-  $("#hinttext").textContent = isOpen ? "Галаа сонго. Эсвэл дискийг эргүүл." : "Дискийг эргүүл. Гал гарга.";
+  $("#hinttext").textContent = isOpen ? "‹ › дарж сонго. Дарж дэлгэрэнгүй үз." : "Гүйлгэ, эсвэл ‹ › дар. Хурдан эргүүлбэл гал гарна.";
   $("#gt2").textContent = isOpen ? "Галаа сонго." : "Гал гарга.";
   if (EARLY && !isOpen) $("#pre .status").innerHTML = "ЭРТ НЭЭЛТ · <b>12.20 · 19:00</b>";
   
@@ -747,34 +757,45 @@ let hold = false, angle = 0, vel = BASE, heat = 0, dragging = false, dragMoved =
 const disc = $("#disc"), rings = $("#rings"), items = $("#items"), core = $("#core"), logo = $("#logo");
 /* crimson -> ember -> orange -> gold -> white-hot */
 const RAMP = [[0,163,13,13],[.3,214,32,10],[.55,255,106,18],[.78,255,190,60],[1,255,246,214]];
+for (const [cls, dir, label, txt] of [["prev", -1, "Өмнөх", "‹"], ["next", 1, "Дараах", "›"]]) {
+  const b = document.createElement("button"); b.type = "button"; b.className = "navb " + cls; b.setAttribute("aria-label", label); b.textContent = txt;
+  b.addEventListener("click", () => step(dir)); disc.parentElement.appendChild(b);
+}
 function centerAngle(e) {
   const r = disc.getBoundingClientRect();
   return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI;
 }
 let downItem = null;
-disc.addEventListener("pointerdown", e => {
+const dbox = disc.parentElement; let lastX = 0, glide = null;
+const wrapD = a => ((a % 360) + 540) % 360 - 180;
+function glideBy(d) { glide = (glide ?? angle) + d; touched(); startAudio(); sfx.tick(); }
+function step(dir) { const n = ring.length || 1, cur = glide ?? (angle - nearD); glide = cur - dir * 360 / n; touched(); startAudio(); }
+dbox.addEventListener("pointerdown", e => {
+  if (e.target.closest(".navb")) return;
+  glide = null; lastX = e.clientX;
   downItem = e.target.closest(".item") || (e.target.closest("#stage.on") && ring[+$("#stage").dataset.i] ? ring[+$("#stage").dataset.i].el : null);
   dragging = true; dragMoved = false; lastA = centerAngle(e); lastT = performance.now();
-  disc.setPointerCapture(e.pointerId); startAudio();
+  dbox.setPointerCapture(e.pointerId); startAudio();
 });
-disc.addEventListener("pointermove", e => {
+dbox.addEventListener("pointermove", e => {
   if (!dragging) return;
-  const a = centerAngle(e), now = performance.now();
-  let da = a - lastA; if (da > 180) da -= 360; if (da < -180) da += 360;
+  const now = performance.now(), R = disc.getBoundingClientRect().width / 2;
+  const da = (e.clientX - lastX) / R * 180 / Math.PI; lastX = e.clientX;
   if (Math.abs(da) > .6) { dragMoved = true; touched(); }
   const dt = Math.max(8, now - lastT) / 1000;
   angle += da; vel = vel * .5 + (da / dt) * .5;
-  lastA = a; lastT = now;
+  lastT = now;
 });
 const end = e => {
   if (e.type === "pointerup" && downItem && !dragMoved) tapItem(+downItem.dataset.i);
   downItem = null; dragging = false; setTimeout(() => dragMoved = false, 30);
 };
-disc.addEventListener("pointerup", end); disc.addEventListener("pointercancel", end);
+dbox.addEventListener("pointerup", end); dbox.addEventListener("pointercancel", end);
 disc.addEventListener("keydown", e => {
   if (e.key.startsWith("Arrow")) touched();
-  if (e.key === "ArrowRight" || e.key === "ArrowUp") { vel += 120; e.preventDefault(); }
-  if (e.key === "ArrowLeft" || e.key === "ArrowDown") { vel -= 120; e.preventDefault(); }
+  if (e.key === "ArrowRight" || e.key === "ArrowUp") { step(1); e.preventDefault(); }
+  if (e.key === "ArrowLeft" || e.key === "ArrowDown") { step(-1); e.preventDefault(); }
+  if (e.key === "Enter" && winIdx >= 0) tapItem(winIdx);
 });
 
 /* ---------- embers ---------- */
@@ -1116,7 +1137,10 @@ let prev = performance.now(), notch = 0, lastRot = 0, lastClick = 0;
 const NOTCH = 12;                              // degrees of travel between ratchet clicks
 function frame(now) {
   const dt = Math.min(.05, (now - prev) / 1000); prev = now;
-  if (!dragging) {
+  if (!dragging && glide !== null) {
+    const d = glide - angle; angle += d * Math.min(1, dt * 6); vel = d * 6;
+    if (Math.abs(d) < .05) { angle = glide; glide = null; vel = 0; }
+  } else if (!dragging) {
     if (Math.abs(vel) > 140) vel -= vel * Math.min(1, dt * 1.1);            // free spin, slowing
     else vel += (-nearD * 70 - vel * 15) * dt;                       // detent: settles exactly on a piece
     angle += vel * dt;
