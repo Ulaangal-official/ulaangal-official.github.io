@@ -250,6 +250,69 @@ ol.steps li::before{content:"0" counter(s);position:absolute;left:0;top:9px;font
 .pv button[aria-pressed="true"]{background:var(--red);color:#fff3e8}
 body.haspv main{padding-bottom:calc(max(10px,env(safe-area-inset-bottom)) + 92px)}
 @media (prefers-reduced-motion:reduce){body::after,.ticker div{animation:none}}
+
+/* ===== The Seal: quiet black lacquer, cream engraving, one red ======================= */
+:root{--bg:#000;--ink:#efe6d6;--muted:#9a8f84;--red:#a30d0e;--crimson:#a30d0e;--line:#2a2220}
+body::after{animation:none;opacity:.05}
+body::before{background:radial-gradient(110% 80% at 50% 50%,transparent 50%,rgba(0,0,0,.7) 85%,#000)}
+#heatwash{background:radial-gradient(55% 50% at 50% 50%,rgba(163,13,14,.42),rgba(163,13,14,.08) 60%,transparent 80%)}
+.mark{display:inline-flex;align-items:center;gap:10px;letter-spacing:.32em;font-weight:500;font-size:14px}
+.mark b{color:var(--ink);font-weight:500}
+.crest{width:13px;height:auto;display:block}
+.drop{letter-spacing:.42em;font-size:11px}
+.ctrl button{border-color:rgba(239,230,214,.16);border-radius:0;font-size:11px;letter-spacing:.24em}
+.ctrl button[aria-pressed="true"]{background:none;border-color:var(--red);color:var(--ink)}
+.quote{font-size:clamp(20px,2.6vw,30px);color:var(--ink);opacity:.92}
+.count{gap:clamp(14px,2.6vw,30px);margin-top:10px}
+.count span{color:var(--ink);font-weight:400;letter-spacing:.02em;font-size:clamp(30px,6vw,52px)}
+.count div+div span::before{content:"";}
+.count small{font-size:9px;letter-spacing:.42em;margin-top:6px}
+/* disc: lacquer body, engraved bands, a single red groove for the pieces */
+#disc{background:radial-gradient(circle at 50% 50%,#000 0 44%,#070505 44.2% 100%);box-shadow:0 0 0 1px rgba(239,230,214,.06),0 40px 120px rgba(0,0,0,.9)}
+#disc::before{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;z-index:2;
+background:conic-gradient(from 210deg,transparent 0 30%,rgba(239,230,214,.07) 38%,transparent 46% 80%,rgba(239,230,214,.04) 88%,transparent 95%)}
+#spray{display:none}
+#groove circle{stroke:rgba(163,13,14,.0)}
+.core{width:20%;background:radial-gradient(circle,rgba(163,13,14,.18),rgba(0,0,0,0) 70%)}
+.logo img{animation:none;filter:none}
+.staged .logo{opacity:0;transform:scale(.9)}
+.staged #forge{opacity:0}
+#stage{width:40%;height:52%}
+#stage img{filter:drop-shadow(0 26px 30px rgba(0,0,0,.95)) brightness(1.04)}
+#stage .sheen::before{background:linear-gradient(100deg,transparent,rgba(255,240,225,.22) 50%,transparent)}
+.staged .item.on{opacity:0}
+.item.far{opacity:.55}
+.item.on::after{background:var(--red);box-shadow:none;width:1px}
+.win{color:var(--muted);letter-spacing:.42em;font-size:10px}
+.win .no{font-weight:400;font-size:30px}
+.win .no i{color:var(--muted)}
+.win em{color:var(--ink)}
+.guide{display:none!important}
+.hint{font-size:10px;letter-spacing:.42em}
+.meter{width:96px;height:1px;background:rgba(239,230,214,.14)}
+.ticker{display:none}
+.item.ghost img{filter:brightness(0) drop-shadow(0 0 1px rgba(239,230,214,.6));opacity:1}
+main{padding-bottom:calc(max(14px,env(safe-area-inset-bottom)) + 18px)}
+#embers{opacity:.7;filter:none}
+/* card: gallery placard */
+.sheet{background:rgba(0,0,0,.9);backdrop-filter:none}
+.card{background:#050404;border-color:rgba(239,230,214,.1);border-radius:0;padding:32px 26px}
+.pimg{background:radial-gradient(circle at 50% 48%,rgba(163,13,14,.22),#000 68%);border:1px solid rgba(239,230,214,.06)}
+.kick{color:var(--muted)}.card .kick{color:var(--muted);letter-spacing:.42em}
+.card h2{font-size:44px}
+.card .pnote{color:var(--ink);opacity:.85}
+.prow strong{color:var(--ink);font-weight:400;font-size:28px;letter-spacing:.04em}
+.btn{background:var(--red);border-radius:0;letter-spacing:.34em;font-size:13px;min-height:54px}
+.btn:hover{background:#b8100f}
+.pfit,.sizes li,.tiers div{border-color:rgba(239,230,214,.1)}
+.tiers span,.sizes em{color:var(--ink)}
+.pfit svg,.sizes svg{color:var(--red)}
+.flash{background:radial-gradient(circle,rgba(239,230,214,.25),rgba(163,13,14,.55) 35%,transparent 75%)}
+@media (max-width:640px){
+  main{padding-top:calc(max(14px,env(safe-area-inset-top)) + 50px)}
+  .discbox{--disc:min(100cqw + 0px,100cqh - 70px,1000px)}
+  #stage{width:46%;height:56%}
+}
 </style>
 </head>
 <body>
@@ -258,7 +321,7 @@ body.haspv main{padding-bottom:calc(max(10px,env(safe-area-inset-bottom)) + 92px
 <div class="flash" id="flash" aria-hidden="true"></div>
 
 <header class="bar top">
-  <a class="mark" href="#" aria-label="Ulaan Gal">ULAAN <b>GAL</b></a>
+  <a class="mark" href="#" aria-label="Ulaan Gal"><img class="crest" src="assets/img/flame.png" alt="">ULAAN <b>GAL</b></a>
   <span class="drop" id="droplabel">DROP 001</span>
   <div class="ctrl">
     <button id="snd" aria-pressed="false" aria-label="Галын дуу асаах">ДУУ</button>
@@ -435,7 +498,7 @@ let isOpen = force === "open" ? true : force === "closed" ? false : Date.now() >
 })();
 
 /* ---------- spray halo (like the paint around the drawing) ---------- */
-function drawSpray() {
+function drawSpray() { return;
   const c = $("#spray"), d = c.getBoundingClientRect().width, dpr = Math.min(2, devicePixelRatio || 1);
   c.width = c.height = Math.round(d * dpr);
   const g = c.getContext("2d"), R = c.width / 2;
@@ -468,9 +531,9 @@ function buildRings() {
   }
   const midY = (GLYPHS.bbox[1] + GLYPHS.bbox[3]) / 2;   // centre the letters on the ring line
   let i = 0;
-  for (let r = 150; r <= 470; r += 27, i++) {
+  for (const r of [446, 420, 248]) { i++;
     const g = document.createElementNS(NS, "g");
-    g.setAttribute("opacity", (.55 + .4 * ((i * 7) % 5) / 4).toFixed(2));
+    g.setAttribute("fill", "#efe6d6"); g.setAttribute("opacity", r > 300 ? ".62" : ".2");
     const circ = 2 * Math.PI * r, want = (20 + (r / 470) * 4) / 1000;
     const reps = Math.max(1, Math.round(circ / (GLYPHS.adv * want))), s = circ / (reps * GLYPHS.adv);
     const off = (i * 37) % 360;
@@ -486,6 +549,21 @@ function buildRings() {
     }
     svg.appendChild(g);
   }
+  for (const [r, c, w] of [[472, "#efe6d6", .8], [395, "#a30d0e", 1], [276, "#efe6d6", .6], [222, "#efe6d6", .6]]) {
+    const ci = document.createElementNS(NS, "circle"); ci.setAttribute("cx", 500); ci.setAttribute("cy", 500); ci.setAttribute("r", r);
+    ci.setAttribute("fill", "none"); ci.setAttribute("stroke", c); ci.setAttribute("stroke-width", w); ci.setAttribute("opacity", c === "#a30d0e" ? ".9" : ".28"); svg.appendChild(ci);
+  }
+  for (let k = 0; k < 120; k++) { // engraved minute marks: the pattern the eye follows while it turns
+    const l = document.createElementNS(NS, "line"), long = k % 10 === 0;
+    l.setAttribute("x1", 500); l.setAttribute("x2", 500); l.setAttribute("y1", 500 - 472); l.setAttribute("y2", 500 - (long ? 462 : 467));
+    l.setAttribute("stroke", long ? "#a30d0e" : "#efe6d6"); l.setAttribute("stroke-width", long ? 2 : .8); l.setAttribute("opacity", long ? "1" : ".4");
+    l.setAttribute("transform", `rotate(${k * 3} 500 500)`); svg.appendChild(l);
+  }
+  // flatten: one image to rotate, not thousands of shapes (this was the stutter on phones)
+  const flat = new XMLSerializer().serializeToString(svg);
+  const im = document.createElementNS(NS, "image"); im.setAttribute("width", 1000); im.setAttribute("height", 1000);
+  im.setAttribute("href", "data:image/svg+xml;charset=utf-8," + encodeURIComponent(flat));
+  svg.innerHTML = ""; svg.appendChild(im);
 }
 
 /* ---------- items on the ring ---------- */
@@ -1026,7 +1104,7 @@ function frame(now) {
     heat -= dt * .12; heat = Math.max(0, Math.min(1, heat));
     if (heat >= 1) ignite();
   }
-  drawFlames(dt, .12 + heat * .7 + blaze * 1.3);
+  drawFlames(dt, heat * .75 + blaze * 1.3);
   rings.style.transform = `rotate(${angle}deg)`;
   { const b = Math.min(3, speed / 160); if (Math.abs(b - (frame.mb || 0)) > .2) { frame.mb = b; /* no live blur: it made phones stutter */ } }
   { // the logo: a living flame that heats, burns away and is forged again
@@ -1036,7 +1114,6 @@ function frame(now) {
     const u = 1 - blaze; // 0 -> 1 across the show
     const burn = blaze > 0 ? (u < .3 ? u / .3 : u < .45 ? 1 : Math.max(0, 1 - (u - .45) / .5)) : 0;
     forge.draw(t * m, T, burn);
-    if (m && Math.random() < .03 + E * .25 + (burn > 0 && burn < 1 ? .9 : 0)) sparkFrom(logo);
   }
   const rot = -angle * 1.15;
   placeItems(rot);
@@ -1054,7 +1131,6 @@ function frame(now) {
   wash.style.opacity = Math.min(1, heat * .8 + blaze).toFixed(3);
   disc.setAttribute("aria-valuenow", Math.round(heat * 100));
   sfx.update(Math.abs(vel), heat, blaze, dt);
-  if (!reduce && speed > 120 && Math.random() < speed / 900) spawn(1 + Math.floor(heat * 4));
   drawEmbers(dt);
   requestAnimationFrame(frame);
 }
