@@ -332,6 +332,26 @@ main{padding-bottom:calc(max(14px,env(safe-area-inset-bottom)) + 18px)}
 .pspec{margin:0 0 14px;border-top:1px solid rgba(239,230,214,.1)}
 .pspec div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid rgba(239,230,214,.1);font-size:13px;letter-spacing:.04em}
 .pspec dt{color:var(--muted)}.pspec dd{text-align:right;color:var(--ink)}
+
+/* arrow buttons: one tap, one piece */
+.navb{position:absolute;top:50%;z-index:8;width:56px;height:56px;margin-top:-28px;border-radius:50%;border:1px solid rgba(239,230,214,.28);background:rgba(0,0,0,.6);color:var(--ink);font-size:30px;line-height:1;display:grid;place-items:center;padding-bottom:4px;transition:border-color .2s,background .2s}
+.navb:hover,.navb:focus-visible{border-color:var(--red);background:rgba(163,13,14,.25)}
+.navb:active{transform:scale(.94)}
+.navb.prev{left:max(6px,calc(50% - var(--disc) / 2 - 76px))}
+.navb.next{right:max(6px,calc(50% - var(--disc) / 2 - 76px))}
+main{touch-action:none}
+#hinttext{letter-spacing:.18em}
+
+/* card: photo arrows; no spec table */
+.pspec{display:none!important}
+.pimg{touch-action:pan-y}
+.pnav{position:absolute;top:50%;margin-top:-24px;width:48px;height:48px;border-radius:50%;border:1px solid rgba(239,230,214,.28);background:rgba(0,0,0,.6);color:var(--ink);font-size:28px;line-height:1;display:grid;place-items:center;padding-bottom:4px;z-index:2}
+.pnav[hidden]{display:none}
+.pnav.prev{left:10px}.pnav.next{right:10px}
+.pnav:hover,.pnav:focus-visible{border-color:var(--red);background:rgba(163,13,14,.25)}
+
+/* next-drop pieces: black silhouette with the flame */
+.item.nextd img,#stage.nextd img{filter:brightness(0) drop-shadow(0 0 1px rgba(239,230,214,.65)) drop-shadow(0 0 14px rgba(163,13,14,.45))}
 </style>
 </head>
 <body>
@@ -390,7 +410,7 @@ main{padding-bottom:calc(max(14px,env(safe-area-inset-bottom)) + 18px)}
   </div>
 
   <aside class="side">
-    <div class="hint"><span id="hinttext">Дискийг эргүүл. Гал гарга.</span><span class="meter" aria-hidden="true"><i id="meter"></i></span></div>
+    <div class="hint"><span id="hinttext">Гүйлгэ, эсвэл ‹ › дар. Дарж дэлгэрэнгүй үз.</span><span class="meter" aria-hidden="true"><i id="meter"></i></span></div>
   </aside>
 </main>
 
@@ -404,7 +424,7 @@ main{padding-bottom:calc(max(14px,env(safe-area-inset-bottom)) + 18px)}
 <div class="sheet" id="prodSheet" role="dialog" aria-modal="true" aria-labelledby="p-h">
   <div class="card">
     <button class="x" data-close aria-label="Хаах">×</button>
-    <div class="pimg"><img id="p-img" alt=""></div>
+    <div class="pimg"><img id="p-img" alt=""><button type="button" class="pnav prev" aria-label="Өмнөх зураг">‹</button><button type="button" class="pnav next" aria-label="Дараах зураг">›</button></div>
     <div class="pthumbs" id="p-thumbs" hidden></div>
     <p class="kick" id="p-no"></p>
     <h2 id="p-h"></h2>
@@ -493,15 +513,15 @@ const PRODUCTS = [
   {"no": 14, "name": "Хэрээ", "fit": ["lighter"], "img": "assets/img/case-14-kheree-item1.webp", "imgs": ["assets/img/case-14-kheree-item1.webp", "assets/img/case-14-kheree-back.webp", "assets/img/case-14-kheree-item2.webp"], "tier": "Дөл", "status": "open", "leather": "Үхрийн арьс", "clip": "Мөнгөлөг хавчаар", "studs": "мөнгөлөг хадаас, мөнгөлөг цагираг"},
   {"no": 15, "name": "Галт шувуу", "note": "Өөрийн галаас дахин мандана.", "fit": ["square"], "img": "assets/img/case-15-galtshuvuu-item1.webp", "imgs": ["assets/img/case-15-galtshuvuu-item1.webp", "assets/img/case-15-galtshuvuu-back.webp", "assets/img/case-15-galtshuvuu-item2.webp", "assets/img/case-15-galtshuvuu-detail1.webp"], "tier": "Оч", "status": "open", "leather": "Үхрийн арьс", "clip": "Хар хавчаар", "studs": "хар хадаас, улаан галын шошго", "story": {"mn": ["Галт шувуу хэзээ ч унтардаггүй.", "Ганц л хийгдсэн."], "en": ["The fire bird never goes out.", "Only one was made."]}},
   {"no": 16, "name": "Улаан үнэг", "fit": ["lighter"], "img": "assets/img/case-16-ulaanuneg-item1.webp", "imgs": ["assets/img/case-16-ulaanuneg-item1.webp", "assets/img/case-16-ulaanuneg-item2.webp", "assets/img/case-16-ulaanuneg-item3.webp"], "tier": "Оч", "status": "open", "leather": "Үхрийн арьс", "clip": "Мөнгөлөг хавчаар", "studs": "мөнгөлөг хадаас, Улаан Гал оосор"},
-  {"no": 17, "name": "Хун", "fit": ["gloss"], "img": "assets/img/case-17-khun-item1.webp", "imgs": ["assets/img/case-17-khun-item1.webp"], "tier": "Оч", "status": "open", "leather": "Илгэ", "clip": "Хар хавчаар", "studs": "хар хадаас"},
-  {"no": 18, "name": "Бар", "fit": ["round"], "img": "assets/img/case-18-bars-item1.webp", "imgs": ["assets/img/case-18-bars-item1.webp", "assets/img/case-18-bars-item2.webp"], "tier": "Гал", "status": "open", "leather": "Үхрийн арьс, Хонины арьс", "clip": "Хар хавчаар", "studs": "мөнгөлөг хадаас"},
+  {"no": 17, "name": "Хун", "fit": ["gloss"], "img": "assets/img/case-17-khun-item1.webp", "imgs": ["assets/img/case-17-khun-item1.webp"], "tier": "Оч", "status": "open", "leather": "Илгэ", "clip": "Хар хавчаар", "studs": "хар хадаас", "next_at": 10},
+  {"no": 18, "name": "Бар", "fit": ["round"], "img": "assets/img/case-18-bars-item1.webp", "imgs": ["assets/img/case-18-bars-item1.webp", "assets/img/case-18-bars-item2.webp"], "tier": "Гал", "status": "open", "leather": "Үхрийн арьс, Хонины арьс", "clip": "Хар хавчаар", "studs": "мөнгөлөг хадаас", "next_at": 20},
   {"no": 19, "name": "Зээр", "fit": ["square"], "img": "assets/img/case-19-zeer-item1.webp", "imgs": ["assets/img/case-19-zeer-item1.webp", "assets/img/case-19-zeer-item2.webp"], "tier": "Дөл", "status": "open", "leather": "Хонины арьс", "clip": "Хар хавчаар", "studs": "хар хадаас"},
-  {"no": 20, "name": "Бүргэд", "note": "Алсыг харна.", "fit": ["square"], "img": "assets/img/case-20-burged-item1.webp", "imgs": ["assets/img/case-20-burged-item1.webp", "assets/img/case-20-burged-item2.webp", "assets/img/case-20-burged-detail1.webp"], "tier": "Гал", "status": "open", "leather": "Үхрийн арьс, Хонины арьс", "clip": "Гуулин эргэдэг хавчаар", "studs": "гуулин хадаас, загалмай чимэглэл", "story": {"mn": ["Бүргэд өглөөний анхны гэрлийг хүнээс түрүүлж хардаг.", "Ганцаараа ниснэ. Тэнгэрийг захирна.", "Ганц л хийгдсэн."], "en": ["The eagle sees the first light before anyone.", "Flies alone. Rules the sky.", "Only one was made."]}},
+  {"no": 20, "name": "Бүргэд", "note": "Алсыг харна.", "fit": ["square"], "img": "assets/img/case-20-burged-item1.webp", "imgs": ["assets/img/case-20-burged-item1.webp", "assets/img/case-20-burged-item2.webp", "assets/img/case-20-burged-detail1.webp"], "tier": "Гал", "status": "open", "leather": "Үхрийн арьс, Хонины арьс", "clip": "Гуулин эргэдэг хавчаар", "studs": "гуулин хадаас, загалмай чимэглэл", "story": {"mn": ["Бүргэд өглөөний анхны гэрлийг хүнээс түрүүлж хардаг.", "Ганцаараа ниснэ. Тэнгэрийг захирна.", "Ганц л хийгдсэн."], "en": ["The eagle sees the first light before anyone.", "Flies alone. Rules the sky.", "Only one was made."]}, "next_at": 30},
   {"no": 21, "name": "Тогоруу", "note": "Өндөрт, ганцаараа.", "fit": ["lighter", "gloss"], "img": "assets/img/case-21-togoruu-item1.webp", "imgs": ["assets/img/case-21-togoruu-item1.webp", "assets/img/case-21-togoruu-item2.webp"], "tier": "Оч", "status": "open", "clip": "Мөнгөлөг эргэдэг хавчаар", "studs": "Мөнгөлөг хадаас, мөнгөлөг цагираг"},
   {"no": 22, "name": "Мануул", "note": "Чимээгүй. Ганцаараа. Догшин.", "fit": ["gloss"], "img": "assets/img/case-22-manuul-item1.webp", "imgs": ["assets/img/case-22-manuul-item1.webp", "assets/img/case-22-manuul-item2.webp", "assets/img/case-22-manuul-detail3.webp"], "tier": "Дөл", "status": "open", "clip": "Хар хавчаар", "studs": "Хар хадаас, хар цагираг, Улаан Гал сийлбэр"},
   {"no": 23, "name": "Галт гүрвэл", "note": "Галд түлэгдэхгүй.", "fit": ["gloss"], "img": "assets/img/case-23-galtgurvel-item1.webp", "imgs": ["assets/img/case-23-galtgurvel-item1.webp", "assets/img/case-23-galtgurvel-detail2.webp"], "tier": "Дөл", "status": "open", "clip": "Хар хавчаар", "studs": "Хар хадаас, Улаан Гал сийлбэр", "story": {"mn": ["Галт гүрвэл галын дунд амьдардаг.", "Улаан Гал шиг.", "Ганц л хийгдсэн."], "en": ["The salamander lives in the fire.", "Like Ulaan Gal.", "Only one was made."]}},
-  {"no": 24, "name": "Ууль", "note": "Чимээгүй. Шөнийн эзэн.", "fit": ["round"], "img": "assets/img/case-24-nuurs-1.webp", "imgs": ["assets/img/case-24-nuurs-1.webp", "assets/img/case-24-nuurs-2.webp"], "tier": "Дөл", "status": "open", "clip": "Хар хавчаар", "studs": "Мөнгөлөг хадаас, мөнгөлөг цагираг"},
-  {"no": 25, "name": "Хээр", "note": "Хээр морины зүсийн хүрэн.", "fit": ["lighter"], "img": "assets/img/case-25-kheer-1.webp", "imgs": ["assets/img/case-25-kheer-1.webp", "assets/img/case-25-kheer-2.webp"], "tier": "Дөл", "status": "open", "clip": "Хар хавчаар", "studs": "Мөнгөлөг хадаас, мөнгөлөг цагираг"}
+  {"no": 24, "name": "Ууль", "note": "Чимээгүй. Шөнийн эзэн.", "fit": ["round"], "img": "assets/img/case-24-nuurs-1.webp", "imgs": ["assets/img/case-24-nuurs-1.webp", "assets/img/case-24-nuurs-2.webp"], "tier": "Дөл", "status": "open", "clip": "Хар хавчаар", "studs": "Мөнгөлөг хадаас, мөнгөлөг цагираг", "next_at": 40},
+  {"no": 25, "name": "Хээр", "note": "Хээр морины зүсийн хүрэн.", "fit": ["lighter"], "img": "assets/img/case-25-kheer-1.webp", "imgs": ["assets/img/case-25-kheer-1.webp", "assets/img/case-25-kheer-2.webp"], "tier": "Дөл", "status": "open", "clip": "Хар хавчаар", "studs": "Мөнгөлөг хадаас, мөнгөлөг цагираг", "next_at": 50}
 ];
 /* Test buttons on the page for you. Set to false before the site goes public. */
 const PREVIEW = false;
@@ -614,7 +634,8 @@ function buildItems() {
   for (let i = 0; i < n; i++) {
     const p = isOpen ? PRODUCTS[i] : null, tp = TEASED(i);
     const b = document.createElement("button");
-    b.className = "item" + (isOpen ? (p.status === "sold" ? " sold" : "") : tp ? " teased" : " ghost");
+    const nx = isOpen && NEXTED(p); if (isOpen && p.next_at) p._nx = nx;
+    b.className = "item" + (isOpen ? (p.status === "sold" ? " sold" : nx ? " nextd" : "") : tp ? " teased" : " ghost");
     b.style.setProperty("--d", (-(i * 0.37) % 2.6).toFixed(2) + "s");
     b.innerHTML = `<img src="${isOpen ? p.img : tp ? tp.img : `assets/img/shade/${pad(i + 1)}.webp`}" alt="" draggable="false">`;
     b.dataset.i = i;
@@ -626,12 +647,22 @@ function buildItems() {
     b.addEventListener("pointerleave", () => hold = false);
     b.addEventListener("focus", () => hold = true);
     b.addEventListener("blur", () => hold = false);
-    if (isOpen && p.status === "sold") addFlame(b, false);
+    if (isOpen && (p.status === "sold" || nx)) addFlame(b, false);
     box.appendChild(b);
     ring.push({ el: b, a: i / n * 360, lift });
   }
-  if (isOpen) $("#left").textContent = PRODUCTS.filter(p => p.status !== "sold").length;
+  if (isOpen) $("#left").textContent = PRODUCTS.filter(p => p.status !== "sold" && !p.next_at).length;
 }
+/* pieces for the next drop: at their minute after 20:00 they burn into a black silhouette carrying the flame */
+const NEXTED = p => !!p.next_at && Date.now() >= LAUNCH + p.next_at * 60000;
+function burnNext(i) {
+  const p = PRODUCTS[i], it = ring[i]; if (!p || !it) return;
+  it.el.classList.add("burning"); burns.push({ el: it.el, t0: performance.now() }); sfx.flare();
+  let k = 0; const iv = setInterval(() => { for (let j = 0; j < 3; j++) sparkFrom(it.el); if (++k > 20) clearInterval(iv); }, 100);
+  setTimeout(() => addFlame(it.el, true), 1500);
+  setTimeout(() => { it.el.classList.remove("burning"); it.el.classList.add("nextd"); if (winIdx === i) stageShow(i); }, 2250);
+}
+setInterval(() => { if (!ringOpen) return; PRODUCTS.forEach((p, i) => { if (p.next_at && !p._nx && NEXTED(p)) { p._nx = true; burnNext(i); } }); }, 3000);
 function addFlame(el, rise) {
   if (el.querySelector(".sf")) return;
   const g = document.createElement("span"), f = document.createElement("span");
@@ -647,11 +678,12 @@ function sellPiece(i) {
   setTimeout(() => {
     it.el.classList.remove("burning"); it.el.classList.add("sold");
     it.el.setAttribute("aria-label", `№${pad(p.no)} ${p.name}, авсан`);
-    $("#left").textContent = PRODUCTS.filter(q => q.status !== "sold").length;
+    $("#left").textContent = PRODUCTS.filter(q => q.status !== "sold" && !q.next_at).length;
     if (winIdx === i) showWin(i);
   }, 2250);
 }
 function tapItem(i) {
+  if (i !== winIdx && ring[i]) { glide = (glide ?? angle) - wrapD(ring[i].a + angle); touched(); return; }
   if (ringOpen) return openProduct(PRODUCTS[i]);
   if (isOpen) return;
   const tp = TEASED(i); if (tp) return openProduct(tp);
@@ -674,7 +706,7 @@ function stageShow(i) {
   if (!it) { st.classList.remove("on"); disc.classList.remove("staged"); return; }
   const src = it.el.querySelector("img").getAttribute("src"), im = st.querySelector("img");
   if (im.getAttribute("src") !== src) { im.setAttribute("src", src); st.style.setProperty("--m", `url("${src}")`); swv += reduce ? 0 : 55; }
-  st.className = "on" + (it.el.classList.contains("ghost") ? " ghost" : "") + (it.el.classList.contains("sold") ? " sold" : "");
+  st.className = "on" + (it.el.classList.contains("ghost") ? " ghost" : "") + (it.el.classList.contains("sold") ? " sold" : "") + (it.el.classList.contains("nextd") ? " nextd" : "");
   st.dataset.i = i; it.el.classList.add("on"); disc.classList.add("staged");
 }
 function swing() {
@@ -719,7 +751,7 @@ function tickClock() {
 function setMode() {
   document.body.classList.toggle("isopen", isOpen);
   $("#pre").hidden = isOpen; $("#post").hidden = !isOpen;
-  $("#hinttext").textContent = isOpen ? "Галаа сонго. Эсвэл дискийг эргүүл." : "Дискийг эргүүл. Гал гарга.";
+  $("#hinttext").textContent = isOpen ? "‹ › дарж сонго. Дарж дэлгэрэнгүй үз." : "Гүйлгэ, эсвэл ‹ › дар. Хурдан эргүүлбэл гал гарна.";
   $("#gt2").textContent = isOpen ? "Галаа сонго." : "Гал гарга.";
   if (EARLY && !isOpen) $("#pre .status").innerHTML = "ЭРТ НЭЭЛТ · <b>12.20 · 19:00</b>";
   
@@ -747,34 +779,45 @@ let hold = false, angle = 0, vel = BASE, heat = 0, dragging = false, dragMoved =
 const disc = $("#disc"), rings = $("#rings"), items = $("#items"), core = $("#core"), logo = $("#logo");
 /* crimson -> ember -> orange -> gold -> white-hot */
 const RAMP = [[0,163,13,13],[.3,214,32,10],[.55,255,106,18],[.78,255,190,60],[1,255,246,214]];
+for (const [cls, dir, label, txt] of [["prev", -1, "Өмнөх", "‹"], ["next", 1, "Дараах", "›"]]) {
+  const b = document.createElement("button"); b.type = "button"; b.className = "navb " + cls; b.setAttribute("aria-label", label); b.textContent = txt;
+  b.addEventListener("click", () => step(dir)); disc.parentElement.appendChild(b);
+}
 function centerAngle(e) {
   const r = disc.getBoundingClientRect();
   return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI;
 }
 let downItem = null;
-disc.addEventListener("pointerdown", e => {
-  downItem = e.target.closest(".item") || (e.target.closest("#stage.on") && ring[+$("#stage").dataset.i] ? ring[+$("#stage").dataset.i].el : null);
+const dbox = document.querySelector("main"); let lastX = 0, glide = null;  // drag anywhere on the page turns the wheel
+const wrapD = a => ((a % 360) + 540) % 360 - 180;
+function glideBy(d) { glide = (glide ?? angle) + d; touched(); startAudio(); sfx.tick(); }
+function step(dir) { const n = ring.length || 1, cur = glide ?? (angle - nearD); glide = cur - dir * 360 / n; touched(); startAudio(); }
+dbox.addEventListener("pointerdown", e => {
+  if (e.target.closest(".navb, .bar, .sheet, #pv, a")) return;
+  glide = null; lastX = e.clientX;
+  downItem = document.elementsFromPoint(e.clientX, e.clientY).find(el => el.classList && el.classList.contains("item")) || e.target.closest(".item") || (e.target.closest("#stage.on") && ring[+$("#stage").dataset.i] ? ring[+$("#stage").dataset.i].el : null);
   dragging = true; dragMoved = false; lastA = centerAngle(e); lastT = performance.now();
-  disc.setPointerCapture(e.pointerId); startAudio();
+  dbox.setPointerCapture(e.pointerId); startAudio();
 });
-disc.addEventListener("pointermove", e => {
+dbox.addEventListener("pointermove", e => {
   if (!dragging) return;
-  const a = centerAngle(e), now = performance.now();
-  let da = a - lastA; if (da > 180) da -= 360; if (da < -180) da += 360;
+  const now = performance.now(), R = disc.getBoundingClientRect().width / 2;
+  const da = (e.clientX - lastX) / R * 180 / Math.PI; lastX = e.clientX;
   if (Math.abs(da) > .6) { dragMoved = true; touched(); }
   const dt = Math.max(8, now - lastT) / 1000;
   angle += da; vel = vel * .5 + (da / dt) * .5;
-  lastA = a; lastT = now;
+  lastT = now;
 });
 const end = e => {
   if (e.type === "pointerup" && downItem && !dragMoved) tapItem(+downItem.dataset.i);
   downItem = null; dragging = false; setTimeout(() => dragMoved = false, 30);
 };
-disc.addEventListener("pointerup", end); disc.addEventListener("pointercancel", end);
+dbox.addEventListener("pointerup", end); dbox.addEventListener("pointercancel", end);
 disc.addEventListener("keydown", e => {
   if (e.key.startsWith("Arrow")) touched();
-  if (e.key === "ArrowRight" || e.key === "ArrowUp") { vel += 120; e.preventDefault(); }
-  if (e.key === "ArrowLeft" || e.key === "ArrowDown") { vel -= 120; e.preventDefault(); }
+  if (e.key === "ArrowRight" || e.key === "ArrowUp") { step(1); e.preventDefault(); }
+  if (e.key === "ArrowLeft" || e.key === "ArrowDown") { step(-1); e.preventDefault(); }
+  if (e.key === "Enter" && winIdx >= 0) tapItem(winIdx);
 });
 
 /* ---------- embers ---------- */
@@ -1116,7 +1159,10 @@ let prev = performance.now(), notch = 0, lastRot = 0, lastClick = 0;
 const NOTCH = 12;                              // degrees of travel between ratchet clicks
 function frame(now) {
   const dt = Math.min(.05, (now - prev) / 1000); prev = now;
-  if (!dragging) {
+  if (!dragging && glide !== null) {
+    const d = glide - angle; angle += d * Math.min(1, dt * 6); vel = d * 6;
+    if (Math.abs(d) < .05) { angle = glide; glide = null; vel = 0; }
+  } else if (!dragging) {
     if (Math.abs(vel) > 140) vel -= vel * Math.min(1, dt * 1.1);            // free spin, slowing
     else vel += (-nearD * 70 - vel * 15) * dt;                       // detent: settles exactly on a piece
     angle += vel * dt;
@@ -1191,12 +1237,23 @@ function fillSizes() {
     return PRODUCTS.some(p => [].concat(p.fit).includes(k) && p.status !== "sold") ? `<li>${fitSvg(k)}<span><b>${FITS[k].t}</b><small>${FITS[k].s}</small></span></li>` : "";
   }).join("");
 }
+let pImgs = [], pIdx = 0, pX = null;
+function showP(k) {
+  pIdx = (k + pImgs.length) % pImgs.length; $("#p-img").src = pImgs[pIdx];
+  $("#p-thumbs").querySelectorAll("button").forEach((x, j) => x.toggleAttribute("aria-current", j === pIdx));
+  const t = $("#p-thumbs").children[pIdx]; if (t) t.scrollIntoView({ block: "nearest", inline: "nearest" });
+}
+document.querySelector(".pnav.prev").addEventListener("click", () => showP(pIdx - 1));
+document.querySelector(".pnav.next").addEventListener("click", () => showP(pIdx + 1));
+const pimgBox = document.querySelector(".pimg");
+pimgBox.addEventListener("pointerdown", e => { if (!e.target.closest(".pnav")) pX = e.clientX; });
+pimgBox.addEventListener("pointerup", e => { if (pX !== null && Math.abs(e.clientX - pX) > 40) showP(pIdx + (e.clientX < pX ? 1 : -1)); pX = null; });
 function openProduct(p) {
   sfx.tick();
   $("#p-img").src = p.img; $("#p-img").alt = p.name;
   $("#p-no").textContent = "№ " + String(p.no).padStart(2, "0") + (p.status === "sold" ? " · АВСАН" : " · ЦОР ГАНЦ");
   $("#p-h").textContent = p.name;
-  $("#p-note").textContent = p.note || ""; $("#p-note").hidden = !p.note;
+  $("#p-note").textContent = p.next_at ? "Энэ хэлбэр дараагийн галд гарна." : p.note || ""; $("#p-note").hidden = !(p.next_at || p.note);
   const ps = $("#p-story"), st = p.story || {};
   for (const k of ["mn", "en"]) { const box = ps.querySelector("." + k); box.replaceChildren(...(st[k] || []).map(t => { const e = document.createElement("p"); e.textContent = t; return e; })); }
   ps.hidden = !(st.mn && st.mn.length);
@@ -1207,13 +1264,15 @@ function openProduct(p) {
   const th = $("#p-thumbs"), imgs = p.imgs || []; th.hidden = imgs.length < 2;
   th.replaceChildren(...imgs.map((src, i) => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", p.name + " зураг " + (i + 1));
     if (i === 0) b.setAttribute("aria-current", "true"); b.innerHTML = `<img src="${src}" alt="" loading="lazy">`;
-    b.onclick = () => { $("#p-img").src = src; th.querySelectorAll("button").forEach(x => x.removeAttribute("aria-current")); b.setAttribute("aria-current", "true"); }; return b; }));
+    b.onclick = () => showP(i); return b; }));
+  pImgs = imgs.length ? imgs : [p.img]; pIdx = 0; document.querySelectorAll(".pnav").forEach(b => b.hidden = pImgs.length < 2);
   $("#p-tier").textContent = p.tier.toUpperCase() + " ЦУВРАЛ";
   $("#p-price").textContent = TIERS[p.tier];
   const c = $("#p-cta");
   $(".pimg").classList.toggle("sold", p.status === "sold"); $(".prow").classList.toggle("sold", p.status === "sold");
   $("#p-custom").hidden = p.status !== "sold";
-  if (p.status === "sold") { c.textContent = "ӨӨР ХҮНИЙ ГАЛ БОЛСОН"; c.setAttribute("aria-disabled", "true"); }
+  if (p.next_at) { c.textContent = "ДАРААГИЙН ГАЛ · DM-ЭЭР УРЬДЧИЛЖ ЗАХИАЛ"; c.removeAttribute("aria-disabled"); $("#p-no").textContent = "№ " + String(p.no).padStart(2, "0") + " · ДАРААГИЙН ГАЛ"; }
+  else if (p.status === "sold") { c.textContent = "ӨӨР ХҮНИЙ ГАЛ БОЛСОН"; c.setAttribute("aria-disabled", "true"); }
   else if (!isOpen) { c.textContent = "DM «ГАЛ» · 1 ЦАГИЙН ӨМНӨ ХОЛБООС"; c.removeAttribute("aria-disabled"); }
   else { c.textContent = "DM-ЭЭР АВАХ"; c.removeAttribute("aria-disabled"); }
   openSheet("#prodSheet");
