@@ -678,8 +678,8 @@ function buildItems() {
   }
   if (isOpen) $("#left").textContent = PRODUCTS.filter(p => p.status !== "sold" && !p.next_at).length;
 }
-/* pieces for the next drop: at their minute after 20:00 they burn into a black silhouette carrying the flame */
-const NEXTED = p => !!p.next_at && Date.now() >= LAUNCH + p.next_at * 60000;
+/* pieces for the next drop: at their minute after 19:00 (early open) they burn into a black silhouette carrying the flame */
+const NEXTED = p => !!p.next_at && Date.now() >= LAUNCH - 36e5 + p.next_at * 60000;
 function burnNext(i) {
   const p = PRODUCTS[i], it = ring[i]; if (!p || !it) return;
   it.el.classList.add("burning"); burns.push({ el: it.el, t0: performance.now() }); sfx.flare();
