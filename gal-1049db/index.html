@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="mn" class="intro">
+<html lang="mn">
 <head>
 <meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
@@ -93,8 +93,7 @@ background:radial-gradient(circle at 50% 58%,rgba(120,10,6,.38),rgba(20,6,5,.85)
 .item{position:absolute;left:50%;top:50%;width:var(--iw);aspect-ratio:.72;min-height:0;height:calc(var(--iw) / .72);overflow:visible;margin:calc(var(--iw) / -1.44) 0 0 calc(var(--iw) / -2);display:grid;place-items:center;border-radius:4px;will-change:transform}
 .item img{width:100%;height:100%;min-height:0;min-width:0;object-fit:contain;transform:rotate(var(--sw,0deg));transform-origin:50% 3%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.8));transition:filter .9s ease}
 .item{transition:filter .5s ease,opacity .5s ease}
-.item.far{opacity:.82}
-.item img{filter:drop-shadow(0 6px 8px rgba(0,0,0,.8)) brightness(1.15)}
+.item.far{opacity:.42}
 .item.near{filter:none;opacity:1}
 .item.ghost img{filter:brightness(0) drop-shadow(0 0 .6px rgba(241,232,216,.35)) drop-shadow(0 6px 10px rgba(0,0,0,.9));opacity:.85}
 @keyframes smoulder{50%{filter:brightness(0) drop-shadow(0 0 1px #c84a10) drop-shadow(0 0 1px #a83008) drop-shadow(0 0 3px rgba(200,18,15,.45))}}
@@ -148,37 +147,6 @@ filter:drop-shadow(0 22px 26px rgba(0,0,0,.9)) drop-shadow(0 0 1px rgba(255,210,
 .logo{transition:opacity .5s,transform .8s cubic-bezier(.2,.8,.2,1)}
 #forge{transition:opacity .6s}.staged #forge{opacity:.28}
 .staged .item.on{opacity:.18}
-/* spotlight: chosen piece grows, lit from above like a vitrine; everything behind it falls out of focus */
-#stage{width:50%;height:74%}
-#rings,#items,#spray,#groove,.core,#fuse,#flames{transition:filter .9s cubic-bezier(.2,.8,.2,1),opacity .9s ease}
-.staged #rings,.staged #items,.staged #spray,.staged #groove,.staged .core,.staged #fuse{filter:blur(8px) brightness(.38) saturate(.7)}
-.discbox:has(#disc.staged) #flames{filter:blur(12px) brightness(.4)}
-#stage::before,#stage::after{content:"";position:absolute;left:50%;pointer-events:none;z-index:-1;opacity:0;transition:opacity 1.2s ease .2s}
-/* the falloff: a deep pool of dark around the piece */
-#stage::before{top:50%;width:230%;height:170%;transform:translate(-50%,-50%);border-radius:50%;
-  background:radial-gradient(ellipse 34% 36% at 50% 46%,rgba(0,0,0,0) 35%,rgba(4,2,2,.55) 70%,rgba(4,2,2,0) 100%)}
-/* the light itself: soft haze from an unseen lamp above, and its pool on the ground */
-#stage::after{top:-34%;width:120%;height:150%;transform:translateX(-50%);filter:blur(22px);
-  background:radial-gradient(ellipse 26% 60% at 50% 0%,rgba(255,236,210,.34),rgba(255,224,190,.12) 55%,transparent 80%),
-             radial-gradient(ellipse 30% 4% at 50% 90%,rgba(255,226,196,.5),transparent 80%)}
-#stage.on::before,#stage.on::after{opacity:1}
-#stage.on::after{animation:haze 7s ease-in-out 1.5s infinite}
-@keyframes haze{50%{opacity:.82}}
-/* light falling on the leather: bright on top, rolling off to shadow at the bottom */
-#stage .lit{position:absolute;inset:0;pointer-events:none;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;
-  transform-origin:50% 3%;transform:rotate(var(--sw,0deg));opacity:0;transition:opacity 1.1s ease .25s;mix-blend-mode:overlay;
-  background:radial-gradient(ellipse 65% 48% at 50% 16%,#fff6e8,rgba(255,228,196,.6) 45%,rgba(255,210,170,0) 78%),
-             linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.45))}
-#stage .lit::after{content:"";position:absolute;inset:0;mix-blend-mode:screen;
-  background:radial-gradient(ellipse 45% 26% at 50% 12%,rgba(255,236,214,.32),rgba(255,226,196,0) 70%)}
-#stage.on .lit{opacity:1}
-#stage.ghost .lit,#stage.sold .lit{display:none}
-#stage.on img{filter:drop-shadow(0 30px 24px rgba(0,0,0,.95)) drop-shadow(0 -2px 10px rgba(255,226,196,.18)) brightness(1.22) contrast(1.06)}
-#stage.on.ghost img{filter:brightness(0) drop-shadow(0 0 1px rgba(241,232,216,.5)) drop-shadow(0 0 18px rgba(200,18,15,.55))}
-#stage.on.sold img{filter:grayscale(1) brightness(.5)}
-@media (prefers-reduced-motion:reduce){#stage.on::after{animation:none}}
-/* phones and tablets: leave room above the disc so the piece name never sits on the headline */
-@media (max-width:1199px){.discbox{--disc:min(100cqw - 8px,(100cqh - 124px) / .92,1000px)}.win{top:max(2px,calc(50% - var(--disc) * .46 - 60px))}}
 .item.on::after{content:"";position:absolute;left:50%;top:-14%;width:2px;height:8%;background:var(--red);transform:translateX(-50%);box-shadow:0 0 8px var(--red)}
 .win:empty::before{content:"\00a0"}
 .win b{color:var(--ink);font-weight:500}.win em{font-style:normal;color:var(--red)}
@@ -241,7 +209,7 @@ font-size:14px;letter-spacing:.24em;text-transform:uppercase;border-radius:2px;t
 .btn.ghost:hover{border-color:var(--red)}
 .btn[aria-disabled="true"]{background:#3a2420;pointer-events:none}
 .pimg{width:100%;aspect-ratio:1;background:radial-gradient(circle at 50% 45%,#3a1210,#120807 70%);display:grid;place-items:center;margin-bottom:16px}
-.pimg img{height:88%;max-width:100%;object-fit:contain;filter:drop-shadow(0 14px 22px rgba(0,0,0,.8))}
+.pimg{position:relative}.pimg img{position:absolute;inset:6%;width:88%;height:88%;max-width:100%;object-fit:contain;filter:drop-shadow(0 14px 22px rgba(0,0,0,.8))}
 .prow{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
 .prow strong{font-size:26px;font-weight:500;color:var(--red)}
 .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 16px;text-align:center}
@@ -284,131 +252,96 @@ ol.steps li::before{content:"0" counter(s);position:absolute;left:0;top:9px;font
 body.haspv main{padding-bottom:calc(max(10px,env(safe-area-inset-bottom)) + 92px)}
 @media (prefers-reduced-motion:reduce){body::after,.ticker div{animation:none}}
 
-/* ===== 3D: the wheel is a heavy turntable seen at an angle; the camera breathes and leans in when a piece is chosen ===== */
-@property --tilt{syntax:'<angle>';inherits:true;initial-value:26deg}
-.discbox{perspective:1700px;perspective-origin:50% 30%;--tilt:26deg;transition:--tilt 1.2s cubic-bezier(.2,.8,.2,1)}
-.discbox:has(#disc.staged){--tilt:15deg}
-#disc{transform-style:preserve-3d;transform:rotateX(calc(var(--tilt) + var(--py,0deg))) rotateY(var(--px,0deg))}
-#items{transform-style:preserve-3d}
-.discbox::after{content:"";position:absolute;left:50%;top:50%;width:calc(var(--disc) * 1.05);height:calc(var(--disc) * .32);z-index:-1;pointer-events:none;
-  transform:translate(-50%,calc(var(--disc) * .3));background:radial-gradient(ellipse at center,rgba(0,0,0,.85),rgba(0,0,0,0) 68%);filter:blur(14px)}
-#disc .rim{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#140706 62%,#090303 71%);
-  box-shadow:inset 0 0 0 1px rgba(200,18,15,.22)}
-#disc .rim.r1{transform:translateZ(-7px)}
-#disc .rim.r2{transform:translateZ(-14px)}
-#disc .rim.r3{transform:translateZ(-21px);background:#070202;box-shadow:inset 0 0 0 1px rgba(200,18,15,.14),0 40px 70px rgba(0,0,0,.8)}
-#disc .rim.r4{transform:translateZ(-28px);background:#050101;box-shadow:inset 0 0 0 1px rgba(120,10,8,.3)}
-/* key light falling across the face: far edge in shadow, near edge catching warm light */
-#disc .dlight{position:absolute;inset:0;border-radius:50%;pointer-events:none;transform:translateZ(1px);
-  background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0) 38%,rgba(0,0,0,0) 70%,rgba(255,196,160,.06)),
-             radial-gradient(ellipse 70% 40% at 50% 100%,rgba(255,170,120,.08),transparent 70%)}
-#stage{transform:translate(-50%,-44%) translateZ(70px) rotateX(calc(var(--tilt) * -1)) scale(.94)}
-#stage.on{transform:translate(-50%,-52%) translateZ(120px) rotateX(calc(var(--tilt) * -1))}
-@media (prefers-reduced-motion:reduce){.discbox{transition:none}}
-
-/* ===== full-screen piece: the same vitrine light, the piece as large as the screen allows ===== */
-#prodSheet{padding:0;background:radial-gradient(ellipse 60% 70% at 38% 42%,#1c0908,#080303 70%);backdrop-filter:none;place-items:stretch}
-#prodSheet .x{position:fixed;right:14px;top:14px;z-index:3;font-size:28px;color:var(--ink)}
-.pview{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(320px,440px);height:100svh;width:100%}
-.pstage{position:relative;display:grid;place-items:center;overflow:hidden;touch-action:pan-y}
-.pstage::before{content:"";position:absolute;left:50%;top:-10%;width:70%;height:90%;transform:translateX(-50%);pointer-events:none;filter:blur(40px);
-  background:radial-gradient(ellipse 30% 70% at 50% 0%,rgba(255,234,206,.26),rgba(255,222,186,.08) 55%,transparent 80%)}
-.pstage::after{content:"";position:absolute;left:50%;bottom:8%;width:46%;height:7%;transform:translateX(-50%);pointer-events:none;filter:blur(18px);
-  background:radial-gradient(ellipse at center,rgba(255,224,190,.32),transparent 70%)}
-#prodSheet .pimg{position:relative;width:auto;height:min(82svh,880px);aspect-ratio:.72;margin:0;background:none;display:block;z-index:1;
-  transform:scale(.9) translateY(14px);opacity:0;transition:transform 1.1s cubic-bezier(.2,.8,.2,1) .1s,opacity .8s ease .1s}
-#prodSheet.open .pimg{transform:none;opacity:1}
-#prodSheet .pimg img{width:100%;height:100%;max-width:none;object-fit:contain;
-  filter:drop-shadow(0 40px 34px rgba(0,0,0,.9)) drop-shadow(0 -2px 14px rgba(255,226,196,.14)) brightness(1.18) contrast(1.06)}
-#prodSheet .pimg .lit{position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;
-  background:radial-gradient(ellipse 65% 48% at 50% 16%,#fff6e8,rgba(255,228,196,.6) 45%,rgba(255,210,170,0) 78%),linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.45))}
-#prodSheet .pimg.sold .lit{display:none}
-#prodSheet .pimg.sold img{filter:grayscale(1) brightness(1.1) contrast(.85) drop-shadow(0 0 3px rgba(231,77,2,.9));opacity:.85}
-.pimg.swap img{animation:swap .6s cubic-bezier(.2,.8,.2,1)}
-@keyframes swap{from{opacity:0;transform:translateY(10px) scale(.97)}}
-.pnav{position:absolute;top:50%;z-index:2;width:56px;height:56px;margin-top:-28px;font-size:30px;line-height:1;color:var(--muted);border-radius:50%;transition:color .2s,background .2s}
-.pnav:hover{color:var(--ink);background:rgba(255,255,255,.05)}
-.pnav.prev{left:12px}.pnav.next{right:12px}
-#prodSheet .card{width:auto;max-height:none;height:100svh;background:linear-gradient(90deg,rgba(8,3,3,0),rgba(8,3,3,.85) 12%);border:0;border-left:1px solid var(--line);
-  padding:clamp(56px,9svh,96px) 36px 32px;display:flex;flex-direction:column;justify-content:safe center;overflow-y:auto;transform:translateX(24px);opacity:0;
-  transition:transform .9s cubic-bezier(.2,.8,.2,1) .35s,opacity .7s ease .35s}
-#prodSheet.open .card{transform:none;opacity:1}
-#prodSheet .card h2{font-size:clamp(44px,4.4vw,64px)}
-@media (max-width:860px){
-  .pview{grid-template-columns:1fr;grid-template-rows:62svh auto;height:auto;min-height:100svh}
-  #prodSheet{overflow-y:auto}
-  #prodSheet .pimg{height:56svh}
-  #prodSheet .card{height:auto;border-left:0;border-top:1px solid var(--line);padding:24px 22px 40px;background:#0a0404;justify-content:flex-start}
-  .pnav{width:46px;height:46px;margin-top:-23px}
+/* ===== The Seal: quiet black lacquer, cream engraving, one red ======================= */
+:root{--bg:#000;--ink:#efe6d6;--muted:#9a8f84;--red:#a30d0e;--crimson:#a30d0e;--line:#2a2220}
+body::after{animation:none;opacity:.05}
+body::before{background:radial-gradient(110% 80% at 50% 50%,transparent 50%,rgba(0,0,0,.7) 85%,#000)}
+#heatwash{background:radial-gradient(55% 50% at 50% 50%,rgba(163,13,14,.42),rgba(163,13,14,.08) 60%,transparent 80%)}
+.mark{display:inline-flex;align-items:center;gap:10px;letter-spacing:.32em;font-weight:500;font-size:14px}
+.mark b{color:var(--ink);font-weight:500}
+.crest{width:13px;height:auto;display:block}
+.drop{letter-spacing:.42em;font-size:11px}
+.ctrl button{border-color:rgba(239,230,214,.16);border-radius:0;font-size:11px;letter-spacing:.24em}
+.ctrl button[aria-pressed="true"]{background:none;border-color:var(--red);color:var(--ink)}
+.quote{font-size:clamp(20px,2.6vw,30px);color:var(--ink);opacity:.92}
+.count{gap:clamp(14px,2.6vw,30px);margin-top:10px}
+.count span{color:var(--ink);font-weight:400;letter-spacing:.02em;font-size:clamp(30px,6vw,52px)}
+.count div+div span::before{content:"";}
+.count small{font-size:9px;letter-spacing:.42em;margin-top:6px}
+/* disc: lacquer body, engraved bands, a single red groove for the pieces */
+#disc{background:radial-gradient(circle at 50% 50%,#000 0 44%,#070505 44.2% 100%);box-shadow:0 0 0 1px rgba(239,230,214,.06),0 40px 120px rgba(0,0,0,.9)}
+#disc::before{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;z-index:2;
+background:conic-gradient(from 210deg,transparent 0 30%,rgba(239,230,214,.07) 38%,transparent 46% 80%,rgba(239,230,214,.04) 88%,transparent 95%)}
+#spray{display:none}
+#groove circle{stroke:rgba(163,13,14,.0)}
+.core{width:20%;background:radial-gradient(circle,rgba(163,13,14,.18),rgba(0,0,0,0) 70%)}
+.logo img{animation:none;filter:none}
+.staged .logo{opacity:0;transform:scale(.9)}
+.staged #forge{opacity:0}
+#stage{width:40%;height:52%}
+#stage img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 26px 30px rgba(0,0,0,.95)) brightness(1.04)}
+#stage .sheen::before{background:linear-gradient(100deg,transparent,rgba(255,240,225,.22) 50%,transparent)}
+.staged .item.on{opacity:0}
+.item.far{opacity:.55}
+.item.on::after{background:var(--red);box-shadow:none;width:1px}
+.win{color:var(--muted);letter-spacing:.42em;font-size:10px}
+.win .no{font-weight:400;font-size:30px}
+.win .no i{color:var(--muted)}
+.win em{color:var(--ink)}
+.guide{display:none!important}
+.hint{font-size:10px;letter-spacing:.42em}
+.meter{width:96px;height:1px;background:rgba(239,230,214,.14)}
+.ticker{display:none}
+.item.ghost img{filter:brightness(0) drop-shadow(0 0 1px rgba(239,230,214,.6));opacity:1}
+main{padding-bottom:calc(max(14px,env(safe-area-inset-bottom)) + 18px)}
+#embers{opacity:.7;filter:none}
+/* card: gallery placard */
+.sheet{background:rgba(0,0,0,.9);backdrop-filter:none}
+.card{background:#050404;border-color:rgba(239,230,214,.1);border-radius:0;padding:32px 26px}
+.pimg{background:radial-gradient(circle at 50% 48%,rgba(163,13,14,.22),#000 68%);border:1px solid rgba(239,230,214,.06)}
+.kick{color:var(--muted)}.card .kick{color:var(--muted);letter-spacing:.42em}
+.card h2{font-size:44px}
+.card .pnote{color:var(--ink);opacity:.85}
+.prow strong{color:var(--ink);font-weight:400;font-size:28px;letter-spacing:.04em}
+.btn{background:var(--red);border-radius:0;letter-spacing:.34em;font-size:13px;min-height:54px}
+.btn:hover{background:#b8100f}
+.pfit,.sizes li,.tiers div{border-color:rgba(239,230,214,.1)}
+.tiers span,.sizes em{color:var(--ink)}
+.pfit svg,.sizes svg{color:var(--red)}
+.flash{background:radial-gradient(circle,rgba(239,230,214,.25),rgba(163,13,14,.55) 35%,transparent 75%)}
+@media (max-width:640px){
+  main{padding-top:calc(max(14px,env(safe-area-inset-top)) + 50px)}
+  .discbox{--disc:min(100cqw + 0px,100cqh - 70px,1000px)}
+  #stage{width:46%;height:56%}
 }
-@media (prefers-reduced-motion:reduce){#prodSheet .pimg,#prodSheet .card{transition:opacity .3s;transform:none}.pimg.swap img{animation:none}}
 
-/* ===== deep space: the page is the sky, the wheel is the roof overhead ===== */
-#space{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;background:#030104}
-html,body{background:#030104}
-@keyframes arrive{from{transform:scale(.18);opacity:0}35%{opacity:1}to{transform:none;opacity:1}}
-@keyframes rise{from{opacity:0;transform:translateY(10px)}}
-.stagewrap{animation:arrive 3.2s cubic-bezier(.12,.82,.22,1) both}
-.head,.side,header{animation:rise 1.4s cubic-bezier(.2,.8,.2,1) 2.2s both}
-@media (prefers-reduced-motion:reduce){.stagewrap,.head,.side,header{animation:none}}
+/* round 2: bigger piece, quieter disc */
+#disc::before{display:none}
+#stage{width:50%;height:62%}
+.staged .item{opacity:.12!important}
+.item{transition:opacity .6s ease}
+#disc{background:radial-gradient(circle at 50% 50%,#000 0 60%,#060404 60.2% 100%)}
+@media (max-width:640px){#stage{width:56%;height:68%}.discbox{--disc:min(100cqw + 24px,100cqh - 40px,1000px)}}
 
-/* tier filter: three fires, from a spark to the full blaze */
-.cats{display:flex;justify-content:center;gap:2px;margin:0 0 10px}
-.cats button{position:relative;display:flex;flex-direction:column;align-items:center;min-width:74px;min-height:48px;padding:6px 10px 8px;color:var(--muted);transition:color .3s}
-.cats b{font-family:"Cormorant",serif;font-style:italic;font-weight:500;font-size:22px;line-height:1;letter-spacing:0}
-.cats small{font-size:10px;letter-spacing:.14em;margin-top:4px;opacity:.75}
-.cats button::after{content:"";position:absolute;left:50%;bottom:0;width:0;height:2px;background:var(--red);box-shadow:0 0 10px var(--red),0 0 2px #ffb08a;transform:translateX(-50%);transition:width .45s cubic-bezier(.2,.8,.2,1)}
-.cats button[aria-pressed="true"]{color:var(--ink)}
-.cats button[aria-pressed="true"]::after{width:28px}
-.cats button:hover{color:var(--ink)}
-.cats button:focus-visible{outline:1px solid var(--red);outline-offset:2px}
-.cats[hidden]{display:none}
-.cats.kinds{margin-top:-6px}
-.cats.kinds button{min-height:40px;padding-top:4px}
-.cats.kinds b{font-size:18px}
-.cats button[aria-disabled="true"]{opacity:.28;pointer-events:none}
-@media (max-height:700px){.cats{margin-bottom:4px}.cats button{min-height:42px;padding:4px 8px 6px}.cats b{font-size:19px}.cats.kinds b{font-size:16px}}
-@media (min-width:1200px){.cats{justify-content:flex-end}}
-.item.hid{opacity:0!important;pointer-events:none;transition:opacity .45s ease}
-
-/* ===== intro: two fires meet, the mark is forged, then flies into the heart of the disc ===== */
-#intro{position:fixed;inset:0;z-index:80;display:grid;place-items:center;overflow:hidden;cursor:pointer;
-background:radial-gradient(120% 80% at 50% 55%,#0d0406 0%,#030104 60%,#000 100%);transition:background 1s ease}
-#intro.out{background:transparent;pointer-events:none}
-#intro canvas{position:absolute;inset:0;width:100%;height:100%}
-#intro .iwrap{position:relative;display:flex;flex-direction:column;align-items:center;gap:min(3.2vh,26px);transform:translateY(-2vh)}
-#intro .imark{position:relative;width:min(30vw,24vh,190px);aspect-ratio:420/633;opacity:0;transform:scale(.55);filter:blur(10px) brightness(2.4)}
-#intro .imark i{position:absolute;inset:0;-webkit-mask:url(assets/img/flame.png) center/contain no-repeat;mask:url(assets/img/flame.png) center/contain no-repeat;
-background:linear-gradient(115deg,#5e0606 0%,#a30d0d 30%,#d4200f 46%,#ffd7a0 50%,#e0461a 54%,#a30d0d 70%,#4a0505 100%);background-size:300% 100%;background-position:100% 0}
-#intro .imark::after{content:"";position:absolute;inset:-35%;z-index:-1;background:radial-gradient(closest-side,rgba(255,120,40,.55),rgba(200,18,15,.25) 45%,transparent 75%);filter:blur(8px)}
-#intro .iword{text-align:center;opacity:0}
-#intro .iword b{display:block;font-weight:500;font-size:clamp(22px,4.4vw,44px);letter-spacing:.9em;margin-right:-.9em;
-background:linear-gradient(100deg,#b99a6a 0%,#f6e7c8 40%,#fff 50%,#f6e7c8 60%,#b99a6a 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
-#intro .iword b em{font-style:normal;background:linear-gradient(100deg,#8e0b0b,#e8261a 50%,#8e0b0b);-webkit-background-clip:text;background-clip:text;color:transparent}
-#intro .iword hr{width:0;height:1px;border:0;margin:14px auto 12px;background:linear-gradient(90deg,transparent,#c9a46a,transparent)}
-#intro .iword small{display:block;font-family:"Cormorant",serif;font-style:italic;font-size:clamp(15px,2vw,20px);letter-spacing:.18em;color:#cbb79a}
-#intro .iskip{position:absolute;right:18px;bottom:max(18px,env(safe-area-inset-bottom));font-size:10px;letter-spacing:.4em;color:rgba(241,232,216,.4)}
-html.intro .stagewrap,html.intro .head,html.intro .side,html.intro header{animation-play-state:paused}
-html.intro #core{opacity:0}
-#core{transition:opacity .5s ease}
+/* card: photo strip and details */
+.pthumbs{display:flex;gap:6px;overflow-x:auto;margin:-8px 0 16px;scrollbar-width:none}
+.pthumbs button{flex:none;width:56px;height:56px;border:1px solid rgba(239,230,214,.1);background:#000;display:grid;place-items:center;padding:4px;opacity:.55;transition:opacity .2s,border-color .2s}
+.pthumbs button[aria-current]{opacity:1;border-color:var(--red)}
+.pthumbs img{max-width:100%;max-height:100%;object-fit:contain}
+.pfit{flex-direction:column;align-items:stretch;gap:10px}
+.pfit .frow{display:flex;gap:12px;align-items:center}
+.pspec{margin:0 0 14px;border-top:1px solid rgba(239,230,214,.1)}
+.pspec div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid rgba(239,230,214,.1);font-size:13px;letter-spacing:.04em}
+.pspec dt{color:var(--muted)}.pspec dd{text-align:right;color:var(--ink)}
 </style>
 </head>
 <body>
-<div id="intro" aria-hidden="true">
-  <canvas id="ifire"></canvas>
-  <div class="iwrap">
-    <div class="imark" id="imark"><i></i></div>
-    <div class="iword" id="iword"><b>ULAAN <em>GAL</em></b><hr><small>Улаан Гал · Drop 001</small></div>
-  </div>
-  <span class="iskip">АЛГАСАХ</span>
-</div>
-<canvas id="space" aria-hidden="true"></canvas>
 <canvas id="embers" aria-hidden="true"></canvas>
 <div id="heatwash" aria-hidden="true"></div>
 <div class="flash" id="flash" aria-hidden="true"></div>
 
 <header class="bar top">
-  <a class="mark" href="#" aria-label="Ulaan Gal">ULAAN <b>GAL</b></a>
+  <a class="mark" href="#" aria-label="Ulaan Gal"><img class="crest" src="assets/img/flame.png" alt="">ULAAN <b>GAL</b></a>
   <span class="drop" id="droplabel">DROP 001</span>
   <div class="ctrl">
     <button id="snd" aria-pressed="false" aria-label="Галын дуу асаах">ДУУ</button>
@@ -438,15 +371,13 @@ html.intro #core{opacity:0}
     <p class="win" id="win" aria-live="polite"></p>
     <canvas id="flames" aria-hidden="true"></canvas>
     <div id="disc" role="slider" tabindex="0" aria-label="Дискийг эргүүлж гал гарга" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-      <i class="rim r4" aria-hidden="true"></i><i class="rim r3" aria-hidden="true"></i><i class="rim r2" aria-hidden="true"></i><i class="rim r1" aria-hidden="true"></i>
       <canvas id="spray" aria-hidden="true"></canvas>
       <svg id="rings" viewBox="0 0 1000 1000" aria-hidden="true"></svg>
       <svg id="groove" viewBox="0 0 1000 1000" aria-hidden="true"><circle id="groovec" cx="500" cy="500" r="355" fill="none" stroke="rgba(5,2,2,.93)" stroke-width="0"/><circle id="groovei" cx="500" cy="500" r="355" fill="none" stroke="rgba(200,18,15,.45)" stroke-width="1.5"/><circle id="groovee" cx="500" cy="500" r="355" fill="none" stroke="rgba(200,18,15,.45)" stroke-width="1.5"/></svg>
       <div class="layer" id="items"></div>
       <div class="core" id="core" aria-hidden="true"><div class="logo" id="logo"><img src="assets/img/flame.png" alt=""></div><canvas id="forge"></canvas></div>
       <canvas id="fuse" aria-hidden="true"></canvas>
-      <i class="dlight" aria-hidden="true"></i>
-      <div id="stage"><img alt="" draggable="false"><i class="lit" aria-hidden="true"></i><i class="sheen" aria-hidden="true"></i></div>
+      <div id="stage"><img alt="" draggable="false"><i class="sheen" aria-hidden="true"></i></div>
       <div class="guide" id="guide" aria-hidden="true">
         <svg viewBox="0 0 1000 1000">
           <path id="gpath" class="garc" d="M 110 318 A 430 430 0 0 1 890 318"/>
@@ -460,16 +391,6 @@ html.intro #core{opacity:0}
   </div>
 
   <aside class="side">
-    <div class="cats" id="cats" role="group" aria-label="Цувралаар шүүх">
-      <button data-cat="" aria-pressed="true"><b>Бүгд</b><small id="cat-all"></small></button>
-      <button data-cat="Оч" aria-pressed="false"><b>Оч</b><small>49,000₮</small></button>
-      <button data-cat="Дөл" aria-pressed="false"><b>Дөл</b><small>69,000₮</small></button>
-      <button data-cat="Гал" aria-pressed="false"><b>Гал</b><small>99,000₮</small></button>
-    </div>
-    <div class="cats kinds" id="kinds" role="group" aria-label="Юу багтахаар нь шүүх">
-      <button data-kind="lip" aria-pressed="false"><b>Будаг</b><small>Dior · YSL</small></button>
-      <button data-kind="lighter" aria-pressed="false"><b>Асаагуур · Гялгар</b><small>Lighter · Lip gloss</small></button>
-    </div>
     <div class="hint"><span id="hinttext">Дискийг эргүүл. Гал гарга.</span><span class="meter" aria-hidden="true"><i id="meter"></i></span></div>
   </aside>
 </main>
@@ -482,19 +403,16 @@ html.intro #core{opacity:0}
 
 <!-- product -->
 <div class="sheet" id="prodSheet" role="dialog" aria-modal="true" aria-labelledby="p-h">
-  <button class="x" data-close aria-label="Хаах">×</button>
-  <div class="pview">
-    <div class="pstage">
-      <div class="pimg"><img id="p-img" alt=""><i class="lit" aria-hidden="true"></i></div>
-      <button class="pnav prev" id="p-prev" aria-label="Өмнөх">‹</button>
-      <button class="pnav next" id="p-next" aria-label="Дараах">›</button>
-    </div>
-    <div class="card">
+  <div class="card">
+    <button class="x" data-close aria-label="Хаах">×</button>
+    <div class="pimg"><img id="p-img" alt=""></div>
+    <div class="pthumbs" id="p-thumbs" hidden></div>
     <p class="kick" id="p-no"></p>
     <h2 id="p-h"></h2>
     <p class="pnote" id="p-note"></p>
     <div class="pstory" id="p-story" hidden><div class="mn"></div><div class="en" lang="en"></div></div>
     <div class="pfit" id="p-fit" hidden></div>
+    <dl class="pspec" id="p-spec" hidden></dl>
     <p>Нэг л ширхэг. Дахин хийгдэхгүй.</p>
     <div class="prow"><span class="fine" id="p-tier"></span><strong id="p-price"></strong></div>
     <a class="btn" id="p-cta" href="https://ig.me/m/ulaangal.official_" target="_blank" rel="noopener">DM-ЭЭР АВАХ</a>
@@ -503,7 +421,6 @@ html.intro #core{opacity:0}
       <a class="btn ghost" href="https://ig.me/m/ulaangal.official_" target="_blank" rel="noopener" style="margin-top:6px">ӨӨРИЙН ГАЛАА ЗАХИАЛАХ</a>
     </div>
     <p class="fine" style="margin-top:14px">Шилжүүлэг + screenshot. Эхэлж төлсөн хүнийх болно. Улаанбаатарт хүргэлт үнэгүй.</p>
-  </div>
   </div>
 </div>
 
@@ -554,33 +471,42 @@ const TIERS = { "Оч": "49,000₮", "Дөл": "69,000₮", "Гал": "99,000₮
    The page checks it every 30 seconds; a piece that turns "sold" burns away live.
    This list is only the fallback if that file can't be read. */
 const FITS = {
-  lighter: { t: "Асаагуур эсвэл уруулын гялгар багтана", s: "BIC Maxi · Lip gloss", i: '<rect x="13" y="10" width="14" height="27" rx="3"/><path d="M15 10V5h10v5M19 3v2"/>' },
+  lighter: { t: "Том асаагуур багтана", s: "BIC Maxi хэмжээтэй", i: '<rect x="13" y="10" width="14" height="27" rx="3"/><path d="M15 10V5h10v5M19 3v2"/>' },
   round:   { t: "Дугуй уруулын будаг багтана", s: "Энгийн хэмжээтэй", i: '<rect x="14" y="19" width="12" height="18" rx="1"/><path d="M16 19v-8l8-5v13"/>' },
   square:  { t: "Том дөрвөлжин уруулын будаг багтана", s: "YSL", i: '<rect x="11" y="18" width="18" height="19"/><path d="M14 18v-8l12-4v12"/>' },
-  gloss:   { t: "Уруулын гялгар эсвэл асаагуур багтана", s: "Lip gloss · BIC Maxi", i: '<rect x="15" y="17" width="10" height="20" rx="2"/><rect x="16" y="5" width="8" height="12" rx="4"/>' },
+  gloss:   { t: "Уруулын гялгар багтана", s: "Энгийн хэмжээтэй", i: '<rect x="15" y="17" width="10" height="20" rx="2"/><rect x="16" y="5" width="8" height="12" rx="4"/>' },
 };
 const fitSvg = k => `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">${FITS[k].i}</svg>`;
 const PRODUCTS = [
-  {"no": 1, "name": "Бүргэд", "note": "Алсыг харна.", "fit": "round", "img": "assets/img/n/case-bordo.webp", "tier": "Гал", "status": "open", "story": {"mn": ["Бүргэд өглөөний анхны гэрлийг хүнээс түрүүлж хардаг.", "Ганцаараа ниснэ. Тэнгэрийг захирна.", "1 бол эхний, хамгийн дээд нь.", "Ганц л хийгдсэн."], "en": ["The eagle sees the first light before anyone.", "Flies alone. Rules the sky.", "1 is the first, the highest.", "Only one was made."]}},
-  {"no": 2, "name": "Ирвэс", "note": "Чимээгүй ирж, бүгдийг эзэмшинэ.", "fit": "round", "img": "assets/img/n/case-leopard.webp", "tier": "Гал", "status": "open"},
-  {"no": 3, "name": "Зараа", "note": "Өөрийгөө хамгаалж чадна.", "fit": "round", "img": "assets/img/n/case-zaraa.webp", "tier": "Дөл", "status": "open"},
-  {"no": 4, "name": "Галт гүрвэл", "note": "Галд түлэгдэхгүй.", "fit": "round", "img": "assets/img/n/case-red-lizard.webp", "tier": "Дөл", "status": "open", "story": {"mn": ["Галт гүрвэл галын дунд амьдардаг.", "Улаан Гал шиг.", "4 бол дөрвөн зүг.", "Ганц л хийгдсэн."], "en": ["The salamander lives in the fire.", "Like Ulaan Gal.", "4 is the four directions.", "Only one was made."]}},
-  {"no": 5, "name": "Галт шувуу", "note": "Өөрийн галаас дахин мандана.", "fit": "square", "img": "assets/img/n/case-red-wave.webp", "tier": "Дөл", "status": "open", "story": {"mn": ["Долгионт ирмэг нь түүний өд.", "Галт шувуу хэзээ ч унтардаггүй.", "5 бол таван махбод.", "Ганц л хийгдсэн."], "en": ["The scalloped edge is its feathers.", "The fire bird never goes out.", "5 is the five elements.", "Only one was made."]}},
-  {"no": 6, "name": "Үнэг", "note": "Бусдын харахгүйг харна.", "fit": "square", "img": "assets/img/n/case-red-plain.webp", "tier": "Оч", "status": "open", "story": {"mn": ["Цасан дээрх улаан үнэг.", "Хурц шүд, хурц ухаан.", "6 бол зургаа дахь мэдрэмж.", "Ганц л хийгдсэн."], "en": ["A red fox in the snow.", "Sharp teeth, sharp mind.", "6 is the sixth sense.", "Only one was made."]}},
-  {"no": 7, "name": "Луу", "note": "Луу эзнээ хүлээж байна.", "fit": "square", "img": "assets/img/n/case-luu.webp", "tier": "Гал", "status": "open", "reveal": true, "story": {"mn": ["Агуу гайхамшигт луунаас сэдэвлэсэн.", "Гал, дулаан мэдрэмжийг хайж байгаа хүнд.", "7 бол аз, Долоон бурхан.", "Ганц л хийгдсэн."], "en": ["Made from the great dragon.", "For the one who looks for fire and warmth.", "7 is luck, the seven stars.", "Only one was made."]}},
-  {"no": 8, "name": "Бодон", "note": "Хэнээс ч буцахгүй.", "fit": "lighter", "img": "assets/img/n/case-boar.webp", "tier": "Оч", "status": "open"},
-  {"no": 9, "name": "Туулай", "note": "Хурдан. Сэргэлэн.", "fit": "gloss", "img": "assets/img/n/case-bunny.webp", "tier": "Оч", "status": "open"},
-  {"no": 10, "name": "Кобра", "note": "Хор нь гоо үзэсгэлэнд нуугдана.", "fit": "gloss", "img": "assets/img/n/case-cobra.webp", "tier": "Гал", "status": "open"},
-  {"no": 11, "name": "Мануул", "note": "Чимээгүй. Ганцаараа. Догшин.", "fit": "lighter", "img": "assets/img/n/case-manuul.webp", "tier": "Оч", "status": "open"},
-  {"no": 12, "name": "Шар үнэг", "note": "Ухаанаараа ялна.", "fit": "lighter", "img": "assets/img/n/case-yfox.webp", "tier": "Гал", "status": "open"},
-  {"no": 13, "name": "Чоно", "note": "Сүргээ хэзээ ч орхихгүй.", "fit": "round", "img": "assets/img/n/case-wolf.webp", "tier": "Дөл", "status": "open"},
-  {"no": 14, "name": "Тогоруу", "note": "Өндөрт, ганцаараа.", "fit": "round", "img": "assets/img/n/case-crane.webp", "tier": "Дөл", "status": "open"},
-  {"no": 15, "name": "Шилүүс", "note": "Харанхуйд ч тод харна.", "fit": "gloss", "img": "assets/img/n/case-lynx.webp", "tier": "Дөл", "status": "open"},
-  {"no": 19, "name": "Хар мустанг", "note": "Сүр жавхаагаа өөртөө нэм.", "fit": "lighter", "img": "assets/img/n/case-mustang.webp", "tier": "Оч", "status": "open", "reveal": true, "story": {"mn": ["Хар морь хэзээд толгойгоо өндөр барьдаг.", "Зэрлэг. Зоригтой. Хийморьлог.", "Үүнээс сэдэвлэн бүтээсэн Хар мустанг танд эр зориг, хийморь, өөртөө итгэх итгэлийг өгнө гэж найдаж байна.", "Ганц л хийгдсэн."], "en": ["A black horse always holds its head high.", "Wild. Brave. Full of spirit.", "Black Mustang was made from that feeling. I hope it gives you courage, spirit and faith in yourself.", "Only one was made."]}}
+  {"no": 1, "name": "Чоно", "note": "Сүргээ хэзээ ч орхихгүй.", "fit": ["round"], "img": "assets/img/case-01-chono-main.webp", "imgs": ["assets/img/case-01-chono-main.webp", "assets/img/case-01-chono-back.webp", "assets/img/case-01-chono-item1.webp"], "tier": "Дөл", "status": "open", "leather": "Үхрийн арьс", "clip": "Хар хавчаар, гинж", "studs": "мөнгөлөг хадаас, мөнгөлөг цагираг"},
+  {"no": 2, "name": "Ирвэс", "note": "Чимээгүй ирж, бүгдийг эзэмшинэ.", "fit": ["round"], "img": "assets/img/case-02-irves-main.webp", "imgs": ["assets/img/case-02-irves-main.webp", "assets/img/case-02-irves-item2.webp", "assets/img/case-02-irves-detail1.webp"], "tier": "Гал", "status": "open", "leather": "Үхрийн арьс", "clip": "Хар хавчаар", "studs": "мөнгөлөг, хар хадаас, хар цагираг"},
+  {"no": 3, "name": "Зараа", "note": "Өөрийгөө хамгаалж чадна.", "fit": ["round", "gloss"], "img": "assets/img/case-03-zaraa-front.webp", "imgs": ["assets/img/case-03-zaraa-front.webp", "assets/img/case-03-zaraa-back.webp", "assets/img/case-03-zaraa-item1.webp", "assets/img/case-03-zaraa-item2.webp"], "tier": "Дөл", "status": "open", "leather": "Тосон боловсруулалттай үхрийн арьс", "clip": "Хар хавчаар", "studs": "хар хадаас, хар цагираг, галын хэлбэртэй хавтас"},
+  {"no": 4, "name": "Тас", "fit": ["lighter"], "img": "assets/img/case-04-tas-front.webp", "imgs": ["assets/img/case-04-tas-front.webp", "assets/img/case-04-tas-back.webp", "assets/img/case-04-tas-item1.webp", "assets/img/case-04-tas-item2.webp", "assets/img/case-04-tas-detail1.webp"], "tier": "Дөл", "status": "open", "leather": "Үхрийн арьс", "clip": "Хар хавчаар", "studs": "мөнгөлөг хадаас, хар цагираг"},
+  {"no": 5, "name": "Хар морь", "note": "Сүр жавхаагаа өөртөө нэм.", "fit": ["lighter"], "img": "assets/img/case-05-kharmori-item1.webp", "imgs": ["assets/img/case-05-kharmori-item1.webp", "assets/img/case-05-kharmori-item2.webp", "assets/img/case-05-kharmori-detail1.webp"], "tier": "Оч", "status": "open", "leather": "Үхрийн арьс", "clip": "Хар хавчаар", "studs": "мөнгөлөг хадаас, хар оосор", "reveal": true, "story": {"mn": ["Хар морь хэзээд толгойгоо өндөр барьдаг.", "Зэрлэг. Зоригтой. Хийморьлог.", "Үүнээс сэдэвлэн бүтээсэн Хар морь танд эр зориг, хийморь, өөртөө итгэх итгэлийг өгнө гэж найдаж байна.", "Ганц л хийгдсэн."], "en": ["A black horse always holds its head high.", "Wild. Brave. Full of spirit.", "Khar Mori was made from that feeling. I hope it gives you courage, spirit and faith in yourself.", "Only one was made."]}},
+  {"no": 6, "name": "Туулай", "note": "Хурдан. Сэргэлэн.", "fit": ["gloss"], "img": "assets/img/case-06-tuulai-front.webp", "imgs": ["assets/img/case-06-tuulai-front.webp", "assets/img/case-06-tuulai-back.webp", "assets/img/case-06-tuulai-item1.webp", "assets/img/case-06-tuulai-item2.webp", "assets/img/case-06-tuulai-detail1.webp"], "tier": "Дөл", "status": "open", "leather": "Үхрийн арьс", "clip": "Хар хавчаар", "studs": "мөнгөлөг хадаас, товгор галын хээ"},
+  {"no": 7, "name": "Луу", "note": "Луу эзнээ хүлээж байна.", "fit": ["square"], "img": "assets/img/case-07-luu-front.webp", "imgs": ["assets/img/case-07-luu-front.webp", "assets/img/case-07-luu-back.webp", "assets/img/case-07-luu-item1.webp", "assets/img/case-07-luu-item2.webp"], "tier": "Гал", "status": "open", "leather": "Үхрийн арьс", "clip": "Хар хавчаар", "studs": "хар хадаас", "reveal": true, "story": {"mn": ["Агуу гайхамшигт луунаас сэдэвлэсэн.", "Гал, дулаан мэдрэмжийг хайж байгаа хүнд.", "Ганц л хийгдсэн."], "en": ["Made from the great dragon.", "For the one who looks for fire and warmth.", "Only one was made."]}},
+  {"no": 8, "name": "Могой", "fit": ["gloss"], "img": "assets/img/case-08-mogoi-front.webp", "imgs": ["assets/img/case-08-mogoi-front.webp", "assets/img/case-08-mogoi-back.webp", "assets/img/case-08-mogoi-item1.webp", "assets/img/case-08-mogoi-item2.webp"], "tier": "Гал", "status": "open", "leather": "Үхрийн арьс", "clip": "Хар хавчаар", "studs": "мөнгөлөг хадаас, хар галын шошго"},
+  {"no": 9, "name": "Аргаль", "fit": ["lighter", "gloss"], "img": "assets/img/case-09-argali-front.webp", "imgs": ["assets/img/case-09-argali-front.webp", "assets/img/case-09-argali-back.webp", "assets/img/case-09-argali-item1.webp", "assets/img/case-09-argali-item2.webp"], "tier": "Дөл", "status": "open", "leather": "Үхрийн арьс", "clip": "Хар хавчаар", "studs": "мөнгөлөг, хар хадаас, Улаан Гал сийлбэр"},
+  {"no": 10, "name": "Тахь", "fit": ["lighter"], "img": "assets/img/case-10-takhi-front.webp", "imgs": ["assets/img/case-10-takhi-front.webp", "assets/img/case-10-takhi-back.webp", "assets/img/case-10-takhi-detail2.webp", "assets/img/case-10-takhi-detail3.webp"], "tier": "Оч", "status": "open", "leather": "Үхрийн арьс", "clip": "Мөнгөлөг хавчаар", "studs": "мөнгөлөг хадаас"},
+  {"no": 11, "name": "Марал", "fit": ["lighter", "round"], "img": "assets/img/case-11-maral-front.webp", "imgs": ["assets/img/case-11-maral-front.webp", "assets/img/case-11-maral-back.webp", "assets/img/case-11-maral-item1.webp", "assets/img/case-11-maral-item2.webp"], "tier": "Дөл", "status": "open", "leather": "Үхрийн арьс", "clip": "Хар хавчаар", "studs": "мөнгөлөг хадаас"},
+  {"no": 12, "name": "Шар үнэг", "note": "Ухаанаараа ялна.", "fit": ["lighter"], "img": "assets/img/case-12-sharuneg-item1.webp", "imgs": ["assets/img/case-12-sharuneg-item1.webp", "assets/img/case-12-sharuneg-front.webp", "assets/img/case-12-sharuneg-item2.webp"], "tier": "Гал", "status": "open", "leather": "Үхрийн арьс", "clip": "Мөнгөлөг эргэдэг дэгээ", "studs": "гуулин хадаас, хадаастай хар оосор"},
+  {"no": 13, "name": "Шилүүс", "note": "Харанхуйд ч тод харна.", "fit": ["gloss"], "img": "assets/img/case-13-shiluus-front.webp", "imgs": ["assets/img/case-13-shiluus-front.webp", "assets/img/case-13-shiluus-back.webp", "assets/img/case-13-shiluus-item1.webp"], "tier": "Дөл", "status": "open", "leather": "Үхрийн арьс", "clip": "Хар хавчаар", "studs": "хар хадаас"},
+  {"no": 14, "name": "Хэрээ", "fit": ["lighter"], "img": "assets/img/case-14-kheree-item1.webp", "imgs": ["assets/img/case-14-kheree-item1.webp", "assets/img/case-14-kheree-back.webp", "assets/img/case-14-kheree-item2.webp"], "tier": "Дөл", "status": "open", "leather": "Үхрийн арьс", "clip": "Мөнгөлөг хавчаар", "studs": "мөнгөлөг хадаас, мөнгөлөг цагираг"},
+  {"no": 15, "name": "Галт шувуу", "note": "Өөрийн галаас дахин мандана.", "fit": ["square"], "img": "assets/img/case-15-galtshuvuu-item1.webp", "imgs": ["assets/img/case-15-galtshuvuu-item1.webp", "assets/img/case-15-galtshuvuu-back.webp", "assets/img/case-15-galtshuvuu-item2.webp", "assets/img/case-15-galtshuvuu-detail1.webp"], "tier": "Оч", "status": "open", "leather": "Үхрийн арьс", "clip": "Хар хавчаар", "studs": "хар хадаас, улаан галын шошго", "story": {"mn": ["Галт шувуу хэзээ ч унтардаггүй.", "Ганц л хийгдсэн."], "en": ["The fire bird never goes out.", "Only one was made."]}},
+  {"no": 16, "name": "Улаан үнэг", "fit": ["lighter"], "img": "assets/img/case-16-ulaanuneg-item1.webp", "imgs": ["assets/img/case-16-ulaanuneg-item1.webp", "assets/img/case-16-ulaanuneg-item2.webp", "assets/img/case-16-ulaanuneg-item3.webp"], "tier": "Оч", "status": "open", "leather": "Үхрийн арьс", "clip": "Мөнгөлөг хавчаар", "studs": "мөнгөлөг хадаас, Улаан Гал оосор"},
+  {"no": 17, "name": "Хун", "fit": ["gloss"], "img": "assets/img/case-17-khun-item1.webp", "imgs": ["assets/img/case-17-khun-item1.webp"], "tier": "Оч", "status": "open", "leather": "Илгэ", "clip": "Хар хавчаар", "studs": "хар хадаас"},
+  {"no": 18, "name": "Бар", "fit": ["round"], "img": "assets/img/case-18-bars-item1.webp", "imgs": ["assets/img/case-18-bars-item1.webp", "assets/img/case-18-bars-item2.webp"], "tier": "Гал", "status": "open", "leather": "Үхрийн арьс, Хонины арьс", "clip": "Хар хавчаар", "studs": "мөнгөлөг хадаас"},
+  {"no": 19, "name": "Зээр", "fit": ["square"], "img": "assets/img/case-19-zeer-item1.webp", "imgs": ["assets/img/case-19-zeer-item1.webp", "assets/img/case-19-zeer-item2.webp"], "tier": "Дөл", "status": "open", "leather": "Хонины арьс", "clip": "Хар хавчаар", "studs": "хар хадаас"},
+  {"no": 20, "name": "Бүргэд", "note": "Алсыг харна.", "fit": ["square"], "img": "assets/img/case-20-burged-item1.webp", "imgs": ["assets/img/case-20-burged-item1.webp", "assets/img/case-20-burged-item2.webp", "assets/img/case-20-burged-detail1.webp"], "tier": "Гал", "status": "open", "leather": "Үхрийн арьс, Хонины арьс", "clip": "Гуулин эргэдэг хавчаар", "studs": "гуулин хадаас, загалмай чимэглэл", "story": {"mn": ["Бүргэд өглөөний анхны гэрлийг хүнээс түрүүлж хардаг.", "Ганцаараа ниснэ. Тэнгэрийг захирна.", "Ганц л хийгдсэн."], "en": ["The eagle sees the first light before anyone.", "Flies alone. Rules the sky.", "Only one was made."]}},
+  {"no": 21, "name": "Тогоруу", "note": "Өндөрт, ганцаараа.", "fit": ["lighter", "gloss"], "img": "assets/img/case-21-togoruu-item1.webp", "imgs": ["assets/img/case-21-togoruu-item1.webp", "assets/img/case-21-togoruu-item2.webp"], "tier": "Оч", "status": "open", "clip": "Мөнгөлөг эргэдэг хавчаар", "studs": "Мөнгөлөг хадаас, мөнгөлөг цагираг"},
+  {"no": 22, "name": "Мануул", "note": "Чимээгүй. Ганцаараа. Догшин.", "fit": ["gloss"], "img": "assets/img/case-22-manuul-item1.webp", "imgs": ["assets/img/case-22-manuul-item1.webp", "assets/img/case-22-manuul-item2.webp", "assets/img/case-22-manuul-detail3.webp"], "tier": "Дөл", "status": "open", "clip": "Хар хавчаар", "studs": "Хар хадаас, хар цагираг, Улаан Гал сийлбэр"},
+  {"no": 23, "name": "Галт гүрвэл", "note": "Галд түлэгдэхгүй.", "fit": ["gloss"], "img": "assets/img/case-23-galtgurvel-item1.webp", "imgs": ["assets/img/case-23-galtgurvel-item1.webp", "assets/img/case-23-galtgurvel-detail2.webp"], "tier": "Дөл", "status": "open", "clip": "Хар хавчаар", "studs": "Хар хадаас, Улаан Гал сийлбэр", "story": {"mn": ["Галт гүрвэл галын дунд амьдардаг.", "Улаан Гал шиг.", "Ганц л хийгдсэн."], "en": ["The salamander lives in the fire.", "Like Ulaan Gal.", "Only one was made."]}},
+  {"no": 24, "name": "Ууль", "note": "Чимээгүй. Шөнийн эзэн.", "fit": ["round"], "img": "assets/img/case-24-nuurs-1.webp", "imgs": ["assets/img/case-24-nuurs-1.webp", "assets/img/case-24-nuurs-2.webp"], "tier": "Дөл", "status": "open", "clip": "Хар хавчаар", "studs": "Мөнгөлөг хадаас, мөнгөлөг цагираг"},
+  {"no": 25, "name": "Хээр", "note": "Хээр морины зүсийн хүрэн.", "fit": ["lighter"], "img": "assets/img/case-25-kheer-1.webp", "imgs": ["assets/img/case-25-kheer-1.webp", "assets/img/case-25-kheer-2.webp"], "tier": "Дөл", "status": "open", "clip": "Хар хавчаар", "studs": "Мөнгөлөг хадаас, мөнгөлөг цагираг"}
 ];
 /* Test buttons on the page for you. Set to false before the site goes public. */
 const PREVIEW = false;
-const HIDDEN = () => 25;           // burnt silhouettes shown before launch
+const HIDDEN = () => PRODUCTS.length;           // burnt silhouettes shown before launch
 const SCRIPT = "ᠤᠯᠠᠭᠠᠨ ᠭᠠᠯ  "; // Ulaan Gal, in Mongol bichig
 /* =================================== */
 
@@ -602,20 +528,14 @@ let isOpen = force === "open" ? true : force === "closed" ? false : Date.now() >
 })();
 
 /* ---------- spray halo (like the paint around the drawing) ---------- */
-function drawSpray() {
+function drawSpray() { return;
   const c = $("#spray"), d = c.getBoundingClientRect().width, dpr = Math.min(2, devicePixelRatio || 1);
   c.width = c.height = Math.round(d * dpr);
   const g = c.getContext("2d"), R = c.width / 2;
   g.clearRect(0, 0, c.width, c.height);
   g.fillStyle = "#000"; g.beginPath(); g.arc(R, R, R * .965, 0, Math.PI * 2); g.fill();
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  { // a clean bevelled edge for the roof instead of the old sparkle ring
-    const e = g.createRadialGradient(R, R, R * .9, R, R, R * .965);
-    e.addColorStop(0, "rgba(40,8,6,0)"); e.addColorStop(.85, "rgba(60,10,8,.55)"); e.addColorStop(1, "rgba(0,0,0,0)");
-    g.fillStyle = e; g.beginPath(); g.arc(R, R, R * .965, 0, Math.PI * 2); g.fill();
-    g.strokeStyle = "rgba(200,18,15,.4)"; g.lineWidth = 1.2 * dpr; g.beginPath(); g.arc(R, R, R * .962, 0, Math.PI * 2); g.stroke();
-  }
-  const n = 0;   // outer sparkle ring removed
+  const n = Math.round(9000 * (c.width / 1000) ** 2);
   for (let i = 0; i < n; i++) {
     const a = rnd() * Math.PI * 2, t = rnd();
     const r = R * (.9 + Math.pow(t, 2.2) * .1);
@@ -641,9 +561,9 @@ function buildRings() {
   }
   const midY = (GLYPHS.bbox[1] + GLYPHS.bbox[3]) / 2;   // centre the letters on the ring line
   let i = 0;
-  for (let r = 150; r <= 470; r += 27, i++) {
+  for (const r of [440]) { i++;
     const g = document.createElementNS(NS, "g");
-    g.setAttribute("opacity", (.55 + .4 * ((i * 7) % 5) / 4).toFixed(2));
+    g.setAttribute("fill", "#efe6d6"); g.setAttribute("opacity", r > 300 ? ".62" : ".2");
     const circ = 2 * Math.PI * r, want = (20 + (r / 470) * 4) / 1000;
     const reps = Math.max(1, Math.round(circ / (GLYPHS.adv * want))), s = circ / (reps * GLYPHS.adv);
     const off = (i * 37) % 360;
@@ -659,6 +579,21 @@ function buildRings() {
     }
     svg.appendChild(g);
   }
+  for (const [r, c, w] of [[472, "#efe6d6", .8], [412, "#efe6d6", .6], [300, "#a30d0e", 1]]) {
+    const ci = document.createElementNS(NS, "circle"); ci.setAttribute("cx", 500); ci.setAttribute("cy", 500); ci.setAttribute("r", r);
+    ci.setAttribute("fill", "none"); ci.setAttribute("stroke", c); ci.setAttribute("stroke-width", w); ci.setAttribute("opacity", c === "#a30d0e" ? ".9" : ".28"); svg.appendChild(ci);
+  }
+  for (let k = 0; k < 120; k++) { // engraved minute marks: the pattern the eye follows while it turns
+    const l = document.createElementNS(NS, "line"), long = k % 10 === 0;
+    l.setAttribute("x1", 500); l.setAttribute("x2", 500); l.setAttribute("y1", 500 - 472); l.setAttribute("y2", 500 - (long ? 462 : 467));
+    l.setAttribute("stroke", long ? "#a30d0e" : "#efe6d6"); l.setAttribute("stroke-width", long ? 2 : .8); l.setAttribute("opacity", long ? "1" : ".4");
+    l.setAttribute("transform", `rotate(${k * 3} 500 500)`); svg.appendChild(l);
+  }
+  // flatten: one image to rotate, not thousands of shapes (this was the stutter on phones)
+  const flat = new XMLSerializer().serializeToString(svg);
+  const im = document.createElementNS(NS, "image"); im.setAttribute("width", 1000); im.setAttribute("height", 1000);
+  im.setAttribute("href", "data:image/svg+xml;charset=utf-8," + encodeURIComponent(flat));
+  svg.innerHTML = ""; svg.appendChild(im);
 }
 
 /* ---------- items on the ring ---------- */
@@ -696,33 +631,6 @@ function buildItems() {
     ring.push({ el: b, a: i / n * 360, lift });
   }
   if (isOpen) $("#left").textContent = PRODUCTS.filter(p => p.status !== "sold").length;
-  $("#cats").hidden = $("#kinds").hidden = !isOpen; $("#cat-all").textContent = PRODUCTS.length + " ширхэг";
-  applyFilter(true);
-}
-/* ---------- tier filter ---------- */
-let cat = "", kind = "";
-const KINDS = { lip: ["round", "square"], lighter: ["lighter", "gloss"] };   // a lighter and a gloss take the same size case
-const fits = (p, c, k) => p && (!c || p.tier === c) && (!k || KINDS[k].includes(p.fit));
-function chips() {   // grey out any choice that would leave the wheel empty
-  document.querySelectorAll("#cats [data-cat]").forEach(b => { const c = b.dataset.cat;
-    b.setAttribute("aria-pressed", c === cat); b.setAttribute("aria-disabled", !PRODUCTS.some(p => fits(p, c, kind))); });
-  document.querySelectorAll("#kinds [data-kind]").forEach(b => { const k = b.dataset.kind;
-    b.setAttribute("aria-pressed", k === kind); b.setAttribute("aria-disabled", !PRODUCTS.some(p => fits(p, cat, k))); });
-}
-function applyFilter(instant) {
-  chips();
-  const vis = ring.map((it, i) => !ringOpen || fits(PRODUCTS[i], cat, kind));
-  const m = vis.filter(Boolean).length || 1; let k = 0;
-  ring.forEach((it, i) => {
-    it.hide = !vis[i]; it.el.classList.toggle("hid", it.hide); it.el.tabIndex = it.hide ? -1 : 0;
-    if (!it.hide) { it.at = k++ / m * 360; if (instant || it.a === undefined) it.a = it.at; }
-  });
-  if (winIdx >= 0 && ring[winIdx] && ring[winIdx].hide) { armed = false; seekIdx = -1; }
-}
-function setCat(c, k) {
-  cat = c; kind = k; sfx.tick(); touched();
-  armed = false; seekIdx = -1; vel += 260;          // the wheel turns to deal the chosen pieces round
-  applyFilter(false);
 }
 function addFlame(el, rise) {
   if (el.querySelector(".sf")) return;
@@ -743,24 +651,11 @@ function sellPiece(i) {
     if (winIdx === i) showWin(i);
   }, 2250);
 }
-/* tapping a piece on the wheel rolls it round into the light; tapping the lit piece opens it full screen */
 function tapItem(i) {
-  armed = true;
-  if (frame.st && i === winIdx) return openFull(i);
-  sfx.tick(); touched(); seekIdx = i;
-}
-function openFull(i) {
-  const p = ringOpen ? PRODUCTS[i] : TEASED(i);
-  if (!p) { sfx.tick(); showWin(i, true); return; }
-  fullIdx = i; openProduct(p);
-}
-function stepFull(dir) {
-  const n = ring.length; if (!n) return;
-  let j = fullIdx;
-  for (let k = 0; k < n; k++) { j = (j + dir + n) % n; if ((ringOpen ? PRODUCTS[j] : TEASED(j)) && !ring[j].hide) break; }
-  if (j === fullIdx) return;
-  const pi = $(".pimg"); pi.classList.remove("swap"); void pi.offsetWidth; pi.classList.add("swap");
-  seekIdx = j; openFull(j);
+  if (ringOpen) return openProduct(PRODUCTS[i]);
+  if (isOpen) return;
+  const tp = TEASED(i); if (tp) return openProduct(tp);
+  sfx.tick(); showWin(i, true);
 }
 function showWin(i, pin) {
   const w = $("#win");
@@ -784,7 +679,7 @@ function stageShow(i) {
 }
 function swing() {
   const t = performance.now(), dt = Math.min(.05, (t - (swT || t)) / 1000); swT = t;
-  const target = reduce ? 0 : Math.max(-16, Math.min(16, -vel * .035));
+  const target = reduce ? 0 : Math.max(-5, Math.min(5, -vel * .012));
   swv += ((target - sw) * 38 - swv * 7) * dt; sw += swv * dt;
   items.style.setProperty("--sw", sw.toFixed(2) + "deg");
 }
@@ -793,17 +688,14 @@ function placeItems(rot) {
   swing();
   const n = ring.length, W = Math.max(16, 360 / n * 1.6), K = .18, sp = Math.min(1, Math.abs(vel) / 400);
   let best = 1e9, bi = 0;
-  for (let i = 0; i < n; i++) { const it = ring[i];      // pieces glide to their new places when the filter changes
-    if (it.at !== undefined && it.a !== it.at) { let dd = ((it.at - it.a) % 360 + 540) % 360 - 180; it.a = Math.abs(dd) < .05 ? it.at : it.a + dd * .08; } }
-  for (let i = 0; i < n; i++) { if (ring[i].hide) continue; const d = Math.abs(((((ring[i].a + rot) % 360) + 540) % 360) - 180); if (d < best) { best = d; bi0 = i; } } best = 1e9;
+  for (let i = 0; i < n; i++) { const d = Math.abs(((((ring[i].a + rot) % 360) + 540) % 360) - 180); if (d < best) { best = d; bi0 = i; } } best = 1e9;
   for (let i = 0; i < n; i++) {
     const it = ring[i], th = it.a + rot;
     let d = ((th % 360) + 540) % 360 - 180;
     const f0 = Math.max(0, 1 - Math.abs(d) / W), f = f0 * f0 * (3 - 2 * f0), sc = 1 + K * f * f;
-    if (!it.hide && Math.abs(d) < best) { best = Math.abs(d); bi = i; }
+    if (Math.abs(d) < best) { best = Math.abs(d); bi = i; }
     // upright: go round the track, then turn back so every piece stands straight
-    it.el.style.transform = `rotate(${th.toFixed(2)}deg) translateY(-${(it.lift * (1 - f * f * .08)).toFixed(1)}%) rotate(${(-th).toFixed(2)}deg) scale(${sc.toFixed(3)}) translateZ(calc(var(--disc) * .075)) rotateX(calc(var(--tilt) * -1))`;
-    it.dS = d;
+    it.el.style.transform = `rotate(${th.toFixed(2)}deg) translateY(-${(it.lift * (1 - f * f * .08)).toFixed(1)}%) rotate(${(-th).toFixed(2)}deg) scale(${sc.toFixed(3)})`;
     it.el.style.zIndex = Math.round(f * 10);
     const far = f < .5; if (far !== it.far) { it.far = far; it.el.classList.toggle("far", far); }
     if (i === bi0) nearD = d;
@@ -855,32 +747,13 @@ let hold = false, angle = 0, vel = BASE, heat = 0, dragging = false, dragMoved =
 const disc = $("#disc"), rings = $("#rings"), items = $("#items"), core = $("#core"), logo = $("#logo");
 /* crimson -> ember -> orange -> gold -> white-hot */
 const RAMP = [[0,163,13,13],[.3,214,32,10],[.55,255,106,18],[.78,255,190,60],[1,255,246,214]];
-const dbox = document.querySelector(".discbox");
-function tiltCos() { return Math.max(.6, Math.cos((parseFloat(getComputedStyle(dbox).getPropertyValue("--tilt")) || 0) * Math.PI / 180)); }
-function centerAngle(e) {   // the wheel is tilted away from us, so stretch the vertical back to a circle
-  const r = disc.getBoundingClientRect(), k = centerAngle.k || 1;
-  return Math.atan2((e.clientY - (r.top + r.height / 2)) / k, e.clientX - (r.left + r.width / 2)) * 180 / Math.PI;
+function centerAngle(e) {
+  const r = disc.getBoundingClientRect();
+  return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI;
 }
-function onWheel(e) {
-  const r = disc.getBoundingClientRect(), k = tiltCos(), R0 = r.width / 2;
-  const dx = e.clientX - (r.left + r.width / 2), dy = (e.clientY - (r.top + r.height / 2)) / k;
-  return Math.hypot(dx, dy) <= R0 * 1.02;
-}
-let seekIdx = -1, fullIdx = -1, armed = false;   // armed: the visitor has picked on the wheel, so a piece may be spotlit
 let downItem = null;
-/* a click beside the wheel puts the spotlight away: back to the full view, the wheel rolling on its own */
-addEventListener("pointerdown", e => {
-  if (!armed || e.target.closest(".sheet, button, a, nav") || (e.target.closest("#disc") && onWheel(e))) return;
-  armed = false; seekIdx = -1;
-});
 disc.addEventListener("pointerdown", e => {
-  const onStage = e.target.closest("#stage.on");
-  if (!onStage && !onWheel(e)) { downItem = null; return; }      // outside the wheel: nothing happens here
-  armed = true;
-  centerAngle.k = tiltCos();
-  const it = e.target.closest(".item");
-  downItem = onStage ? { i: +onStage.dataset.i, stage: true } : it ? { i: +it.dataset.i } : null;
-  seekIdx = -1;
+  downItem = e.target.closest(".item") || (e.target.closest("#stage.on") && ring[+$("#stage").dataset.i] ? ring[+$("#stage").dataset.i].el : null);
   dragging = true; dragMoved = false; lastA = centerAngle(e); lastT = performance.now();
   disc.setPointerCapture(e.pointerId); startAudio();
 });
@@ -894,15 +767,12 @@ disc.addEventListener("pointermove", e => {
   lastA = a; lastT = now;
 });
 const end = e => {
-  if (e.type === "pointerup" && downItem && !dragMoved) {
-    if (downItem.stage || (frame.st && downItem.i === winIdx)) openFull(downItem.i); else tapItem(downItem.i);
-  }
+  if (e.type === "pointerup" && downItem && !dragMoved) tapItem(+downItem.dataset.i);
   downItem = null; dragging = false; setTimeout(() => dragMoved = false, 30);
 };
 disc.addEventListener("pointerup", end); disc.addEventListener("pointercancel", end);
 disc.addEventListener("keydown", e => {
   if (e.key.startsWith("Arrow")) touched();
-  if (e.key.startsWith("Arrow")) armed = true;
   if (e.key === "ArrowRight" || e.key === "ArrowUp") { vel += 120; e.preventDefault(); }
   if (e.key === "ArrowLeft" || e.key === "ArrowDown") { vel -= 120; e.preventDefault(); }
 });
@@ -1242,29 +1112,16 @@ const sfx = (() => {
 function startAudio() { sfx.start(); $("#snd").setAttribute("aria-pressed", sfx.on); }
 $("#snd").addEventListener("click", () => { const on = sfx.toggle(); $("#snd").setAttribute("aria-pressed", on); $("#snd").setAttribute("aria-label", on ? "Дууг унтраах" : "Галын дуу асаах"); });
 const meter = $("#meter"), wash = $("#heatwash");
-const aim = { x: 0, y: 0 };
-addEventListener("pointermove", e => { if (e.pointerType !== "mouse" || dragging) return; aim.x = e.clientX / innerWidth - .5; aim.y = e.clientY / innerHeight - .5; });
 let prev = performance.now(), notch = 0, lastRot = 0, lastClick = 0;
 const NOTCH = 12;                              // degrees of travel between ratchet clicks
 function frame(now) {
   const dt = Math.min(.05, (now - prev) / 1000); prev = now;
   if (!dragging) {
-    const sk = seekIdx >= 0 && ring[seekIdx] ? ring[seekIdx].dS : null;
-    if (sk !== null && sk !== undefined) {                                   // rolling a tapped piece into the light
-      vel += ((sk / 1.15) * 70 - vel * 15) * dt;
-      if (Math.abs(sk) < 1.2 && Math.abs(vel) < 6) seekIdx = -1;
-    } else if (!armed) vel += (BASE - vel) * Math.min(1, dt * 1.2);          // untouched: the whole wheel rolls slowly, nothing spotlit
-    else if (Math.abs(vel) > 140) vel -= vel * Math.min(1, dt * 1.5);      // free spin, slowing
-    else vel += ((nearD / 1.15) * 70 - vel * 15) * dt;                       // detent: settles exactly on a piece
+    if (Math.abs(vel) > 140) vel -= vel * Math.min(1, dt * 1.1);            // free spin, slowing
+    else vel += (-nearD * 70 - vel * 15) * dt;                       // detent: settles exactly on a piece
     angle += vel * dt;
   }
-  { /* a piece is only shown once the dial has truly come to rest on it, and held there a beat;
-       any movement takes it away at once, so nothing flickers on and off while spinning */
-    const still = !dragging && Math.abs(vel) < 6 && Math.abs(nearD) < 1.2;
-    const moving = dragging || Math.abs(vel) > 40;
-    frame.rest = still ? (frame.rest || 0) + dt : 0;
-    let on = frame.st;
-    if (moving || !armed) on = false; else if (frame.rest > .45) on = true;
+  { const on = !dragging && Math.abs(vel) < 18 && Math.abs(nearD) < 2.5;
     if (on !== frame.st || (on && winIdx !== frame.si)) { frame.st = on; frame.si = winIdx; stageShow(on ? winIdx : -1); }
     document.body.classList.toggle("spin", Math.abs(vel) > 60 || dragging); }
   const speed = Math.abs(vel);
@@ -1277,7 +1134,7 @@ function frame(now) {
     heat -= dt * .12; heat = Math.max(0, Math.min(1, heat));
     if (heat >= 1) ignite();
   }
-  drawFlames(dt, .12 + heat * .7 + blaze * 1.3);
+  drawFlames(dt, heat * .75 + blaze * 1.3);
   rings.style.transform = `rotate(${angle}deg)`;
   { const b = Math.min(3, speed / 160); if (Math.abs(b - (frame.mb || 0)) > .2) { frame.mb = b; /* no live blur: it made phones stutter */ } }
   { // the logo: a living flame that heats, burns away and is forged again
@@ -1287,15 +1144,8 @@ function frame(now) {
     const u = 1 - blaze; // 0 -> 1 across the show
     const burn = blaze > 0 ? (u < .3 ? u / .3 : u < .45 ? 1 : Math.max(0, 1 - (u - .45) / .5)) : 0;
     forge.draw(t * m, T, burn);
-    if (m && Math.random() < .03 + E * .25 + (burn > 0 && burn < 1 ? .9 : 0)) sparkFrom(logo);
   }
-  if (!reduce) {   // the camera: a slow breath, and a slight lean toward the pointer
-    const t = now / 1000, cam = frame.cam || (frame.cam = { x: 0, y: 0 });
-    const tx = (aim.x * 7) + Math.sin(t * .23) * 1.4, ty = (-aim.y * 4) + Math.sin(t * .17 + 1) * .9;
-    cam.x += (tx - cam.x) * Math.min(1, dt * 2.2); cam.y += (ty - cam.y) * Math.min(1, dt * 2.2);
-    disc.style.setProperty("--px", cam.x.toFixed(2) + "deg"); disc.style.setProperty("--py", cam.y.toFixed(2) + "deg");
-  }
-  const rot = -angle * 1.15;
+  const rot = angle;
   placeItems(rot);
   if (dragging || speed > 25) {
     notch += Math.abs(rot - lastRot);
@@ -1311,8 +1161,6 @@ function frame(now) {
   wash.style.opacity = Math.min(1, heat * .8 + blaze).toFixed(3);
   disc.setAttribute("aria-valuenow", Math.round(heat * 100));
   sfx.update(Math.abs(vel), heat, blaze, dt);
-  if (!reduce && speed > 120 && Math.random() < speed / 900) spawn(1 + Math.floor(heat * 4));
-  space.draw(dt, now, Math.abs(vel), !!frame.st);
   drawEmbers(dt);
   requestAnimationFrame(frame);
 }
@@ -1336,34 +1184,30 @@ document.querySelectorAll(".sheet").forEach(s => {
   s.addEventListener("click", e => { if (e.target === s || e.target.closest("[data-close]")) closeSheets(); });
 });
 addEventListener("keydown", e => { if (e.key === "Escape") closeSheets(); });
-$("#cats").addEventListener("click", e => { const b = e.target.closest("[data-cat]"); if (!b) return;
-  if (b.dataset.cat === "") { if (cat || kind) setCat("", ""); } else if (b.dataset.cat !== cat) setCat(b.dataset.cat, kind); });
-$("#kinds").addEventListener("click", e => { const b = e.target.closest("[data-kind]"); if (b) setCat(cat, b.dataset.kind === kind ? "" : b.dataset.kind); });
-$("#p-prev").addEventListener("click", () => stepFull(-1));
-$("#p-next").addEventListener("click", () => stepFull(1));
-addEventListener("keydown", e => { if (!$("#prodSheet").classList.contains("open")) return;
-  if (e.key === "ArrowRight") stepFull(1); if (e.key === "ArrowLeft") stepFull(-1); });
-{ let sx = null; const ps = $(".pstage");
-  ps.addEventListener("pointerdown", e => { sx = e.clientX; });
-  ps.addEventListener("pointerup", e => { if (sx !== null && Math.abs(e.clientX - sx) > 50 && !e.target.closest(".pnav")) stepFull(e.clientX < sx ? 1 : -1); sx = null; }); }
 $("#infoBtn").addEventListener("click", () => { fillSizes(); openSheet("#infoSheet"); });
 function fillSizes() {
   const ul = $("#sizes"); if (!ul) return;
   ul.innerHTML = Object.keys(FITS).map(k => {
-    return PRODUCTS.some(p => p.fit === k && p.status !== "sold") ? `<li>${fitSvg(k)}<span><b>${FITS[k].t}</b><small>${FITS[k].s}</small></span></li>` : "";
+    return PRODUCTS.some(p => [].concat(p.fit).includes(k) && p.status !== "sold") ? `<li>${fitSvg(k)}<span><b>${FITS[k].t}</b><small>${FITS[k].s}</small></span></li>` : "";
   }).join("");
 }
 function openProduct(p) {
   sfx.tick();
-  $("#p-img").src = p.img; $("#p-img").alt = p.name; $(".pimg").style.setProperty("--m", `url("${p.img}")`);
+  $("#p-img").src = p.img; $("#p-img").alt = p.name;
   $("#p-no").textContent = "№ " + String(p.no).padStart(2, "0") + (p.status === "sold" ? " · АВСАН" : " · ЦОР ГАНЦ");
   $("#p-h").textContent = p.name;
   $("#p-note").textContent = p.note || ""; $("#p-note").hidden = !p.note;
   const ps = $("#p-story"), st = p.story || {};
   for (const k of ["mn", "en"]) { const box = ps.querySelector("." + k); box.replaceChildren(...(st[k] || []).map(t => { const e = document.createElement("p"); e.textContent = t; return e; })); }
   ps.hidden = !(st.mn && st.mn.length);
-  const pf = $("#p-fit"); pf.hidden = !FITS[p.fit];
-  if (FITS[p.fit]) pf.innerHTML = `${fitSvg(p.fit)}<span><b>${FITS[p.fit].t}</b><small>${FITS[p.fit].s} · таг нь дээрээсээ цухуйна</small></span>`;
+  const pf = $("#p-fit"), fits = [].concat(p.fit || []).filter(k => FITS[k]); pf.hidden = !fits.length;
+  pf.innerHTML = fits.map(k => `<div class="frow">${fitSvg(k)}<span><b>${FITS[k].t}</b><small>${FITS[k].s} · таг нь дээрээсээ цухуйна</small></span></div>`).join("");
+  const sp = $("#p-spec"), rows = [["Арьс", p.leather], ["Хавчаар", p.clip], ["Чимэглэл", p.studs]].filter(r => r[1]);
+  sp.hidden = !rows.length; sp.innerHTML = rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v[0].toUpperCase() + v.slice(1)}</dd></div>`).join("");
+  const th = $("#p-thumbs"), imgs = p.imgs || []; th.hidden = imgs.length < 2;
+  th.replaceChildren(...imgs.map((src, i) => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", p.name + " зураг " + (i + 1));
+    if (i === 0) b.setAttribute("aria-current", "true"); b.innerHTML = `<img src="${src}" alt="" loading="lazy">`;
+    b.onclick = () => { $("#p-img").src = src; th.querySelectorAll("button").forEach(x => x.removeAttribute("aria-current")); b.setAttribute("aria-current", "true"); }; return b; }));
   $("#p-tier").textContent = p.tier.toUpperCase() + " ЦУВРАЛ";
   $("#p-price").textContent = TIERS[p.tier];
   const c = $("#p-cta");
@@ -1397,165 +1241,6 @@ async function syncProducts(first) {
   } catch (e) { /* offline or blocked: keep the built-in list */ }
 }
 
-
-/* ---------- deep space: flying up through the galaxy toward the roof ---------- */
-const space = (() => {
-  const c = $("#space"), g = c.getContext("2d");
-  let W = 0, H = 0, D = 1, stars = [], neb = [], far = null, vp = { x: 0, y: 0 }, vpT = 0, travel = 0;
-  let warp = reduce ? 0 : 1;
-  const COL = [[157,180,255],[175,195,255],[205,216,255],[246,246,255],[255,246,236],[255,226,190],[255,200,140]];
-  const WEIGHT = [.04,.08,.16,.3,.22,.13,.07];
-  const pick = () => { let r = Math.random(); for (let i = 0; i < 7; i++) { r -= WEIGHT[i]; if (r <= 0) return i; } return 3; };
-  const sprites = COL.map(([r, gg, b]) => {          // a soft star with a hot core, one per colour
-    const s = document.createElement("canvas"); s.width = s.height = 64; const x = s.getContext("2d");
-    const gr = x.createRadialGradient(32, 32, 0, 32, 32, 32);
-    gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(.08, `rgba(${r},${gg},${b},.95)`);
-    gr.addColorStop(.25, `rgba(${r},${gg},${b},.28)`); gr.addColorStop(1, `rgba(${r},${gg},${b},0)`);
-    x.fillStyle = gr; x.fillRect(0, 0, 64, 64); return s;
-  });
-  function star(z) {
-    const a = Math.random() * Math.PI * 2, r = .03 + Math.sqrt(Math.random()) * 1.7;
-    return { x: Math.cos(a) * r, y: Math.sin(a) * r, z: z === undefined ? .05 + Math.random() * .95 : z, m: .35 + Math.pow(Math.random(), 4) * 2.6,
-             c: pick(), tw: Math.random() * 6.3, ts: 1.5 + Math.random() * 3, px: null, py: null };
-  }
-  /* value noise for the nebula clouds */
-  function noiseField(n, seed) {
-    let sd = seed; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
-    const grid = []; for (let i = 0; i < 4; i++) { const k = 4 << i, a = new Float32Array((k + 1) * (k + 1)); for (let j = 0; j < a.length; j++) a[j] = rnd(); grid.push([k, a]); }
-    const out = new Float32Array(n * n);
-    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
-      let v = 0, amp = .55, tot = 0;
-      for (const [k, a] of grid) {
-        const fx = x / n * k, fy = y / n * k, ix = fx | 0, iy = fy | 0, tx = fx - ix, ty = fy - iy;
-        const sx = tx * tx * (3 - 2 * tx), sy = ty * ty * (3 - 2 * ty), w = k + 1;
-        const v0 = a[iy * w + ix] + (a[iy * w + ix + 1] - a[iy * w + ix]) * sx, v1 = a[(iy + 1) * w + ix] + (a[(iy + 1) * w + ix + 1] - a[(iy + 1) * w + ix]) * sx;
-        v += (v0 + (v1 - v0) * sy) * amp; tot += amp; amp *= .55;
-      }
-      out[y * n + x] = v / tot;
-    }
-    return out;
-  }
-  function cloud(seed, tint) {
-    const n = 192, d = noiseField(n, seed), dust = noiseField(n, seed * 7 + 3);
-    const cv = document.createElement("canvas"); cv.width = cv.height = n; const x = cv.getContext("2d"), im = x.createImageData(n, n);
-    for (let i = 0; i < n * n; i++) {
-      const px = i % n / n - .5, py = (i / n | 0) / n - .5, fall = Math.max(0, 1 - Math.hypot(px, py) * 2.1);
-      let v = Math.max(0, d[i] - .42) * 2.4 * fall; v *= 1 - Math.max(0, dust[i] - .52) * 2.6; v = Math.max(0, Math.min(1, v));
-      const hot = v * v;
-      im.data[i * 4] = tint[0] + (255 - tint[0]) * hot * .6; im.data[i * 4 + 1] = tint[1] + (220 - tint[1]) * hot * .5; im.data[i * 4 + 2] = tint[2] + (200 - tint[2]) * hot * .4;
-      im.data[i * 4 + 3] = v * 255;
-    }
-    x.putImageData(im, 0, 0); return cv;
-  }
-  function farField() {             // the distant, unmoving sky: a coloured milky way, dust lanes, a field of stars and a few jewels
-    const f = document.createElement("canvas"); f.width = W; f.height = H; const x = f.getContext("2d");
-    const bandY = t => H * .8 - t * H * .62;                       // the band runs low-left to high-right
-    /* 1. the glowing band itself, painted from noise at low resolution and smoothed up */
-    const n = 256, d = noiseField(n, 71), dust = noiseField(n, 433), fine = noiseField(n, 907);
-    const bc = document.createElement("canvas"); bc.width = bc.height = n; const bx = bc.getContext("2d"), im = bx.createImageData(n, n);
-    for (let i = 0; i < n * n; i++) {
-      const u = i % n / n, v = (i / n | 0) / n;
-      const off = (v - (.8 - u * .62)) / .17;                       // distance across the band
-      const core = Math.exp(-off * off * 1.6), halo = Math.exp(-off * off * .35);
-      let val = (d[i] * .75 + fine[i] * .45 - .38) * 1.9;
-      val = Math.max(0, val) * (core * .9 + halo * .35);
-      const lane = Math.max(0, dust[i] - .5) * 3.2 * Math.exp(-off * off * 4);   // dark dust splitting the core
-      val *= 1 - Math.min(.92, lane);
-      val = Math.min(1, val);
-      const hot = Math.pow(val, 2.2) * core;                        // gold-white at the heart, crimson, then violet at the edges
-      const w = Math.min(1, Math.abs(off) * .9);
-      const r = 150 * (1 - w) + 80 * w, gg = 22 * (1 - w) + 26 * w, b = 34 * (1 - w) + 120 * w;
-      im.data[i * 4] = r + (255 - r) * hot; im.data[i * 4 + 1] = gg + (214 - gg) * hot; im.data[i * 4 + 2] = b + (168 - b) * hot;
-      im.data[i * 4 + 3] = val * 235;
-    }
-    bx.putImageData(im, 0, 0);
-    x.imageSmoothingEnabled = true; x.imageSmoothingQuality = "high";
-    x.globalCompositeOperation = "lighter"; x.globalAlpha = .62; x.drawImage(bc, 0, 0, W, H); x.globalAlpha = 1;
-    /* 2. the galactic heart: a warm bulge sitting on the band */
-    const hx = W * .74, hy = bandY(.74), hr = Math.max(W, H) * .32;
-    let gr = x.createRadialGradient(hx, hy, 0, hx, hy, hr);
-    gr.addColorStop(0, "rgba(255,226,186,.34)"); gr.addColorStop(.12, "rgba(255,170,110,.16)"); gr.addColorStop(.4, "rgba(160,30,40,.08)"); gr.addColorStop(1, "rgba(60,10,40,0)");
-    x.fillStyle = gr; x.fillRect(0, 0, W, H);
-    gr = x.createRadialGradient(W * .16, H * .2, 0, W * .16, H * .2, hr * 1.1);     // a far violet cloud for depth
-    gr.addColorStop(0, "rgba(90,40,140,.12)"); gr.addColorStop(1, "rgba(40,10,60,0)");
-    x.fillStyle = gr; x.fillRect(0, 0, W, H);
-    /* 3. stars: thin everywhere, crowded in the band */
-    const cnt = Math.round(W * H / 520);
-    for (let i = 0; i < cnt; i++) {
-      const band = Math.random() < .62, t = Math.random();
-      let px = Math.random() * W, py = Math.random() * H;
-      if (band) { px = t * W; py = bandY(t) + (Math.random() + Math.random() + Math.random() - 1.5) * H * .13; }
-      const [r, gg, b] = COL[pick()], big = Math.random() < .06;
-      x.fillStyle = `rgba(${r},${gg},${b},${.18 + Math.random() * .5})`;
-      const s = D * (big ? 1.7 : Math.random() < .5 ? .6 : 1); x.fillRect(px, py, s, s);
-    }
-    /* 4. gold dust drifting along the band */
-    for (let i = 0; i < cnt * .12; i++) {
-      const t = Math.random(), px = t * W, py = bandY(t) + (Math.random() - .5) * H * .1;
-      x.fillStyle = `rgba(255,${190 + Math.random() * 40 | 0},${120 + Math.random() * 40 | 0},${.25 + Math.random() * .4})`;
-      x.fillRect(px, py, D * .9, D * .9);
-    }
-    /* 5. a handful of jewel stars with soft cross flares */
-    const jewels = 7 + Math.round(W * H / 400000);
-    for (let i = 0; i < jewels; i++) {
-      const px = Math.random() * W, py = Math.random() * H, [r, gg, b] = COL[[1, 3, 4, 5, 6][Math.random() * 5 | 0]];
-      const L = D * (14 + Math.random() * 26), q = D * (5 + Math.random() * 5);
-      x.drawImage(sprites[COL.findIndex(c => c[0] === r && c[1] === gg)], px - q, py - q, q * 2, q * 2);
-      for (const [dx, dy] of [[1, 0], [0, 1]]) {
-        const lg = x.createLinearGradient(px - dx * L, py - dy * L, px + dx * L, py + dy * L);
-        lg.addColorStop(0, `rgba(${r},${gg},${b},0)`); lg.addColorStop(.5, `rgba(255,255,255,.55)`); lg.addColorStop(1, `rgba(${r},${gg},${b},0)`);
-        x.fillStyle = lg; dx ? x.fillRect(px - L, py - D * .5, L * 2, D) : x.fillRect(px - D * .5, py - L, D, L * 2);
-      }
-    }
-    x.globalCompositeOperation = "source-over";
-    return f;
-  }
-  function size() {
-    D = Math.min(1.5, devicePixelRatio || 1); W = c.width = Math.round(innerWidth * D); H = c.height = Math.round(innerHeight * D);
-    const want = Math.round(Math.min(1400, 380 + innerWidth * innerHeight / 1100));
-    while (stars.length < want) stars.push(star()); stars.length = want;
-    if (!neb.length) neb = [cloud(11, [120, 14, 24]), cloud(29, [70, 20, 90]), cloud(53, [150, 40, 20])].map((cv, i) => ({ cv, p: i / 3, r: Math.random() * 6.3, rs: (i - 1) * .012 }));
-    far = farField(); vpT = 0;
-  }
-  function draw(dt, now, spin, staged) {
-    if (!W) return;
-    if ((vpT -= dt) <= 0) { const r = disc.getBoundingClientRect(); vp.x = (r.left + r.width / 2) * D; vp.y = (r.top + r.height / 2) * D; vpT = .5; }
-    warp *= Math.exp(-dt * .85);
-    const sp = reduce ? 0 : (.055 + Math.min(1, spin / 900) * .45 + warp * 2.2 + blaze * .9) * (staged ? .45 : 1);
-    travel += sp * dt;
-    g.globalCompositeOperation = "source-over";
-    g.fillStyle = `rgba(3,1,4,${Math.min(1, .55 + (1 - Math.min(1, sp)) * .45)})`; g.fillRect(0, 0, W, H);   // a little trail at speed: motion blur
-    g.globalAlpha = .9; g.drawImage(far, 0, 0); g.globalAlpha = 1;
-    g.globalCompositeOperation = "lighter";
-    const f = Math.max(W, H) * .55;
-    for (const L of neb) {                         // clouds we fly through: each grows past us and fades, then returns from the deep
-      L.p = (L.p + sp * dt * .16) % 1; L.r += L.rs * dt;
-      const sc = .55 * Math.pow(5, L.p), a = Math.sin(L.p * Math.PI) * .55, s = f * 1.6 * sc;
-      g.save(); g.globalAlpha = a; g.translate(vp.x, vp.y); g.rotate(L.r); g.drawImage(L.cv, -s / 2, -s / 2, s, s); g.restore();
-    }
-    const t = now / 1000, streak = Math.min(1, sp * 1.6);
-    g.lineCap = "round";
-    for (let i = 0; i < stars.length; i++) {
-      let st = stars[i];
-      st.z -= sp * dt;
-      if (st.z <= .012) { st = stars[i] = star(1); }
-      const x = vp.x + st.x / st.z * f * .5, y = vp.y + st.y / st.z * f * .5;
-      if (x < -60 || x > W + 60 || y < -60 || y > H + 60) { stars[i] = star(1); continue; }
-      const near = 1 - st.z, tw = .72 + .28 * Math.sin(st.tw + t * st.ts);
-      const sz = (st.m * (.35 + near * near * 2.4)) * D, al = Math.min(1, near * 1.5) * tw;
-      if (streak > .12 && st.px !== null) {
-        const [r, gg, b] = COL[st.c];
-        g.strokeStyle = `rgba(${r},${gg},${b},${(al * .85).toFixed(3)})`; g.lineWidth = Math.max(.6 * D, sz * .45);
-        g.beginPath(); g.moveTo(st.px + (x - st.px) * (1 - streak * 2.5), st.py + (y - st.py) * (1 - streak * 2.5)); g.lineTo(x, y); g.stroke();
-      }
-      const q = sz * 3.2; g.globalAlpha = al; g.drawImage(sprites[st.c], x - q, y - q, q * 2, q * 2); g.globalAlpha = 1;
-      st.px = x; st.py = y;
-    }
-    g.globalCompositeOperation = "source-over";
-  }
-  return { size, draw, boost: (v = 1) => { if (!reduce) warp = v; } };
-})();
-
 /* ---------- test buttons ---------- */
 function setPreview(mode) {
   document.querySelectorAll("#pv button").forEach(b => b.setAttribute("aria-pressed", b.dataset.pv === mode));
@@ -1575,106 +1260,12 @@ if (PREVIEW) {
 }
 
 /* ---------- start ---------- */
-addEventListener("resize", () => { space.size(); drawSpray(); sizeEmbers(); sizeFlames(); sizeFuse(); });
+addEventListener("resize", () => { drawSpray(); sizeEmbers(); sizeFlames(); sizeFuse(); });
 Promise.resolve().then(() => {
-  space.size(); buildRings(); drawSpray(); sizeEmbers(); sizeFlames(); sizeFuse(); buildItems(); setMode(); tickClock();
+  buildRings(); drawSpray(); sizeEmbers(); sizeFlames(); sizeFuse(); buildItems(); setMode(); tickClock();
   setInterval(tickClock, 1000); requestAnimationFrame(frame);
   syncProducts(true); setInterval(() => syncProducts(false), 30000);
 });
-
-/* ---------- intro: fire from both sides, the mark is forged, then it dives into the disc ---------- */
-(() => {
-  const root = document.documentElement, box = $("#intro");
-  if (!box) return;
-  if (reduce) { box.remove(); root.classList.remove("intro"); return; }
-  const cv = $("#ifire"), g = cv.getContext("2d"), mark = $("#imark"), word = $("#iword"), shine = mark.querySelector("i");
-  let W, H, D, raf, t0 = 0, done = false, parts = [];
-  const fit = () => { D = Math.min(2, devicePixelRatio || 1); W = cv.width = innerWidth * D; H = cv.height = innerHeight * D; };
-  fit(); addEventListener("resize", fit);
-  /* flame colour ramp: white-hot → gold → orange → red → smoke */
-  const RAMP = [[255,236,190],[255,190,90],[248,120,30],[222,58,14],[176,20,12],[100,8,10],[30,3,5]];
-  const SPR = Array.from({ length: 28 }, (_, k) => {
-    const u = k / 27 * (RAMP.length - 1), i = Math.min(RAMP.length - 2, u | 0), f = u - i;
-    const c = RAMP[i].map((v, j) => Math.round(v + (RAMP[i + 1][j] - v) * f));
-    const s = document.createElement("canvas"); s.width = s.height = 64; const x = s.getContext("2d");
-    const gr = x.createRadialGradient(32, 32, 0, 32, 32, 32);
-    gr.addColorStop(0, `rgba(${c},.85)`); gr.addColorStop(.3, `rgba(${c},.32)`); gr.addColorStop(1, `rgba(${c},0)`);
-    x.fillStyle = gr; x.fillRect(0, 0, 64, 64); return s;
-  });
-  const spawn = (x, y, vx, vy, life, size) => parts.push({ x, y, vx, vy, life, age: 0, size, seed: Math.random() * 99 });
-  const T = { rush: 300, meet: 1500, fly: 3500, end: 4800 };
-  let burst = false, flown = false;
-  function step(now) {
-    if (!t0) t0 = now;
-    const t = now - t0, dt = 1 / 60, cx = W / 2, cy = H * .48, S = Math.min(W, H);
-    /* two jets racing in from the edges until they collide in the middle */
-    if (t > T.rush && t < T.meet + 150) {
-      const k = Math.min(1, (t - T.rush) / (T.meet - T.rush)), ease = 1 - Math.pow(1 - k, 2.2);
-      for (let s = 0; s < 9; s++) for (const side of [-1, 1]) {
-        const head = cx + side * (W * .55) * (1 - ease);
-        const sx = side < 0 ? Math.random() * (head + W * .02) : head + Math.random() * (W - head);
-        spawn(sx, cy + (Math.random() - .5) * S * .05, -side * (S * (.25 + Math.random() * .6)), -S * (.08 + Math.random() * .25),
-          .35 + Math.random() * .45, S * (.026 + Math.random() * .036) * (.6 + (1 - Math.abs(sx - cx) / (W / 2)) * .8));
-      }
-    }
-    /* the collision: a burst, then a column of fire rising behind the mark */
-    if (t >= T.meet && !burst) {
-      burst = true; navigator.vibrate?.(18);
-      for (let i = 0; i < 150; i++) { const a = Math.random() * Math.PI * 2, v = S * (.3 + Math.random() * 1.3);
-        spawn(cx, cy, Math.cos(a) * v, Math.sin(a) * v * .7 - S * .3, .5 + Math.random() * .7, S * (.02 + Math.random() * .035)); }
-      mark.animate([{ opacity: 0, transform: "scale(.55)", filter: "blur(10px) brightness(2.6)" },
-                    { opacity: 1, transform: "scale(1.06)", filter: "blur(0) brightness(1.6)", offset: .55 },
-                    { opacity: 1, transform: "scale(1)", filter: "blur(0) brightness(1)" }], { duration: 1100, easing: "cubic-bezier(.2,.8,.2,1)", fill: "forwards" });
-      shine.animate([{ backgroundPosition: "100% 0" }, { backgroundPosition: "0% 0" }], { duration: 1700, delay: 350, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" });
-      word.animate([{ opacity: 0, transform: "translateY(12px)", letterSpacing: "0" }, { opacity: 1, transform: "none" }], { duration: 1000, delay: 450, easing: "cubic-bezier(.2,.8,.2,1)", fill: "forwards" });
-      word.querySelector("b").animate([{ backgroundPosition: "100% 0" }, { backgroundPosition: "0% 0" }], { duration: 1600, delay: 700, fill: "forwards" });
-      word.querySelector("hr").animate([{ width: "0" }, { width: "min(46vw,260px)" }], { duration: 1100, delay: 650, easing: "cubic-bezier(.2,.8,.2,1)", fill: "forwards" });
-    }
-    if (t > T.meet && t < T.fly + 300) {
-      const fade = 1 - Math.max(0, (t - (T.fly - 500)) / 800);
-      for (let i = 0; i < 6 * fade; i++)
-        spawn(cx + (Math.random() - .5) * S * .22, cy + S * .14, (Math.random() - .5) * S * .1, -S * (.35 + Math.random() * .5), .5 + Math.random() * .6, S * (.018 + Math.random() * .03));
-      if (Math.random() < .5 * fade) spawn(cx + (Math.random() - .5) * S * .4, cy + S * .1, (Math.random() - .5) * S * .2, -S * (.4 + Math.random() * .6), 1.2 + Math.random(), S * .006);   // embers
-    }
-    if (t >= T.fly && !flown) { flown = true; fly(); }
-    /* draw */
-    g.globalCompositeOperation = "destination-out"; g.fillStyle = "rgba(0,0,0,.5)"; g.fillRect(0, 0, W, H);
-    g.globalCompositeOperation = "lighter";
-    for (let i = parts.length - 1; i >= 0; i--) {
-      const p = parts[i]; p.age += dt;
-      const k = p.age / p.life; if (k >= 1) { parts[i] = parts[parts.length - 1]; parts.pop(); continue; }
-      const curl = Math.sin(p.seed + p.age * 7 + p.y / (S * .08)) * S * .6;
-      p.vx = p.vx * .955 + curl * dt; p.vy = p.vy * .965 - S * 1.1 * dt;           // drag, turbulence, buoyancy
-      p.x += p.vx * dt; p.y += p.vy * dt;
-      const sz = p.size * (.6 + k * 1.3), a = (1 - k) * (k < .08 ? k / .08 : 1);
-      g.globalAlpha = a * .55; g.drawImage(SPR[Math.min(27, k * 27 | 0)], p.x - sz, p.y - sz, sz * 2, sz * 2);
-    }
-    g.globalAlpha = 1;
-    if (!done) raf = requestAnimationFrame(step);
-  }
-  /* the mark dives into the centre of the disc and becomes its living core */
-  function fly() {
-    const sw = $(".stagewrap"), logo = $("#logo");
-    sw.style.animation = "none"; const to = logo.getBoundingClientRect(); sw.style.animation = "";
-    const from = mark.getBoundingClientRect();
-    const dx = (to.left + to.width / 2) - (from.left + from.width / 2), dy = (to.top + to.height / 2) - (from.top + from.height / 2), sc = to.width / from.width;
-    root.classList.remove("intro"); space.boost(.45);
-    box.classList.add("out");
-    word.animate([{ opacity: 1 }, { opacity: 0, transform: "translateY(10px)" }], { duration: 500, fill: "forwards" });
-    box.querySelector(".iskip").remove();
-    mark.animate([{ transform: "none", opacity: 1, filter: "brightness(1)" },
-                  { transform: `translate(${dx * .55}px,${dy * .55}px) scale(${(1 + sc) / 2 * 1.08})`, opacity: 1, filter: "brightness(1.5)", offset: .6 },
-                  { transform: `translate(${dx}px,${dy}px) scale(${sc})`, opacity: 0, filter: "brightness(2.2)" }],
-                 { duration: 1200, easing: "cubic-bezier(.6,0,.2,1)", fill: "forwards" });
-    setTimeout(finish, 1250);
-  }
-  function finish() {
-    if (done) return; done = true; cancelAnimationFrame(raf);
-    root.classList.remove("intro"); box.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350 }).onfinish = () => box.remove();
-  }
-  box.addEventListener("click", () => { if (!flown) { flown = true; fly(); } else finish(); });
-  requestAnimationFrame(step);
-})();
 </script>
 </body>
 </html>
