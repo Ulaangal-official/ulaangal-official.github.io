@@ -339,7 +339,7 @@ main{padding-bottom:calc(max(14px,env(safe-area-inset-bottom)) + 18px)}
 .navb:active{transform:scale(.94)}
 .navb.prev{left:max(6px,calc(50% - var(--disc) / 2 - 76px))}
 .navb.next{right:max(6px,calc(50% - var(--disc) / 2 - 76px))}
-.discbox{touch-action:pan-y}
+main{touch-action:none}
 #hinttext{letter-spacing:.18em}
 
 /* card: photo arrows; no spec table */
@@ -774,12 +774,12 @@ function centerAngle(e) {
   return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI;
 }
 let downItem = null;
-const dbox = disc.parentElement; let lastX = 0, glide = null;
+const dbox = document.querySelector("main"); let lastX = 0, glide = null;  // drag anywhere on the page turns the wheel
 const wrapD = a => ((a % 360) + 540) % 360 - 180;
 function glideBy(d) { glide = (glide ?? angle) + d; touched(); startAudio(); sfx.tick(); }
 function step(dir) { const n = ring.length || 1, cur = glide ?? (angle - nearD); glide = cur - dir * 360 / n; touched(); startAudio(); }
 dbox.addEventListener("pointerdown", e => {
-  if (e.target.closest(".navb")) return;
+  if (e.target.closest(".navb, button, a, .sheet")) return;
   glide = null; lastX = e.clientX;
   downItem = e.target.closest(".item") || (e.target.closest("#stage.on") && ring[+$("#stage").dataset.i] ? ring[+$("#stage").dataset.i].el : null);
   dragging = true; dragMoved = false; lastA = centerAngle(e); lastT = performance.now();
