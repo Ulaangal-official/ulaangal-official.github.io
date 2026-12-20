@@ -208,7 +208,7 @@ font-size:14px;letter-spacing:.24em;text-transform:uppercase;border-radius:2px;t
 .btn.ghost:hover{border-color:var(--red)}
 .btn[aria-disabled="true"]{background:#3a2420;pointer-events:none}
 .pimg{width:100%;aspect-ratio:1;background:radial-gradient(circle at 50% 45%,#3a1210,#120807 70%);display:grid;place-items:center;margin-bottom:16px}
-.pimg img{height:88%;max-width:100%;object-fit:contain;filter:drop-shadow(0 14px 22px rgba(0,0,0,.8))}
+.pimg{position:relative}.pimg img{position:absolute;inset:6%;width:88%;height:88%;max-width:100%;object-fit:contain;filter:drop-shadow(0 14px 22px rgba(0,0,0,.8))}
 .prow{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
 .prow strong{font-size:26px;font-weight:500;color:var(--red)}
 .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 16px;text-align:center}
@@ -278,7 +278,7 @@ background:conic-gradient(from 210deg,transparent 0 30%,rgba(239,230,214,.07) 38
 .staged .logo{opacity:0;transform:scale(.9)}
 .staged #forge{opacity:0}
 #stage{width:40%;height:52%}
-#stage img{filter:drop-shadow(0 26px 30px rgba(0,0,0,.95)) brightness(1.04)}
+#stage img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 26px 30px rgba(0,0,0,.95)) brightness(1.04)}
 #stage .sheen::before{background:linear-gradient(100deg,transparent,rgba(255,240,225,.22) 50%,transparent)}
 .staged .item.on{opacity:0}
 .item.far{opacity:.55}
@@ -316,11 +316,22 @@ main{padding-bottom:calc(max(14px,env(safe-area-inset-bottom)) + 18px)}
 
 /* round 2: bigger piece, quieter disc */
 #disc::before{display:none}
-#stage{width:56%;height:68%}
+#stage{width:50%;height:62%}
 .staged .item{opacity:.12!important}
 .item{transition:opacity .6s ease}
 #disc{background:radial-gradient(circle at 50% 50%,#000 0 60%,#060404 60.2% 100%)}
-@media (max-width:640px){#stage{width:62%;height:74%}.discbox{--disc:min(100cqw + 24px,100cqh - 40px,1000px)}}
+@media (max-width:640px){#stage{width:56%;height:68%}.discbox{--disc:min(100cqw + 24px,100cqh - 40px,1000px)}}
+
+/* card: photo strip and details */
+.pthumbs{display:flex;gap:6px;overflow-x:auto;margin:-8px 0 16px;scrollbar-width:none}
+.pthumbs button{flex:none;width:56px;height:56px;border:1px solid rgba(239,230,214,.1);background:#000;display:grid;place-items:center;padding:4px;opacity:.55;transition:opacity .2s,border-color .2s}
+.pthumbs button[aria-current]{opacity:1;border-color:var(--red)}
+.pthumbs img{max-width:100%;max-height:100%;object-fit:contain}
+.pfit{flex-direction:column;align-items:stretch;gap:10px}
+.pfit .frow{display:flex;gap:12px;align-items:center}
+.pspec{margin:0 0 14px;border-top:1px solid rgba(239,230,214,.1)}
+.pspec div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid rgba(239,230,214,.1);font-size:13px;letter-spacing:.04em}
+.pspec dt{color:var(--muted)}.pspec dd{text-align:right;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -394,11 +405,13 @@ main{padding-bottom:calc(max(14px,env(safe-area-inset-bottom)) + 18px)}
   <div class="card">
     <button class="x" data-close aria-label="Хаах">×</button>
     <div class="pimg"><img id="p-img" alt=""></div>
+    <div class="pthumbs" id="p-thumbs" hidden></div>
     <p class="kick" id="p-no"></p>
     <h2 id="p-h"></h2>
     <p class="pnote" id="p-note"></p>
     <div class="pstory" id="p-story" hidden><div class="mn"></div><div class="en" lang="en"></div></div>
     <div class="pfit" id="p-fit" hidden></div>
+    <dl class="pspec" id="p-spec" hidden></dl>
     <p>Нэг л ширхэг. Дахин хийгдэхгүй.</p>
     <div class="prow"><span class="fine" id="p-tier"></span><strong id="p-price"></strong></div>
     <a class="btn" id="p-cta" href="https://ig.me/m/ulaangal.official_" target="_blank" rel="noopener">DM-ЭЭР АВАХ</a>
@@ -464,26 +477,30 @@ const FITS = {
 };
 const fitSvg = k => `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">${FITS[k].i}</svg>`;
 const PRODUCTS = [
-  {"no": 1, "name": "Бүргэд", "note": "Алсыг харна.", "fit": "round", "img": "assets/img/case-bordo.webp", "tier": "Гал", "status": "open", "story": {"mn": ["Бүргэд өглөөний анхны гэрлийг хүнээс түрүүлж хардаг.", "Ганцаараа ниснэ. Тэнгэрийг захирна.", "1 бол эхний, хамгийн дээд нь.", "Ганц л хийгдсэн."], "en": ["The eagle sees the first light before anyone.", "Flies alone. Rules the sky.", "1 is the first, the highest.", "Only one was made."]}},
-  {"no": 2, "name": "Ирвэс", "note": "Чимээгүй ирж, бүгдийг эзэмшинэ.", "fit": "round", "img": "assets/img/case-leopard.webp", "tier": "Гал", "status": "open"},
-  {"no": 3, "name": "Зараа", "note": "Өөрийгөө хамгаалж чадна.", "fit": "round", "img": "assets/img/case-zaraa.webp", "tier": "Дөл", "status": "open"},
-  {"no": 4, "name": "Галт гүрвэл", "note": "Галд түлэгдэхгүй.", "fit": "round", "img": "assets/img/case-red-lizard.webp", "tier": "Дөл", "status": "open", "story": {"mn": ["Галт гүрвэл галын дунд амьдардаг.", "Улаан Гал шиг.", "4 бол дөрвөн зүг.", "Ганц л хийгдсэн."], "en": ["The salamander lives in the fire.", "Like Ulaan Gal.", "4 is the four directions.", "Only one was made."]}},
-  {"no": 5, "name": "Галт шувуу", "note": "Өөрийн галаас дахин мандана.", "fit": "square", "img": "assets/img/case-red-wave.webp", "tier": "Дөл", "status": "open", "story": {"mn": ["Долгионт ирмэг нь түүний өд.", "Галт шувуу хэзээ ч унтардаггүй.", "5 бол таван махбод.", "Ганц л хийгдсэн."], "en": ["The scalloped edge is its feathers.", "The fire bird never goes out.", "5 is the five elements.", "Only one was made."]}},
-  {"no": 6, "name": "Үнэг", "note": "Бусдын харахгүйг харна.", "fit": "square", "img": "assets/img/case-red-plain.webp", "tier": "Оч", "status": "open", "story": {"mn": ["Цасан дээрх улаан үнэг.", "Хурц шүд, хурц ухаан.", "6 бол зургаа дахь мэдрэмж.", "Ганц л хийгдсэн."], "en": ["A red fox in the snow.", "Sharp teeth, sharp mind.", "6 is the sixth sense.", "Only one was made."]}},
-  {"no": 7, "name": "Луу", "note": "Луу эзнээ хүлээж байна.", "fit": "square", "img": "assets/img/case-luu.webp", "tier": "Гал", "status": "open", "reveal": true, "story": {"mn": ["Агуу гайхамшигт луунаас сэдэвлэсэн.", "Гал, дулаан мэдрэмжийг хайж байгаа хүнд.", "7 бол аз, Долоон бурхан.", "Ганц л хийгдсэн."], "en": ["Made from the great dragon.", "For the one who looks for fire and warmth.", "7 is luck, the seven stars.", "Only one was made."]}},
-  {"no": 8, "name": "Бодон", "note": "Хэнээс ч буцахгүй.", "fit": "lighter", "img": "assets/img/case-boar.webp", "tier": "Оч", "status": "open"},
-  {"no": 9, "name": "Туулай", "note": "Хурдан. Сэргэлэн.", "fit": "gloss", "img": "assets/img/case-bunny.webp", "tier": "Оч", "status": "open"},
-  {"no": 10, "name": "Кобра", "note": "Хор нь гоо үзэсгэлэнд нуугдана.", "fit": "gloss", "img": "assets/img/case-cobra.webp", "tier": "Гал", "status": "open"},
-  {"no": 11, "name": "Мануул", "note": "Чимээгүй. Ганцаараа. Догшин.", "fit": "lighter", "img": "assets/img/case-manuul.webp", "tier": "Оч", "status": "open"},
-  {"no": 12, "name": "Шар үнэг", "note": "Ухаанаараа ялна.", "fit": "lighter", "img": "assets/img/case-yfox.webp", "tier": "Гал", "status": "open"},
-  {"no": 13, "name": "Чоно", "note": "Сүргээ хэзээ ч орхихгүй.", "fit": "round", "img": "assets/img/case-wolf.webp", "tier": "Дөл", "status": "open"},
-  {"no": 14, "name": "Тогоруу", "note": "Өндөрт, ганцаараа.", "fit": "round", "img": "assets/img/case-crane.webp", "tier": "Дөл", "status": "open"},
-  {"no": 15, "name": "Шилүүс", "note": "Харанхуйд ч тод харна.", "fit": "gloss", "img": "assets/img/case-lynx.webp", "tier": "Дөл", "status": "open"},
-  {"no": 19, "name": "Хар мустанг", "note": "Сүр жавхаагаа өөртөө нэм.", "fit": "lighter", "img": "assets/img/case-mustang.webp", "tier": "Оч", "status": "open", "reveal": true, "story": {"mn": ["Хар морь хэзээд толгойгоо өндөр барьдаг.", "Зэрлэг. Зоригтой. Хийморьлог.", "Үүнээс сэдэвлэн бүтээсэн Хар мустанг танд эр зориг, хийморь, өөртөө итгэх итгэлийг өгнө гэж найдаж байна.", "Ганц л хийгдсэн."], "en": ["A black horse always holds its head high.", "Wild. Brave. Full of spirit.", "Black Mustang was made from that feeling. I hope it gives you courage, spirit and faith in yourself.", "Only one was made."]}}
+  {"no": 1, "name": "Чоно", "note": "Сүргээ хэзээ ч орхихгүй.", "fit": ["round"], "img": "assets/img/case-01-chono-front.webp", "imgs": ["assets/img/case-01-chono-front.webp", "assets/img/case-01-chono-back.webp", "assets/img/case-01-chono-item1.webp", "assets/img/case-01-chono-item2.webp", "assets/img/case-01-chono-detail1.webp", "assets/img/case-01-chono-detail2.webp"], "tier": "Дөл", "status": "open", "leather": "Үхрийн арьс", "clip": "Хар хавчаар, гинж", "studs": "мөнгөлөг хадаас, мөнгөлөг цагираг"},
+  {"no": 2, "name": "Ирвэс", "note": "Чимээгүй ирж, бүгдийг эзэмшинэ.", "fit": ["round"], "img": "assets/img/case-02-irves-item1.webp", "imgs": ["assets/img/case-02-irves-item1.webp", "assets/img/case-02-irves-item2.webp", "assets/img/case-02-irves-detail1.webp"], "tier": "Гал", "status": "open", "leather": "Үхрийн арьс", "clip": "Хар хавчаар", "studs": "мөнгөлөг, хар хадаас, хар цагираг"},
+  {"no": 3, "name": "Зараа", "note": "Өөрийгөө хамгаалж чадна.", "fit": ["round", "gloss"], "img": "assets/img/case-03-zaraa-front.webp", "imgs": ["assets/img/case-03-zaraa-front.webp", "assets/img/case-03-zaraa-back.webp", "assets/img/case-03-zaraa-item1.webp", "assets/img/case-03-zaraa-item2.webp", "assets/img/case-03-zaraa-item3.webp", "assets/img/case-03-zaraa-detail1.webp", "assets/img/case-03-zaraa-detail2.webp"], "tier": "Дөл", "status": "open", "leather": "Тосон боловсруулалттай үхрийн арьс", "clip": "Хар хавчаар", "studs": "хар хадаас, хар цагираг, галын хэлбэртэй хавтас"},
+  {"no": 4, "name": "Тас", "fit": ["lighter"], "img": "assets/img/case-04-tas-front.webp", "imgs": ["assets/img/case-04-tas-front.webp", "assets/img/case-04-tas-back.webp", "assets/img/case-04-tas-item1.webp", "assets/img/case-04-tas-item2.webp", "assets/img/case-04-tas-detail1.webp"], "tier": "Дөл", "status": "open", "leather": "Үхрийн арьс", "clip": "Хар хавчаар", "studs": "мөнгөлөг хадаас, хар цагираг"},
+  {"no": 5, "name": "Хар морь", "note": "Сүр жавхаагаа өөртөө нэм.", "fit": ["lighter"], "img": "assets/img/case-05-kharmori-item1.webp", "imgs": ["assets/img/case-05-kharmori-item1.webp", "assets/img/case-05-kharmori-item2.webp", "assets/img/case-05-kharmori-detail1.webp"], "tier": "Оч", "status": "open", "leather": "Үхрийн арьс", "clip": "Хар хавчаар", "studs": "мөнгөлөг хадаас, хар оосор", "reveal": true, "story": {"mn": ["Хар морь хэзээд толгойгоо өндөр барьдаг.", "Зэрлэг. Зоригтой. Хийморьлог.", "Үүнээс сэдэвлэн бүтээсэн Хар морь танд эр зориг, хийморь, өөртөө итгэх итгэлийг өгнө гэж найдаж байна.", "Ганц л хийгдсэн."], "en": ["A black horse always holds its head high.", "Wild. Brave. Full of spirit.", "Khar Mori was made from that feeling. I hope it gives you courage, spirit and faith in yourself.", "Only one was made."]}},
+  {"no": 6, "name": "Туулай", "note": "Хурдан. Сэргэлэн.", "fit": ["gloss"], "img": "assets/img/case-06-tuulai-front.webp", "imgs": ["assets/img/case-06-tuulai-front.webp", "assets/img/case-06-tuulai-back.webp", "assets/img/case-06-tuulai-item1.webp", "assets/img/case-06-tuulai-item2.webp", "assets/img/case-06-tuulai-detail1.webp"], "tier": "Дөл", "status": "open", "leather": "Үхрийн арьс", "clip": "Хар хавчаар", "studs": "мөнгөлөг хадаас, товгор галын хээ"},
+  {"no": 7, "name": "Луу", "note": "Луу эзнээ хүлээж байна.", "fit": ["square"], "img": "assets/img/case-07-luu-front.webp", "imgs": ["assets/img/case-07-luu-front.webp", "assets/img/case-07-luu-back.webp", "assets/img/case-07-luu-item1.webp", "assets/img/case-07-luu-item2.webp", "assets/img/case-07-luu-detail1.webp", "assets/img/case-07-luu-detail2.webp"], "tier": "Гал", "status": "open", "leather": "Үхрийн арьс", "clip": "Хар хавчаар", "studs": "хар хадаас", "reveal": true, "story": {"mn": ["Агуу гайхамшигт луунаас сэдэвлэсэн.", "Гал, дулаан мэдрэмжийг хайж байгаа хүнд.", "Ганц л хийгдсэн."], "en": ["Made from the great dragon.", "For the one who looks for fire and warmth.", "Only one was made."]}},
+  {"no": 8, "name": "Могой", "fit": ["gloss"], "img": "assets/img/case-08-mogoi-front.webp", "imgs": ["assets/img/case-08-mogoi-front.webp", "assets/img/case-08-mogoi-back.webp", "assets/img/case-08-mogoi-item1.webp", "assets/img/case-08-mogoi-item2.webp", "assets/img/case-08-mogoi-item3.webp"], "tier": "Гал", "status": "open", "leather": "Үхрийн арьс", "clip": "Хар хавчаар", "studs": "мөнгөлөг хадаас, хар галын шошго"},
+  {"no": 9, "name": "Аргаль", "fit": ["lighter", "gloss"], "img": "assets/img/case-09-argali-front.webp", "imgs": ["assets/img/case-09-argali-front.webp", "assets/img/case-09-argali-back.webp", "assets/img/case-09-argali-item1.webp", "assets/img/case-09-argali-item2.webp", "assets/img/case-09-argali-item3.webp", "assets/img/case-09-argali-item4.webp", "assets/img/case-09-argali-detail1.webp", "assets/img/case-09-argali-detail2.webp"], "tier": "Дөл", "status": "open", "leather": "Үхрийн арьс", "clip": "Хар хавчаар", "studs": "мөнгөлөг, хар хадаас, Улаан Гал сийлбэр"},
+  {"no": 10, "name": "Тахь", "fit": ["lighter"], "img": "assets/img/case-10-takhi-front.webp", "imgs": ["assets/img/case-10-takhi-front.webp", "assets/img/case-10-takhi-back.webp", "assets/img/case-10-takhi-item1.webp", "assets/img/case-10-takhi-item2.webp", "assets/img/case-10-takhi-detail1.webp", "assets/img/case-10-takhi-detail2.webp", "assets/img/case-10-takhi-detail3.webp"], "tier": "Оч", "status": "open", "leather": "Үхрийн арьс", "clip": "Мөнгөлөг хавчаар", "studs": "мөнгөлөг хадаас"},
+  {"no": 11, "name": "Марал", "fit": ["lighter", "round"], "img": "assets/img/case-11-maral-front.webp", "imgs": ["assets/img/case-11-maral-front.webp", "assets/img/case-11-maral-back.webp", "assets/img/case-11-maral-item1.webp", "assets/img/case-11-maral-item2.webp", "assets/img/case-11-maral-detail1.webp"], "tier": "Дөл", "status": "open", "leather": "Үхрийн арьс", "clip": "Хар хавчаар", "studs": "мөнгөлөг хадаас"},
+  {"no": 12, "name": "Шар үнэг", "note": "Ухаанаараа ялна.", "fit": ["lighter"], "img": "assets/img/case-12-sharuneg-item1.webp", "imgs": ["assets/img/case-12-sharuneg-item1.webp", "assets/img/case-12-sharuneg-front.webp", "assets/img/case-12-sharuneg-item2.webp"], "tier": "Гал", "status": "open", "leather": "Үхрийн арьс", "clip": "Мөнгөлөг эргэдэг дэгээ", "studs": "гуулин хадаас, хадаастай хар оосор"},
+  {"no": 13, "name": "Шилүүс", "note": "Харанхуйд ч тод харна.", "fit": ["gloss"], "img": "assets/img/case-13-shiluus-front.webp", "imgs": ["assets/img/case-13-shiluus-front.webp", "assets/img/case-13-shiluus-back.webp", "assets/img/case-13-shiluus-item1.webp", "assets/img/case-13-shiluus-item2.webp", "assets/img/case-13-shiluus-detail1.webp"], "tier": "Дөл", "status": "open", "leather": "Үхрийн арьс", "clip": "Хар хавчаар", "studs": "хар хадаас"},
+  {"no": 14, "name": "Хэрээ", "fit": ["lighter"], "img": "assets/img/case-14-kheree-item1.webp", "imgs": ["assets/img/case-14-kheree-item1.webp", "assets/img/case-14-kheree-back.webp", "assets/img/case-14-kheree-item2.webp"], "tier": "Дөл", "status": "open", "leather": "Үхрийн арьс", "clip": "Мөнгөлөг хавчаар", "studs": "мөнгөлөг хадаас, мөнгөлөг цагираг"},
+  {"no": 15, "name": "Галт шувуу", "note": "Өөрийн галаас дахин мандана.", "fit": ["square"], "img": "assets/img/case-15-galtshuvuu-item1.webp", "imgs": ["assets/img/case-15-galtshuvuu-item1.webp", "assets/img/case-15-galtshuvuu-back.webp", "assets/img/case-15-galtshuvuu-item2.webp", "assets/img/case-15-galtshuvuu-detail1.webp"], "tier": "Оч", "status": "open", "leather": "Үхрийн арьс", "clip": "Хар хавчаар", "studs": "хар хадаас, улаан галын шошго", "story": {"mn": ["Галт шувуу хэзээ ч унтардаггүй.", "Ганц л хийгдсэн."], "en": ["The fire bird never goes out.", "Only one was made."]}},
+  {"no": 16, "name": "Улаан үнэг", "fit": ["lighter"], "img": "assets/img/case-16-ulaanuneg-item1.webp", "imgs": ["assets/img/case-16-ulaanuneg-item1.webp", "assets/img/case-16-ulaanuneg-item2.webp", "assets/img/case-16-ulaanuneg-item3.webp"], "tier": "Оч", "status": "open", "leather": "Үхрийн арьс", "clip": "Мөнгөлөг хавчаар", "studs": "мөнгөлөг хадаас, Улаан Гал оосор"},
+  {"no": 17, "name": "Хун", "fit": ["gloss"], "img": "assets/img/case-17-khun-item1.webp", "imgs": ["assets/img/case-17-khun-item1.webp"], "tier": "Оч", "status": "open", "leather": "Илгэ", "clip": "Хар хавчаар", "studs": "хар хадаас"},
+  {"no": 18, "name": "Бар", "fit": ["round"], "img": "assets/img/case-18-bars-item1.webp", "imgs": ["assets/img/case-18-bars-item1.webp", "assets/img/case-18-bars-item2.webp"], "tier": "Гал", "status": "open", "leather": "Үхрийн арьс, Хонины арьс", "clip": "Хар хавчаар", "studs": "мөнгөлөг хадаас"},
+  {"no": 19, "name": "Зээр", "fit": ["square"], "img": "assets/img/case-19-zeer-item1.webp", "imgs": ["assets/img/case-19-zeer-item1.webp", "assets/img/case-19-zeer-item2.webp"], "tier": "Дөл", "status": "open", "leather": "Хонины арьс", "clip": "Хар хавчаар", "studs": "хар хадаас"},
+  {"no": 20, "name": "Бүргэд", "note": "Алсыг харна.", "fit": ["square"], "img": "assets/img/case-20-burged-item1.webp", "imgs": ["assets/img/case-20-burged-item1.webp", "assets/img/case-20-burged-item2.webp", "assets/img/case-20-burged-detail1.webp"], "tier": "Гал", "status": "open", "leather": "Үхрийн арьс, Хонины арьс", "clip": "Гуулин эргэдэг хавчаар", "studs": "гуулин хадаас, загалмай чимэглэл", "story": {"mn": ["Бүргэд өглөөний анхны гэрлийг хүнээс түрүүлж хардаг.", "Ганцаараа ниснэ. Тэнгэрийг захирна.", "Ганц л хийгдсэн."], "en": ["The eagle sees the first light before anyone.", "Flies alone. Rules the sky.", "Only one was made."]}}
 ];
 /* Test buttons on the page for you. Set to false before the site goes public. */
 const PREVIEW = true;
-const HIDDEN = () => 25;           // burnt silhouettes shown before launch
+const HIDDEN = () => PRODUCTS.length;           // burnt silhouettes shown before launch
 const SCRIPT = "ᠤᠯᠠᠭᠠᠨ ᠭᠠᠯ  "; // Ulaan Gal, in Mongol bichig
 /* =================================== */
 
@@ -1166,7 +1183,7 @@ $("#infoBtn").addEventListener("click", () => { fillSizes(); openSheet("#infoShe
 function fillSizes() {
   const ul = $("#sizes"); if (!ul) return;
   ul.innerHTML = Object.keys(FITS).map(k => {
-    return PRODUCTS.some(p => p.fit === k && p.status !== "sold") ? `<li>${fitSvg(k)}<span><b>${FITS[k].t}</b><small>${FITS[k].s}</small></span></li>` : "";
+    return PRODUCTS.some(p => [].concat(p.fit).includes(k) && p.status !== "sold") ? `<li>${fitSvg(k)}<span><b>${FITS[k].t}</b><small>${FITS[k].s}</small></span></li>` : "";
   }).join("");
 }
 function openProduct(p) {
@@ -1178,8 +1195,14 @@ function openProduct(p) {
   const ps = $("#p-story"), st = p.story || {};
   for (const k of ["mn", "en"]) { const box = ps.querySelector("." + k); box.replaceChildren(...(st[k] || []).map(t => { const e = document.createElement("p"); e.textContent = t; return e; })); }
   ps.hidden = !(st.mn && st.mn.length);
-  const pf = $("#p-fit"); pf.hidden = !FITS[p.fit];
-  if (FITS[p.fit]) pf.innerHTML = `${fitSvg(p.fit)}<span><b>${FITS[p.fit].t}</b><small>${FITS[p.fit].s} · таг нь дээрээсээ цухуйна</small></span>`;
+  const pf = $("#p-fit"), fits = [].concat(p.fit || []).filter(k => FITS[k]); pf.hidden = !fits.length;
+  pf.innerHTML = fits.map(k => `<div class="frow">${fitSvg(k)}<span><b>${FITS[k].t}</b><small>${FITS[k].s} · таг нь дээрээсээ цухуйна</small></span></div>`).join("");
+  const sp = $("#p-spec"), rows = [["Арьс", p.leather], ["Хавчаар", p.clip], ["Чимэглэл", p.studs]].filter(r => r[1]);
+  sp.hidden = !rows.length; sp.innerHTML = rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v[0].toUpperCase() + v.slice(1)}</dd></div>`).join("");
+  const th = $("#p-thumbs"), imgs = p.imgs || []; th.hidden = imgs.length < 2;
+  th.replaceChildren(...imgs.map((src, i) => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", p.name + " зураг " + (i + 1));
+    if (i === 0) b.setAttribute("aria-current", "true"); b.innerHTML = `<img src="${src}" alt="" loading="lazy">`;
+    b.onclick = () => { $("#p-img").src = src; th.querySelectorAll("button").forEach(x => x.removeAttribute("aria-current")); b.setAttribute("aria-current", "true"); }; return b; }));
   $("#p-tier").textContent = p.tier.toUpperCase() + " ЦУВРАЛ";
   $("#p-price").textContent = TIERS[p.tier];
   const c = $("#p-cta");

@@ -14,7 +14,7 @@ if os.path.isdir(out):
 os.makedirs(out, exist_ok=True)
 used = open(os.path.join(src, 'index.html')).read()
 prods = json.load(open(os.path.join(src, 'products.json')))
-shown = ['assets/img/' + p['img'].split('/')[-1] for p in prods if p.get('reveal')]   # pieces revealed before launch
+shown = ['assets/img/' + i.split('/')[-1] for p in prods if p.get('reveal') for i in [p['img']] + p.get('imgs', [])]   # pieces revealed before launch
 skip = lambda d, names: [n for n in names if (n.startswith('case-') and ('assets/img/' + n not in used or (mode == 'teaser' and 'assets/img/' + n not in shown))) or n == 'NotoSansMongolian.woff2']
 shutil.copytree(os.path.join(src, 'assets'), os.path.join(out, 'assets'), ignore=skip)
 h = open(os.path.join(src, 'index.html')).read()
