@@ -793,9 +793,9 @@ const wrapD = a => ((a % 360) + 540) % 360 - 180;
 function glideBy(d) { glide = (glide ?? angle) + d; touched(); startAudio(); sfx.tick(); }
 function step(dir) { const n = ring.length || 1, cur = glide ?? (angle - nearD); glide = cur - dir * 360 / n; touched(); startAudio(); }
 dbox.addEventListener("pointerdown", e => {
-  if (e.target.closest(".navb, button, a, .sheet")) return;
+  if (e.target.closest(".navb, .bar, .sheet, #pv, a")) return;
   glide = null; lastX = e.clientX;
-  downItem = e.target.closest(".item") || (e.target.closest("#stage.on") && ring[+$("#stage").dataset.i] ? ring[+$("#stage").dataset.i].el : null);
+  downItem = document.elementsFromPoint(e.clientX, e.clientY).find(el => el.classList && el.classList.contains("item")) || e.target.closest(".item") || (e.target.closest("#stage.on") && ring[+$("#stage").dataset.i] ? ring[+$("#stage").dataset.i].el : null);
   dragging = true; dragMoved = false; lastA = centerAngle(e); lastT = performance.now();
   dbox.setPointerCapture(e.pointerId); startAudio();
 });
