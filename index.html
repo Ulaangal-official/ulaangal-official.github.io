@@ -685,7 +685,8 @@ function buildItems() {
 }
 /* opening seconds: what is gone burns away on the ring, then the pieces still for sale pop forward */
 let INTRO = !matchMedia("(prefers-reduced-motion: reduce)").matches, introBurn = [], introPop = [];
-let introT = [], introEnd = 0;
+let introT = [], introEnd = INTRO && isOpen ? performance.now() + 8000 : 0;
+const INTRO_ON = () => performance.now() < introEnd;   // opening: only the turning ring, nothing staged
 function runIntro() {   // a rebuild during the opening (fresh products.json) restarts it on the new elements
   introT.forEach(clearTimeout); introT = [];
   const burnList = introBurn, popList = introPop; introBurn = []; introPop = [];
@@ -693,8 +694,8 @@ function runIntro() {   // a rebuild during the opening (fresh products.json) re
   burnList.forEach((b, k) => T(() => burnTo(b.i, b.cls), start + k * gap));
   const popAt = burnList.length ? start + (burnList.length - 1) * gap + 1700 : 300;
   popList.forEach((i, k) => T(() => { const it = ring[i]; if (it) it.el.classList.add("pop"); }, popAt + k * 45));
-  if (!introEnd) introEnd = performance.now() + 6000;
-  T(() => { INTRO = false; }, Math.max(0, introEnd - performance.now()));
+  introEnd = performance.now() + popAt + popList.length * 45 + 700;
+  T(() => { INTRO = false; }, introEnd - performance.now());
 }
 function burnTo(i, cls) {
   const it = ring[i]; if (!it) return;
@@ -1212,12 +1213,13 @@ function frame(now) {
   if (!dragging && glide !== null) {
     const d = glide - angle; angle += d * Math.min(1, dt * 6); vel = d * 6;
     if (Math.abs(d) < .05) { angle = glide; glide = null; vel = 0; }
+  } else if (!dragging && INTRO_ON()) { angle += 26 * dt; vel = 0;
   } else if (!dragging) {
     if (Math.abs(vel) > 140) vel -= vel * Math.min(1, dt * 1.1);            // free spin, slowing
     else vel += (-nearD * 70 - vel * 15) * dt;                       // detent: settles exactly on a piece
     angle += vel * dt;
   }
-  { const on = !dragging && Math.abs(vel) < 18 && Math.abs(nearD) < 2.5;
+  { const on = !INTRO_ON() && !dragging && Math.abs(vel) < 18 && Math.abs(nearD) < 2.5;
     if (on !== frame.st || (on && winIdx !== frame.si)) { frame.st = on; frame.si = winIdx; stageShow(on ? winIdx : -1); }
     document.body.classList.toggle("spin", Math.abs(vel) > 60 || dragging); }
   const speed = Math.abs(vel);
