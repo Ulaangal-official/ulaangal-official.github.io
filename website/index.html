@@ -313,6 +313,14 @@ main{padding-bottom:calc(max(14px,env(safe-area-inset-bottom)) + 18px)}
   .discbox{--disc:min(100cqw + 0px,100cqh - 70px,1000px)}
   #stage{width:46%;height:56%}
 }
+
+/* round 2: bigger piece, quieter disc */
+#disc::before{display:none}
+#stage{width:56%;height:68%}
+.staged .item{opacity:.12!important}
+.item{transition:opacity .6s ease}
+#disc{background:radial-gradient(circle at 50% 50%,#000 0 60%,#060404 60.2% 100%)}
+@media (max-width:640px){#stage{width:62%;height:74%}.discbox{--disc:min(100cqw + 24px,100cqh - 40px,1000px)}}
 </style>
 </head>
 <body>
@@ -531,7 +539,7 @@ function buildRings() {
   }
   const midY = (GLYPHS.bbox[1] + GLYPHS.bbox[3]) / 2;   // centre the letters on the ring line
   let i = 0;
-  for (const r of [446, 420, 248]) { i++;
+  for (const r of [440]) { i++;
     const g = document.createElementNS(NS, "g");
     g.setAttribute("fill", "#efe6d6"); g.setAttribute("opacity", r > 300 ? ".62" : ".2");
     const circ = 2 * Math.PI * r, want = (20 + (r / 470) * 4) / 1000;
@@ -549,7 +557,7 @@ function buildRings() {
     }
     svg.appendChild(g);
   }
-  for (const [r, c, w] of [[472, "#efe6d6", .8], [395, "#a30d0e", 1], [276, "#efe6d6", .6], [222, "#efe6d6", .6]]) {
+  for (const [r, c, w] of [[472, "#efe6d6", .8], [412, "#efe6d6", .6], [300, "#a30d0e", 1]]) {
     const ci = document.createElementNS(NS, "circle"); ci.setAttribute("cx", 500); ci.setAttribute("cy", 500); ci.setAttribute("r", r);
     ci.setAttribute("fill", "none"); ci.setAttribute("stroke", c); ci.setAttribute("stroke-width", w); ci.setAttribute("opacity", c === "#a30d0e" ? ".9" : ".28"); svg.appendChild(ci);
   }
@@ -649,7 +657,7 @@ function stageShow(i) {
 }
 function swing() {
   const t = performance.now(), dt = Math.min(.05, (t - (swT || t)) / 1000); swT = t;
-  const target = reduce ? 0 : Math.max(-16, Math.min(16, -vel * .035));
+  const target = reduce ? 0 : Math.max(-5, Math.min(5, -vel * .012));
   swv += ((target - sw) * 38 - swv * 7) * dt; sw += swv * dt;
   items.style.setProperty("--sw", sw.toFixed(2) + "deg");
 }
@@ -1088,7 +1096,7 @@ function frame(now) {
   const dt = Math.min(.05, (now - prev) / 1000); prev = now;
   if (!dragging) {
     if (Math.abs(vel) > 140) vel -= vel * Math.min(1, dt * 1.1);            // free spin, slowing
-    else vel += ((nearD / 1.15) * 70 - vel * 15) * dt;                       // detent: settles exactly on a piece
+    else vel += (-nearD * 70 - vel * 15) * dt;                       // detent: settles exactly on a piece
     angle += vel * dt;
   }
   { const on = !dragging && Math.abs(vel) < 18 && Math.abs(nearD) < 2.5;
@@ -1115,7 +1123,7 @@ function frame(now) {
     const burn = blaze > 0 ? (u < .3 ? u / .3 : u < .45 ? 1 : Math.max(0, 1 - (u - .45) / .5)) : 0;
     forge.draw(t * m, T, burn);
   }
-  const rot = -angle * 1.15;
+  const rot = angle;
   placeItems(rot);
   if (dragging || speed > 25) {
     notch += Math.abs(rot - lastRot);
