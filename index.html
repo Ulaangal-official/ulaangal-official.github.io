@@ -167,7 +167,8 @@ img,video{display:block}
 .seal .back{animation-direction:reverse;animation-duration:90s}
 @keyframes turn{to{transform:rotate(1turn)}}
 .seal div{position:relative;display:grid;justify-items:center;gap:calc(var(--ring)*.035);text-align:center}
-.seal div img{width:calc(var(--ring)*.125);height:auto}
+.fire{position:relative;display:block;width:calc(var(--ring)*.125);aspect-ratio:420/633;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.fire img{display:block;width:100%;height:100%}.fire.gl img{visibility:hidden}
+#forge{position:absolute;left:-80%;width:260%;height:238.1%;bottom:-59.5%;pointer-events:none}#sparks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .seal p{font-size:calc(var(--ring)*.062);line-height:1.1;max-width:9em}
 footer{display:flex;justify-content:space-between;align-items:center;padding:20px var(--pad) calc(env(safe-area-inset-bottom) + 24px);color:var(--ash);font-size:15px}
 footer a{display:inline-flex;min-height:44px;align-items:center;color:var(--cream)}
@@ -385,8 +386,8 @@ footer{gap:20px}footer span{line-height:1.6}
   </section>
 
   <section class="seal">
-    <img class="ring" src="assets/film/ring-a.svg" alt="" loading="lazy"><img class="ring back" src="assets/film/ring-b.svg" alt="" loading="lazy">
-    <div><img src="assets/img/flame.png" alt="" loading="lazy" width="420" height="633"><p class="serif">Галаа өөртэйгөө авч яв.</p></div>
+    <img class="ring" src="assets/film/ring-1.svg" alt="" loading="lazy"><img class="ring back" src="assets/film/ring-2.svg" alt="" loading="lazy">
+    <canvas id="sparks" aria-hidden="true"></canvas><div><button type="button" class="fire" id="fire" aria-label="Галыг асаах"><img src="assets/img/flame.png" alt="" loading="lazy" width="420" height="633"><canvas id="forge"></canvas></button><p class="serif">Галаа өөртэйгөө авч яв.</p></div>
   </section>
 </main>
 <footer><span>© 2026 Ulaan Gal. Бүх эрх хуулиар хамгаалагдсан.<br>Handmade in Mongolia</span><a href="https://instagram.com/ulaangal.official_" target="_blank" rel="noopener">Instagram</a></footer>
@@ -516,7 +517,7 @@ function drawRows() {
   const live = PRODUCTS.filter(open_), keep = $$(".rail").map(r => r.scrollLeft);
   $("#rows").innerHTML =
     `<div class="count"><p class="serif big">Нэг бүр нь цор ганц.</p><span>${live.length} дахин давтагдашгүй бүтээл</span></div>` +
-    row("Уруулын будаг", "", redFirst(live.filter(p => has(p, "round", "square"))).map(caseCard), "lips") +
+    row("Уруулын будаг", "", redFirst(live.filter(p => has(p, "round", "square") && !has(p, "lighter"))).map(caseCard), "lips") +
     row("Lipgloss, асаагуур", "", redFirst(live.filter(p => has(p, "gloss", "lighter"))).map(caseCard), "gloss");
   $("#gone").innerHTML = row("Архив", "", PRODUCTS.filter(p => !open_(p)).map(caseCard));
   $$(".rail").forEach((r, i) => { r.scrollLeft = keep[i] || 0; wireRail(r); });
@@ -733,6 +734,105 @@ opening(); rest(); sync(); setInterval(sync, 30000);
 addEventListener("scroll", () => { $("#top").classList.toggle("solid", scrollY > innerHeight * .5); rest(); }, { passive: true });
 document.addEventListener("visibilitychange", rest);
 new IntersectionObserver(([e]) => { const v = $("#reel"); if (e.isIntersecting) { if (!v.src) { v.poster = v.dataset.poster; v.src = v.dataset.src; } if (!calm) v.play().catch(() => {}); } else v.pause(); }, { rootMargin: "200px 0px" }).observe($("#reel"));
+
+/* ---------- the logo burns: heats, burns away, is forged again (from the first site) ---------- */
+const forge = (() => {
+  const cv = $("#forge"), gl = cv.getContext("webgl", { premultipliedAlpha: true, alpha: true });
+  const none = { draw() {} };
+  if (!gl) return none;
+  const vs = "attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0,1);}";
+  const fs = `precision highp float;varying vec2 v;uniform sampler2D tex;uniform float t,T,burn,asp;
+  float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+  float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n(p);p=p*2.03+7.1;a*=.5;}return s;}
+  const float LH=.42; const float LY=.25;
+  vec2 lp(vec2 p){float lw=LH*(420./633.)/asp;return vec2((p.x-(.5-lw*.5))/lw,(p.y-LY)/LH);}
+  float mask(vec2 p){vec2 q=lp(p);if(q.x<0.||q.x>1.||q.y<0.||q.y>1.)return 0.;return texture2D(tex,vec2(q.x,1.-q.y)).a;}
+  vec3 ramp(float x){x=clamp(x,0.,1.);
+    vec3 c=mix(vec3(.45,.02,.02),vec3(.75,.05,.04),smoothstep(0.,.25,x));
+    c=mix(c,vec3(1.,.32,.04),smoothstep(.25,.5,x));c=mix(c,vec3(1.,.72,.2),smoothstep(.5,.75,x));
+    return mix(c,vec3(1.,.97,.85),smoothstep(.75,1.,x));}
+  void main(){
+    vec2 p=v; float y=clamp(lp(p).y,0.,1.);
+    float amp=(.003+.012*T+.025*burn)*y;
+    vec2 w=vec2(fbm(vec2(p.x*6.,p.y*3.-t*1.4))-.5,0.);
+    float body=mask(p+w*amp*2.);
+    // tongues of fire rising off the silhouette
+    float reach=.05+.22*T+.2*burn, a=0., ws=0.;
+    float j=h(p*731.+fract(t));
+    for(int i=1;i<=20;i++){float k=(float(i)-j)/20.;
+      vec2 q=p-vec2((fbm(vec2(p.x*9.,p.y*4.-t*3.)+k)-.5)*.12*k,reach*k);
+      a+=mask(q)*(1.-k);ws+=1.-k;}
+    a/=ws;
+    float fl=fbm(vec2(p.x*7.,p.y*4.)-vec2(0.,t*3.2));
+    float tongue=smoothstep(.04,.3,a*(.3+1.4*fl*fl));
+    tongue*=(1.-body)*(.45+.55*T+burn);
+    // burn away and re-forge
+    vec2 q=lp(p); float d=fbm(q*4.5+1.7)-(burn*1.45-.2);
+    float keep=smoothstep(0.,.025,d), edge=(1.-smoothstep(0.,.08,abs(d)))*step(.001,burn);
+    float core=fbm(q*3.+vec2(0.,-t*.8));
+    float vein=smoothstep(.52,.78,fbm(q*vec2(5.,3.5)-vec2(t*.15,t*.7)));
+    vec3 lc=ramp(.1+T*.82+(1.-y)*.1*T+core*.18)+ramp(.55+T*.4)*vein*(.55-.35*T);
+    vec3 fc=ramp(min(.74,.28+T*.42+a*.3+burn*.1));
+    vec3 ec=ramp(.68);
+    float la=body*keep, ea=body*edge, fa=tongue;
+    vec3 col=lc*la+ec*ea*1.3+fc*fa*(1.-la);
+    float al=clamp(la+ea+fa*(1.-la),0.,1.);
+    gl_FragColor=vec4(min(col,vec3(1.)),al);
+  }`;
+  const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(o); return o; };
+  let pr;
+  try { pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr); }
+  catch (e) { return none; }
+  gl.useProgram(pr);
+  const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const U = {}; ["t","T","burn","asp"].forEach(k => U[k] = gl.getUniformLocation(pr, k));
+  let ready = false;
+  const img = new Image(); img.onload = () => {
+    const tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    ready = true; cv.parentNode.classList.add("gl");
+  };
+  img.src = "assets/img/flame.png";
+  function size() { const r = cv.getBoundingClientRect(), k = Math.min(2, devicePixelRatio || 1); cv.width = Math.max(2, Math.round(r.width * k)); cv.height = Math.max(2, Math.round(r.height * k)); gl.viewport(0, 0, cv.width, cv.height); }
+  addEventListener("resize", size); size();
+  return { draw(t, T, burn) {
+    if (!ready) return;
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform1f(U.t, t); gl.uniform1f(U.T, T); gl.uniform1f(U.burn, burn); gl.uniform1f(U.asp, cv.width / cv.height);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  } };
+})();
+{ const box = $("#fire"), sec = $(".seal"), k = $("#sparks"), g = k.getContext("2d"), rings_ = $$(".seal .ring");
+  let on = false, raf = 0, prev = 0, heat = 0, blaze = 0, rest_ = 0, sp = [], d = 1;
+  const size = () => { d = Math.min(2, devicePixelRatio || 1); k.width = k.clientWidth * d; k.height = k.clientHeight * d; };
+  const frame = now => {
+    raf = 0; if (!on) return;
+    const dt = Math.min(.05, (now - prev) / 1000 || .016), t = now / 1000; prev = now;
+    if (!$("#piece").classList.contains("open")) {
+      if (blaze > 0) { blaze = Math.max(0, blaze - dt / 4.5); heat = Math.max(.3, heat - dt * .2); if (!blaze) rest_ = 7; }
+      else if (rest_ > 0) rest_ -= dt; else if ((heat += dt * .42) >= 1) { heat = 1; blaze = 1; }
+      const u = 1 - blaze, burn = blaze > 0 ? (u < .3 ? u / .3 : u < .45 ? 1 : Math.max(0, 1 - (u - .45) / .5)) : 0;
+      forge.draw(t % 600, Math.min(1, Math.max(heat, .34 + .08 * Math.sin(t * 1.3) + .04 * Math.sin(t * 3.1))), burn);
+      rings_.forEach(r => r.getAnimations?.().forEach(a => a.playbackRate = 1 + 5 * Math.max(blaze, heat > .3 ? (heat - .3) * .8 : 0)));
+      const a = box.getBoundingClientRect(), b = k.getBoundingClientRect();
+      if (Math.random() < dt * (5 + 26 * blaze)) sp.push({ x: (a.left - b.left + a.width * (.25 + Math.random() * .5)) * d, y: (a.top - b.top + a.height * (.1 + Math.random() * .4)) * d, vx: (Math.random() - .5) * 30 * d, vy: -(35 + Math.random() * 65) * d, l: 1, s: (.6 + Math.random() * 1.3) * d, h: Math.random() });
+      g.clearRect(0, 0, k.width, k.height); g.globalCompositeOperation = "lighter";
+      sp = sp.filter(p => (p.l -= dt * (.5 + p.h * .4)) > 0);
+      for (const p of sp) { p.x += (p.vx + Math.sin(p.y * .02) * 14 * d) * dt; p.y += p.vy * dt; g.fillStyle = `rgba(${230 + p.h * 25},${70 + p.h * 90},${10 + p.h * 20},${p.l})`; g.beginPath(); g.arc(p.x, p.y, p.s * p.l + .3, 0, 7); g.fill(); }
+    }
+    raf = requestAnimationFrame(frame);
+  };
+  if (!calm) {
+    size(); addEventListener("resize", size);
+    box.onclick = () => { rest_ = 0; heat = 1; blaze = 1; };
+    new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on && !raf) { prev = performance.now(); raf = requestAnimationFrame(frame); } }, { threshold: .15 }).observe(sec);
+  }
+}
 </script>
 </body>
 </html>
