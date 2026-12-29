@@ -1390,7 +1390,11 @@ addEventListener("resize", () => { drawSpray(); sizeEmbers(); sizeFlames(); size
 Promise.resolve().then(() => {
   buildRings(); drawSpray(); sizeEmbers(); sizeFlames(); sizeFuse(); buildItems(); setMode(); tickClock();
   setInterval(tickClock, 1000); requestAnimationFrame(frame);
-  syncProducts(true); setInterval(() => syncProducts(false), 30000);
+  const want = /^\d{1,2}$/.test(hash) ? +hash : 0;   // link to one piece, e.g. /#8 opens №8 (used by ads)
+  const turnTo = () => { const i = PRODUCTS.findIndex(p => p.no === want); if (i >= 0 && ring[i]) { glide = null; angle = -ring[i].a; } return PRODUCTS[i]; };
+  if (want && isOpen) turnTo();
+  syncProducts(true).then(() => { const p = want && isOpen && turnTo(); if (p) openProduct(p); });
+  setInterval(() => syncProducts(false), 30000);
 });
 </script>
 </body>
