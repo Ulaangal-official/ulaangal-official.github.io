@@ -556,13 +556,12 @@ function fill(p) {
   $$(".step").forEach(b => b.hidden = shots.length < 2);
   $("#page").classList.toggle("sold", sold);
   const fits = [].concat(p.fit || []).filter(k => FITS[k]).filter((k, _, a) => !(k === "gloss" && a.includes("lighter")));
-  const spec = [["Арьс", p.leather], ["Хавчаар", p.clip], ["Чимэглэл", p.studs]].filter(r => r[1]), st = p.story;
+  const spec = [["Арьс", p.leather], ["Хавчаар", p.clip], ["Чимэглэл", p.studs]].filter(r => r[1]);
   $("#facts").innerHTML = sold ? `<h2 id="p-name"><span>№${p.no}</span><br>Sold out</h2><div class="plist inl"><h3>The Private List</h3><p>Бүтээл бүр ганцхан ширхэг.<br>Дараагийн цуглуулгыг бусдаас 24 цагийн өмнө үзэх эрхтэй болоорой.</p>      <form class="mailform" novalidate><label><span class="sr">Имэйл хаяг</span><input type="email" name="email_address" placeholder="Имэйл хаяг" autocomplete="email" inputmode="email" required></label><button class="btn">Нэгдэх</button><p class="fb" role="status"></p></form><a class="btn dm" data-join href="https://ig.me/m/ulaangal.official_" target="_blank" rel="noopener">DM-ээр нэгдэх</a><small>Instagram DM-д «ГАЛ» гэж бичээд нэгдэнэ.</small></div>` : `<h2 id="p-name">${esc(p.name)}</h2>
     ${line(p) ? `<p class="note serif">${esc(line(p))}</p>` : ""}
     <button type="button" class="pcopy" id="p-copy"><span id="p-copyt"></span><b id="p-copyb">Хуулах</b></button>
     <p class="only">№${p.no}. Нэг л ширхэг. Дахин хийгдэхгүй.</p>
     <div class="fits">${fits.map(k => `<div><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">${FITS[k].i}</svg><span><b>${FITS[k].t}</b><small>${FITS[k].s}</small></span></div>`).join("")}</div>
-    ${st?.mn?.length ? `<div class="tale serif">${st.mn.map(t => `<p>${esc(t)}</p>`).join("")}<div class="en" lang="en">${(st.en || []).map(t => `<p>${esc(t)}</p>`).join("")}</div></div>` : ""}
     <dl>${spec.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(cap(v))}</dd></div>`).join("")}</dl>
     <p class="terms">Шилжүүлэг + screenshot. Эхэлж төлсөн хүнийх болно. Улаанбаатарт хүргэлт үнэгүй.</p>`;
   $("#p-tier").innerHTML = `<strong>${TIERS[p.tier] || ""}</strong>${esc(p.tier)} цуврал`;
