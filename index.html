@@ -162,12 +162,12 @@ img,video{display:block}
 .own p{margin:12px 0 20px;color:#d8ccbd;font-size:17px;max-width:40ch}
 
 /* ---------- end: the seal ---------- */
-.seal{position:relative;margin-top:56px;display:grid;place-items:center;overflow:hidden;height:min(116vw,860px)}
-.seal .ring{position:absolute;width:min(112vw,820px);aspect-ratio:1;animation:turn 120s linear infinite}
+.seal{position:relative;margin-top:56px;display:grid;place-items:center;overflow:hidden;height:calc(var(--ring) + 24px);--ring:min(82vw,440px,70vh)}
+.seal .ring{position:absolute;width:var(--ring);aspect-ratio:1;animation:turn 120s linear infinite}
 @keyframes turn{to{transform:rotate(1turn)}}
-.seal div{position:relative;display:grid;justify-items:center;gap:20px;text-align:center}
-.seal div img{width:clamp(54px,14vw,92px);height:auto}
-.seal p{font-size:clamp(25px,6.6vw,44px);line-height:1.1;max-width:9em}
+.seal div{position:relative;display:grid;justify-items:center;gap:calc(var(--ring)*.035);text-align:center}
+.seal div img{width:calc(var(--ring)*.15);height:auto}
+.seal p{font-size:calc(var(--ring)*.075);line-height:1.1;max-width:9em}
 footer{display:flex;justify-content:space-between;align-items:center;padding:20px var(--pad) calc(env(safe-area-inset-bottom) + 24px);color:var(--ash);font-size:15px}
 footer a{display:inline-flex;min-height:44px;align-items:center;color:var(--cream)}
 
@@ -384,7 +384,7 @@ footer{gap:20px}footer span{line-height:1.6}
   </section>
 
   <section class="seal">
-    <img class="ring" src="assets/film/ring.svg" alt="" loading="lazy">
+    <img class="ring" src="assets/film/ring-plain.svg" alt="" loading="lazy">
     <div><img src="assets/img/flame.png" alt="" loading="lazy" width="420" height="633"><p class="serif">Галаа өөртэйгөө авч яв.</p></div>
   </section>
 </main>
