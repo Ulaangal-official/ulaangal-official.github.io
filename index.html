@@ -4,531 +4,419 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ulaan Gal · Улаан Гал · Drop 001</title>
-<meta name="claude:search" content="A launch page for a handmade lipstick and lighter case brand. A black disc of traditional Mongolian script spins like a record; visitors spin it to build heat until the fire behind it blazes up. Before the drop, red marks hide the pieces and a countdown runs; after it, the cases roll the opposite way and open with price and a DM button. Drop site, countdown, mini game.">
-<meta name="description" content="Уруулын будаг, асаагуурын гараар хийсэн гэр. Нэг бүр нь цор ганц. 12.20 · 20:00 · Улаанбаатар.">
-<meta property="og:title" content="Ulaan Gal · Drop 001 · 12.20 20:00">
-<meta property="og:description" content="Галаа өөртэйгөө авч яв. Handmade in Mongolia. One of one, never remade.">
-<meta name="theme-color" content="#0a0606">
+<meta name="description" content="Уруулын будаг, асаагуурын гараар хийсэн гэр. Нэг бүр нь цор ганц. Улаанбаатар.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ulaangal-official.github.io/">
+<meta property="og:title" content="Ulaan Gal · Улаан Гал">
+<meta property="og:description" content="Галаа өөртэйгөө авч яв.">
+<meta property="og:image" content="https://ulaangal-official.github.io/assets/film/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/img/flame.png">
+<link rel="preload" href="assets/fonts/Oswald-var.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* A link to one piece (/#8), a second visit, or "reduce motion" skips the opening. */
+(() => {
+  const d = document.documentElement; let seen = false;
+  try { seen = sessionStorage.getItem("ug-open") === "1"; sessionStorage.setItem("ug-open", "1"); } catch (_) {}
+  const skip = /^#\d+$/.test(location.hash) || seen || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!skip) d.classList.add("opening");
+  const n = +(location.hash.match(/^#(\d+)$/) || [0, 8])[1];
+  if ([1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 19, 21, 22, 23].includes(n)) { const l = document.createElement("link"); l.rel = "preload"; l.as = "image"; l.fetchPriority = "high"; l.href = "assets/wall/" + String(n).padStart(2, "0") + "-1080.webp"; document.head.append(l); }
+})();
+</script>
 <style>
-@font-face{font-family:"Oswald";src:url(assets/fonts/Oswald-normal-500-latin.woff2) format("woff2");font-weight:400 600;unicode-range:U+0000-00FF,U+2000-206F,U+20AE}
-@font-face{font-family:"Oswald";src:url(assets/fonts/Oswald-normal-500-cyrillic.woff2) format("woff2");font-weight:400 600;unicode-range:U+0400-045F}
-@font-face{font-family:"Oswald";src:url(assets/fonts/Oswald-normal-500-cyrillic-ext.woff2) format("woff2");font-weight:400 600;unicode-range:U+0460-052F}
-@font-face{font-family:"Cormorant";font-style:italic;src:url(assets/fonts/CormorantGaramond-italic-500-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
-@font-face{font-family:"Cormorant";font-style:italic;src:url(assets/fonts/CormorantGaramond-italic-500-cyrillic.woff2) format("woff2");unicode-range:U+0400-045F}
-@font-face{font-family:"Cormorant";font-style:italic;src:url(assets/fonts/CormorantGaramond-italic-500-cyrillic-ext.woff2) format("woff2");unicode-range:U+0460-052F}
+@font-face{font-family:"Oswald";src:url(assets/fonts/Oswald-var.woff2) format("woff2");font-weight:200 700;font-display:swap}
+@font-face{font-family:"Cormorant";font-style:italic;src:url(assets/fonts/CormorantGaramond-italic-500-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+@font-face{font-family:"Cormorant";font-style:italic;src:url(assets/fonts/CormorantGaramond-italic-500-cyrillic.woff2) format("woff2");unicode-range:U+0400-045F;font-display:swap}
+@font-face{font-family:"Cormorant";font-style:italic;src:url(assets/fonts/CormorantGaramond-italic-500-cyrillic-ext.woff2) format("woff2");unicode-range:U+0460-052F;font-display:swap}
 
-:root{--bg:#0a0606;--ink:#f1e8d8;--muted:#a8978a;--red:#c8120f;--crimson:#a30d0d;--line:#2c1a17}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:var(--bg);color:var(--ink);overflow:hidden;-webkit-tap-highlight-color:transparent}
-body{font-family:"Oswald",system-ui,sans-serif;letter-spacing:.04em}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:root{color-scheme:dark;--black:#000;--red:#a30d0e;--lit:#c8101c;--cream:#efe6d6;--ash:#a89c8f;--line:#2a1c1a;
+  --pad:clamp(20px,4.4vw,72px);--ease:cubic-bezier(.2,.75,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{background:var(--black);scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{background:var(--black);color:var(--cream);font:400 16px/1.5 "Oswald",system-ui,sans-serif;letter-spacing:.01em;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body.locked{overflow:hidden}
+button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:0;cursor:pointer}
 a{color:inherit}
-:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+img,video{display:block}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+.serif{font-family:"Cormorant",Georgia,serif;font-style:italic;font-weight:500;letter-spacing:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
-/* grain */
-body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:50;opacity:.09;
-background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-animation:grain 1s steps(4) infinite}
-@keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-1%,3%)}}
+/* ---------- opening: the flame fills, then you go through it ---------- */
+#opening{position:fixed;inset:0;z-index:100;width:100%;height:100%;display:none}
+.opening #opening{display:block;animation:failsafe .3s 5s forwards}
+.opening body{overflow:hidden}
+@keyframes failsafe{to{opacity:0;visibility:hidden}}
 
-#embers{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;opacity:.45;filter:blur(.6px)}
-/* vignette: depth, quiet edges */
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:3;background:radial-gradient(120% 90% at 50% 52%,transparent 45%,rgba(0,0,0,.55) 80%,rgba(0,0,0,.85))}
-#heatwash{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:0;
-background:radial-gradient(60% 55% at 50% 50%,rgba(200,18,15,.55),rgba(120,8,6,.15) 60%,transparent 80%);mix-blend-mode:screen}
+/* ---------- top bar ---------- */
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;
+  padding:calc(env(safe-area-inset-top) + 10px) var(--pad) 10px;transition:background .4s}
+.top::before{content:"";position:absolute;inset:0 0 -34px;z-index:-1;background:linear-gradient(#000c,#0000);pointer-events:none}
+.top.solid{background:#000}
+.mark{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;font-weight:500;font-size:16px;letter-spacing:.2em}
+.mark img{width:17px;height:auto}
+.top nav a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;text-decoration:none;color:var(--cream)}
 
-/* bars */
-.bar{position:fixed;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;
-padding:max(14px,env(safe-area-inset-top)) 18px 0;font-size:13px;text-transform:uppercase}
-.bar.top{top:0}
-.mark{font-weight:600;letter-spacing:.22em;font-size:15px;text-decoration:none}
-.mark b{color:var(--red);font-weight:600}
-.drop{color:var(--muted);letter-spacing:.3em}
-.ctrl{display:flex;gap:6px}
-.ctrl button{min-width:44px;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:2px;letter-spacing:.18em;font-size:12px;transition:border-color .2s,background .2s,transform .1s}
-.ctrl button:hover{border-color:var(--red)}
-.ctrl button:active{transform:scale(.96)}
-.ctrl button[aria-pressed="true"]{background:var(--red);border-color:var(--red)}
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;background:#000}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1.1s ease,visibility 0s 1.1s}
+.slide.on{opacity:1;visibility:visible;transition:opacity 1.1s ease}
+.slide .pic{position:absolute;inset:0 0 auto;aspect-ratio:3/4;overflow:hidden;
+  -webkit-mask:linear-gradient(#000 58%,#0000 91%);mask:linear-gradient(#000 58%,#0000 91%)}
+.slide .pic img{width:100%;height:100%;object-fit:cover}
+.slide.on .pic img{animation:push 9s linear both}
+@keyframes push{from{transform:scale(1)}to{transform:scale(1.07)}}
+.hero{height:calc(133.33vw + 196px)}
+.say{position:absolute;inset:auto var(--pad) 58px}
+.say h2 span{display:inline-block}.say h2{font-weight:700;line-height:.94;letter-spacing:-.005em;text-transform:uppercase;font-size:var(--fs,25vw);margin-left:-.03em}
+.say p{font-size:clamp(23px,6.2vw,32px);line-height:1.15;margin-top:max(10px,3.6vw);color:var(--cream)}
+.acts{display:flex;gap:10px;margin-top:18px}
+.slide .say{opacity:0;transition:opacity .25s}.slide.on .say{opacity:1;transition:opacity .3s .25s}
+.slide.on .say h2{animation:rise .9s var(--ease) .15s both}
+.slide.on .say p{animation:fade .9s ease .55s both}
+@keyframes rise{from{opacity:0;transform:translateY(22px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:3px;
+  background:var(--red);color:#fff6ea;font-weight:500;font-size:16px;letter-spacing:.06em;text-decoration:none;text-transform:uppercase;transition:background .2s,transform .12s}
+.btn:active{transform:scale(.97)}
+.btn.quiet{background:#efe6d61f}
+@media(hover:hover){.btn:hover{background:var(--lit)}.btn.quiet:hover{background:#efe6d638}}
+.acts .btn{flex:1}
+.ticks{position:absolute;inset:auto var(--pad) 14px;display:flex;gap:6px;z-index:2}
+.ticks button{flex:1;height:32px;position:relative}
+.ticks button::before,.ticks i{content:"";position:absolute;left:0;right:0;top:15px;height:2px;background:#efe6d640}
+.ticks i{background:var(--cream);transform:scaleX(0);transform-origin:left}
+.ticks .done i{transform:none}
+.ticks .on i{animation:fill 7s linear forwards}
+.hero.held .ticks .on i{animation:none;transform:none}
+.hero.still .ticks .on i,.hero.still .pic img{animation-play-state:paused}
+@keyframes fill{to{transform:none}}
 
-/* stage */
-main{position:relative;z-index:2;height:100svh;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;
-padding:calc(max(14px,env(safe-area-inset-top)) + 58px) 4px calc(max(10px,env(safe-area-inset-bottom)) + 44px)}
-.head{text-align:center}
-.quote{font-family:"Cormorant",serif;font-style:italic;font-weight:500;font-size:clamp(22px,3.4vw,34px);letter-spacing:0;line-height:1.1}
-.count{display:flex;gap:clamp(10px,2.4vw,26px);justify-content:center;margin-top:8px}
-.count div{display:flex;flex-direction:column;align-items:center}
-.count span{font-size:clamp(30px,6.4vw,58px);font-weight:500;line-height:1;color:var(--red);font-variant-numeric:tabular-nums}
-.count small{font-size:10px;letter-spacing:.3em;color:var(--muted);margin-top:4px}
-.status{margin-top:8px;font-size:12px;letter-spacing:.32em;color:var(--muted)}
-.status b{color:var(--ink);font-weight:500}
+/* ---------- rows ---------- */
+.row{margin-top:44px;position:relative}
+.row>header{display:flex;align-items:baseline;gap:12px;padding:0 var(--pad);margin-bottom:12px}
+.row h2{font-weight:500;font-size:clamp(21px,2vw,28px);line-height:1.2}
+.row header span{color:var(--ash);font-size:15px}
+.rail{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scroll-padding:0 var(--pad);padding:0 var(--pad);scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.arrow{position:absolute;z-index:4;bottom:0;width:var(--pad);display:none;place-items:center;font-size:34px;font-weight:300;background:#000a;opacity:0;transition:opacity .2s}
+.arrow.prev{left:0}.arrow.next{right:0}
+@media(hover:hover) and (min-width:900px){.arrow{display:grid;top:52px}.row:hover .arrow:not(:disabled),.arrow:focus-visible{opacity:1}}
 
-.stagewrap{position:relative;display:grid;grid-template-rows:minmax(0,1fr);justify-items:center;width:100%;height:100%;min-height:0}
-.discbox{container-type:size;position:relative;display:grid;place-items:center;width:100%;height:100%;min-height:0;--disc:min(100cqw,100cqh - 10px,1000px)}
-#flames{position:absolute;left:50%;top:50%;width:calc(var(--disc) * 1.7);height:calc(var(--disc) * 1.7);transform:translate(-50%,-50%);pointer-events:none;z-index:0}
-#disc{z-index:1}
-.blaze #disc{animation:shake .5s linear 3}
-@keyframes shake{20%{translate:-3px 2px}40%{translate:3px -2px}60%{translate:-2px -3px}80%{translate:2px 3px}}
-#disc{position:relative;width:var(--disc);aspect-ratio:1;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;border-radius:50%}
-#disc:active{cursor:grabbing}
-#disc canvas,#disc svg,#disc .layer{position:absolute;inset:0;width:100%;height:100%}
-#disc #fuse{left:-15%;top:-15%;right:auto;bottom:auto;width:130%;height:130%}
-#spray{opacity:.95}
-#rings{will-change:transform}
-#rings use,#rings path{fill:#efe6da}
-#fuse{position:absolute;left:-15%;top:-15%;width:130%;height:130%;pointer-events:none;z-index:4}
-#spray,#rings,.core{pointer-events:none}
-.core{position:absolute;left:50%;top:50%;width:27%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
-background:radial-gradient(circle at 50% 58%,rgba(120,10,6,.38),rgba(20,6,5,.85) 42%,rgba(5,2,2,.92) 62%,rgba(5,2,2,0) 100%);display:grid;place-items:center}
-.logo img{filter:drop-shadow(0 -1px 0 rgba(255,190,160,.18)) drop-shadow(0 0 10px rgba(200,18,15,.55)) drop-shadow(0 0 26px rgba(160,12,8,.35));animation:ember 4.8s ease-in-out infinite}
-@keyframes ember{50%{filter:drop-shadow(0 -1px 0 rgba(255,190,160,.22)) drop-shadow(0 0 14px rgba(220,30,15,.7)) drop-shadow(0 0 34px rgba(170,14,8,.45))}}
-@media (prefers-reduced-motion:reduce){.logo img{animation:none}}
-.logo{position:relative;width:69%;aspect-ratio:420/633}
-.logo img{position:absolute;inset:0;width:100%;height:100%}
-#forge{position:absolute;left:-30%;top:-70%;width:160%;height:200%;pointer-events:none}
-.gl .logo img{visibility:hidden}
-@keyframes lick{from{background-position:0 0}to{background-position:0 -200%}}
-#items{will-change:transform}
-#groove{pointer-events:none}
-.item{position:absolute;left:50%;top:50%;width:var(--iw);aspect-ratio:.72;min-height:0;height:calc(var(--iw) / .72);overflow:visible;margin:calc(var(--iw) / -1.44) 0 0 calc(var(--iw) / -2);display:grid;place-items:center;border-radius:4px;will-change:transform}
-.item img{width:100%;height:100%;min-height:0;min-width:0;object-fit:contain;transform:rotate(var(--sw,0deg));transform-origin:50% 3%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.8));transition:filter .9s ease}
-.item{transition:filter .5s ease,opacity .5s ease}
-.item.far{opacity:.42}
-.item.near{filter:none;opacity:1}
-.item.ghost img{filter:brightness(0) drop-shadow(0 0 .6px rgba(241,232,216,.35)) drop-shadow(0 6px 10px rgba(0,0,0,.9));opacity:.85}
-@keyframes smoulder{50%{filter:brightness(0) drop-shadow(0 0 1px #c84a10) drop-shadow(0 0 1px #a83008) drop-shadow(0 0 3px rgba(200,18,15,.45))}}
-.item.ghost.out img{animation:flareout .9s ease-in forwards}
-@keyframes flareout{35%{filter:brightness(2.4) sepia(1) saturate(6) hue-rotate(-20deg) drop-shadow(0 0 12px #ff6a00);opacity:1}100%{filter:brightness(3) blur(4px);opacity:0;transform:translateY(-30%) scale(.5)}}
-.item.born img{filter:brightness(0) drop-shadow(0 0 2px rgba(255,110,20,.9));transition:none}
-#prodSheet.soldout :is(.ponly,#p-custom~*,#p-note,#p-story,#p-fit,#p-spec,.prow,#p-copy,#p-cta,#p-custom){display:none!important}
-#prodSheet.soldout #p-h{font-family:Oswald,sans-serif;font-style:normal;letter-spacing:.3em;color:var(--red)}
-.item.pop img{-webkit-animation:popin .65s cubic-bezier(.3,1.7,.5,1) both;animation:popin .65s cubic-bezier(.3,1.7,.5,1) both;scale:1.12}
-@keyframes popin{0%{scale:.6;opacity:.35}55%{scale:1.34;opacity:1}100%{scale:1.12}}
-.item.sold img{opacity:1;filter:grayscale(1) brightness(.5) contrast(1.4) sepia(.55) saturate(2.4) hue-rotate(-28deg) drop-shadow(0 0 1.5px rgba(239,230,214,.6)) drop-shadow(0 0 12px rgba(163,13,14,.65))}
-/* a sold piece leaves its own small fire in the slot */
-/* a sold piece leaves its own small fire in the slot (real elements: works on every phone) */
-.item .sg{position:absolute;left:10%;right:10%;top:50%;aspect-ratio:1;transform:translateY(-50%);border-radius:50%;pointer-events:none;
-background:radial-gradient(circle,rgba(231,77,2,.4),rgba(120,10,6,.25) 45%,rgba(120,10,6,0) 70%);-webkit-animation:soldglow 2.4s ease-in-out infinite;animation:soldglow 2.4s ease-in-out infinite}
-.item .sf{position:absolute;left:24%;right:24%;top:18%;bottom:18%;pointer-events:none;-webkit-transform-origin:50% 100%;transform-origin:50% 100%;
-background:url(assets/img/flame.png) center/contain no-repeat;-webkit-filter:drop-shadow(0 0 4px #ff6a00) drop-shadow(0 0 10px rgba(200,18,15,.9));filter:drop-shadow(0 0 4px #ff6a00) drop-shadow(0 0 10px rgba(200,18,15,.9));
--webkit-animation:soldflame 1.7s ease-in-out infinite;animation:soldflame 1.7s ease-in-out infinite}
-.item .sf.rise{-webkit-animation:sfrise 1.1s cubic-bezier(.2,.8,.2,1) both,soldflame 1.7s ease-in-out 1.1s infinite;animation:sfrise 1.1s cubic-bezier(.2,.8,.2,1) both,soldflame 1.7s ease-in-out 1.1s infinite}
-.item .sg.rise{-webkit-animation:sgrise 1.1s ease-out both,soldglow 2.4s ease-in-out 1.1s infinite;animation:sgrise 1.1s ease-out both,soldglow 2.4s ease-in-out 1.1s infinite}
-@-webkit-keyframes sfrise{0%{opacity:0;-webkit-transform:translateY(40%) scale(.15)}60%{opacity:1;-webkit-transform:translateY(-4%) scale(1.12)}100%{opacity:1;-webkit-transform:none}}
-@keyframes sfrise{0%{opacity:0;transform:translateY(40%) scale(.15)}60%{opacity:1;transform:translateY(-4%) scale(1.12)}100%{opacity:1;transform:none}}
-@-webkit-keyframes sgrise{from{opacity:0}to{opacity:1}}@keyframes sgrise{from{opacity:0}to{opacity:1}}
-@-webkit-keyframes soldflame{0%,100%{-webkit-transform:scale(1,1) skewX(0)}30%{-webkit-transform:scale(.96,1.07) skewX(-3deg)}60%{-webkit-transform:scale(1.03,.95) skewX(2deg)}80%{-webkit-transform:scale(.98,1.04) skewX(-1deg)}}
-@keyframes soldflame{0%,100%{transform:scale(1,1) skewX(0)}30%{transform:scale(.96,1.07) skewX(-3deg)}60%{transform:scale(1.03,.95) skewX(2deg)}80%{transform:scale(.98,1.04) skewX(-1deg)}}
-@-webkit-keyframes soldglow{50%{opacity:.55}}@keyframes soldglow{50%{opacity:.55}}
-.item.burning img{-webkit-animation:burnaway 2.2s cubic-bezier(.45,0,.6,1) forwards;animation:burnaway 2.2s cubic-bezier(.45,0,.6,1) forwards}
-@keyframes burnaway{
-0%{filter:brightness(1.15)}
-15%{filter:brightness(1.8) sepia(1) saturate(5) hue-rotate(-25deg) drop-shadow(0 0 10px #ff6a00)}
-45%{filter:brightness(.55) sepia(1) saturate(3) hue-rotate(-30deg) drop-shadow(0 0 8px #ff4a00)}
-100%{filter:brightness(.2) drop-shadow(0 0 6px #ff4a00)}}
-.pimg.sold img{filter:grayscale(1) brightness(1.3) contrast(.8) sepia(.1) drop-shadow(0 0 3px rgba(231,77,2,.9));opacity:.85}
-.prow.sold strong{color:var(--muted);text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--red)}
-.win{position:absolute;left:0;right:0;top:calc(50% - var(--disc) / 2 - 58px);z-index:3;text-align:center;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);pointer-events:none;min-height:16px;transition:opacity .35s,transform .35s}
-.win .no{display:block;font-size:32px;line-height:1;letter-spacing:.06em;color:var(--ink);font-weight:500;margin-bottom:6px;font-variant-numeric:tabular-nums}
-.win .no i{font-style:normal;color:var(--red);font-size:.5em;vertical-align:.7em;margin-right:4px;letter-spacing:0}
-.spin .win{opacity:.35;transform:translateY(3px)}
-/* the stage: the chosen piece hangs in the centre, lit by the fire behind it */
-#stage{position:absolute;left:50%;top:50%;width:30%;height:50%;transform:translate(-50%,-46%);z-index:5;display:grid;place-items:center;
-opacity:0;transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1);pointer-events:none}
-#stage img{width:100%;height:100%;object-fit:contain;transform-origin:50% 3%;transform:rotate(var(--sw,0deg));
-filter:drop-shadow(0 22px 26px rgba(0,0,0,.9)) drop-shadow(0 0 1px rgba(255,210,190,.25)) brightness(1.06)}
-#stage.on{opacity:1;transform:translate(-50%,-50%);pointer-events:auto;cursor:pointer}
-#stage .sheen{position:absolute;inset:0;pointer-events:none;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;transform-origin:50% 3%;transform:rotate(var(--sw,0deg));overflow:hidden}
-#stage .sheen::before{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,236,220,.0) 20%,rgba(255,236,220,.38) 50%,rgba(255,236,220,0) 80%,transparent);transform:translateX(0) skewX(-12deg);mix-blend-mode:screen}
-#stage.on .sheen::before{animation:sheen 5.5s cubic-bezier(.45,0,.2,1) 1.1s infinite}
-@keyframes sheen{0%{transform:translateX(0) skewX(-12deg)}38%,100%{transform:translateX(420%) skewX(-12deg)}}
-.win .no{overflow:hidden;height:1em;display:block}.win .no span{display:inline-block;animation:numup .6s cubic-bezier(.2,.8,.2,1) both}
-@keyframes numup{from{transform:translateY(100%);opacity:0}to{transform:none;opacity:1}}
-@media (prefers-reduced-motion:reduce){#stage .sheen::before,.win .no span{animation:none}}
-#stage.ghost img{filter:brightness(0) drop-shadow(0 0 1px rgba(241,232,216,.5)) drop-shadow(0 0 18px rgba(200,18,15,.55))}
-#stage.sold img{opacity:1;filter:grayscale(1) brightness(.5) contrast(1.4) sepia(.55) saturate(2.4) hue-rotate(-28deg) drop-shadow(0 0 1.5px rgba(239,230,214,.6)) drop-shadow(0 0 12px rgba(163,13,14,.65))}
-.staged .logo{opacity:.32;transform:scale(1.35);transition:opacity .5s,transform .8s cubic-bezier(.2,.8,.2,1)}
-.logo{transition:opacity .5s,transform .8s cubic-bezier(.2,.8,.2,1)}
-#forge{transition:opacity .6s}.staged #forge{opacity:.28}
-.staged .item.on{opacity:.18}
-.item.on::after{content:"";position:absolute;left:50%;top:-14%;width:2px;height:8%;background:var(--red);transform:translateX(-50%);box-shadow:0 0 8px var(--red)}
-.win:empty::before{content:"\00a0"}
-.win b{color:var(--ink);font-weight:500}.win em{font-style:normal;color:var(--red)}
+/* campaign pictures */
+.film{flex:none;width:min(66vw,300px);scroll-snap-align:start;text-align:left;position:relative}
+.film .pic{aspect-ratio:3/4;overflow:hidden;border-radius:4px;background:#0c0505}
+.film img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.film b{display:flex;gap:9px;font-weight:500;font-size:18px;margin-top:10px}
+.film b span{color:var(--ash);font-weight:400}
+@media(hover:hover){.film:hover img{transform:scale(1.05)}}
 
-.hint{display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.26em;color:var(--muted);text-transform:uppercase;margin-top:6px;text-align:center}
-.meter{width:120px;height:2px;background:var(--line);position:relative;overflow:hidden}
-.meter i{position:absolute;inset:0;background:var(--red);transform-origin:left;transform:scaleX(0)}
+/* the numbered cases: the number is the piece's own number, and it catches fire when the case is chosen */
+.case{flex:none;scroll-snap-align:start;position:relative;width:min(56vw,250px);text-align:left}
+.case .hang{position:relative;height:min(82vw,360px);overflow:hidden}
+.case .num{position:absolute;left:-.045em;bottom:-.06em;font-weight:700;font-size:min(62vw,275px);line-height:.96;letter-spacing:-.075em;color:#390a0b;transition:color .5s ease}
+.case .hang::before{content:"";position:absolute;inset:4% -6% 0 16%;background:radial-gradient(closest-side,#b3121466,#7a0a0b2e 55%,#0000);opacity:.55;transition:opacity .5s}
+.case img{position:absolute;right:2%;top:3%;height:92%;width:66%;object-fit:contain;object-position:50% 0;transform-origin:50% 4%;
+  transition:transform .7s var(--ease),filter .5s;filter:brightness(.95) drop-shadow(0 14px 14px #000b)}
+.case b{display:block;font-weight:500;font-size:18px;margin-top:8px;color:var(--ash);transition:color .4s}
+.case.two{width:min(68vw,300px)}.case.two img{width:56%}
+.case.lit .num{color:var(--red)}
+.case.lit .hang::before{opacity:1}
+.case.lit img{filter:brightness(1.12) drop-shadow(0 18px 18px #000c);transform:scale(1.06)}
+.case.lit b{color:var(--cream)}
+.case.lit img{animation:sway 1.6s ease-out}
+@keyframes sway{0%{rotate:0deg}25%{rotate:2.6deg}50%{rotate:-1.7deg}75%{rotate:.8deg}100%{rotate:0deg}}
+.case.gone .num{color:#170c0b}
+.case.gone .hang::before{opacity:.25}
+.case.gone img{filter:grayscale(1) brightness(.38)}
+.case.gone b{color:var(--ash)}
+.case.burn img{animation:burn 1.8s ease-in forwards}
+@keyframes burn{20%{filter:brightness(1.8) sepia(1) saturate(5) hue-rotate(-28deg) drop-shadow(0 0 14px #ff5a00)}100%{filter:grayscale(1) brightness(.38)}}
 
-/* reminder: spin the disc */
-.guide{position:absolute;inset:0;z-index:6;pointer-events:none;opacity:0;transition:opacity .6s}
-.guide.show{opacity:1}
-.isopen .guide{display:none}
-.guide svg{position:absolute;inset:0;width:100%;height:100%}
-.garc{fill:none;stroke:rgba(241,232,216,.7);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:820;stroke-dashoffset:820}
-.guide.show .garc{animation:garc 2.2s cubic-bezier(.5,0,.3,1) infinite}
-@keyframes garc{0%{stroke-dashoffset:820;opacity:1}55%{stroke-dashoffset:0;opacity:1}85%,100%{stroke-dashoffset:0;opacity:0}}
-.ghead{fill:rgba(241,232,216,.8);opacity:0}
-.guide.show .ghead{animation:ghead 2.2s linear infinite}
-@keyframes ghead{0%,50%{opacity:0}56%,82%{opacity:1}92%,100%{opacity:0}}
-.gdot{fill:#f1e8d8}
-.gtxt{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);white-space:nowrap;text-align:center;padding:10px 20px 12px;
-background:rgba(10,6,6,.72);border:1px solid rgba(241,232,216,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.gtxt b{display:block;font-weight:500;font-size:max(16px,calc(var(--disc) * .052));letter-spacing:.16em;color:#fff3e8;line-height:1.1}
-.gtxt span{display:block;font-family:"Cormorant",serif;font-style:italic;font-size:max(17px,calc(var(--disc) * .05));letter-spacing:0;color:var(--red);margin-top:2px}
-.guide.show .gtxt{animation:gpulse 2.2s ease-in-out infinite}
-@keyframes gpulse{50%{box-shadow:0 0 46px rgba(231,77,2,.6)}}
+/* ---------- craft ---------- */
+.craft{margin-top:72px;position:relative;display:grid}
+.craft .reel{position:relative;aspect-ratio:4/5;overflow:hidden}
+.craft video{width:100%;height:100%;object-fit:cover}
+.craft .reel::after{content:"";position:absolute;inset:0;background:linear-gradient(#000 0,#0000 18%,#0000 45%,#000 100%)}
+.craft .txt{padding:0 var(--pad);margin-top:-92px;position:relative}
+.big,.seal p,.note,.say p,.own h3{text-wrap:balance}
+.big{font-size:clamp(44px,12.4vw,104px);line-height:.98}
+.craft p{font-size:18px;line-height:1.5;margin-top:14px;color:#d8ccbd;max-width:34ch}
 
-/* ticker */
-.ticker{position:fixed;left:0;right:0;bottom:0;z-index:10;overflow:hidden;border-top:1px solid var(--line);
-padding:10px 0 max(10px,env(safe-area-inset-bottom));font-size:12px;letter-spacing:.3em;color:var(--muted);white-space:nowrap;background:rgba(10,6,6,.86)}
-.ticker div{display:inline-block;animation:tick 40s linear infinite}
-.ticker em{font-style:normal;color:var(--red);padding:0 14px}
-@keyframes tick{to{transform:translateX(-50%)}}
+/* ---------- how ---------- */
+.how{margin-top:88px;padding:0 var(--pad)}
+.how>h2{font-weight:700;font-size:clamp(38px,5.4vw,76px);line-height:1;text-transform:uppercase}
+.how ol{list-style:none;margin-top:22px}
+.how li{display:flex;gap:18px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line);font-size:19px;line-height:1.35}
+.how li b{font-weight:700;font-size:30px;line-height:1;color:var(--lit);width:.7em}
+.fires{display:grid;grid-template-columns:repeat(3,1fr);margin-top:34px}
+.fires div+div{border-left:1px solid var(--line);padding-left:16px}
+.fires b{display:block;font-size:34px;line-height:1}
+.fires span{font-size:17px}
+.how small{display:block;margin-top:20px;color:var(--ash);font-size:15px}
+.own{margin-top:64px}
+.own h3{font-size:clamp(36px,9.6vw,64px);line-height:1}
+.own p{margin:12px 0 20px;color:#d8ccbd;font-size:17px;max-width:40ch}
 
-/* sheets */
-.sheet{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:20px;background:rgba(6,3,3,.82);backdrop-filter:blur(8px);
-opacity:0;pointer-events:none;transition:opacity .35s}
-.sheet.open{opacity:1;pointer-events:auto}
-.card{width:min(440px,100%);max-height:calc(100svh - 40px);overflow:auto;background:#140b0a;border:1px solid var(--line);padding:28px 24px;position:relative;
-transform:translateY(16px) scale(.98);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-.sheet.open .card{transform:none}
-.x{position:absolute;right:8px;top:8px;width:44px;height:44px;font-size:20px;color:var(--muted)}
-.x:hover{color:var(--ink)}
-.kick{font-size:11px;letter-spacing:.34em;color:var(--red);text-transform:uppercase}
-.card h2{font-family:"Cormorant",serif;font-style:italic;font-weight:500;font-size:40px;line-height:1.05;letter-spacing:0;margin:10px 0 12px}
-.card p{font-family:"Cormorant",serif;font-style:italic;font-size:20px;line-height:1.35;letter-spacing:0;color:#d9ccbd;margin-bottom:10px}
-.card .pstory{border-left:1px solid var(--crimson);padding:2px 0 2px 14px;margin:0 0 16px}
-.card .pstory p{margin:0 0 6px}
-.card .pstory .mn p{font-family:"Cormorant",serif;font-style:italic;font-weight:500;font-size:19px;line-height:1.25;color:var(--ink)}
-.card .pstory .en{margin-top:10px}
-.card .pstory .en p{font-family:"Cormorant",serif;font-style:italic;font-weight:500;font-size:15px;line-height:1.25;color:var(--muted);margin-bottom:3px}
-.card .pnote{font-family:"Cormorant",serif;font-style:italic;font-weight:500;font-size:21px;line-height:1.2;color:var(--red);margin:-4px 0 12px}
-.card .kick{font-family:"Oswald";font-style:normal;font-size:11px;letter-spacing:.34em;color:var(--red);margin:0}
-.card .fine{font-family:"Oswald";font-style:normal;font-size:12px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;line-height:1.7}
-.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin-top:16px;background:var(--red);color:#fff3e8;text-decoration:none;
-font-size:14px;letter-spacing:.24em;text-transform:uppercase;border-radius:2px;transition:background .2s,transform .1s}
-.btn:hover{background:#e01a16}
-.btn:active{transform:scale(.98)}
-.btn.ghost{background:none;border:1px solid var(--line);color:var(--ink)}
-.btn.ghost:hover{border-color:var(--red)}
-.btn[aria-disabled="true"]{background:#3a2420;pointer-events:none}
-.pimg{width:100%;aspect-ratio:1;background:radial-gradient(circle at 50% 45%,#3a1210,#120807 70%);display:grid;place-items:center;margin-bottom:16px}
-.pimg{position:relative}.pimg img{position:absolute;inset:6%;width:88%;height:88%;max-width:100%;object-fit:contain;filter:drop-shadow(0 14px 22px rgba(0,0,0,.8))}
-.prow{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
-.prow strong{font-size:26px;font-weight:500;color:var(--red)}
-.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 16px;text-align:center}
-.tiers div{border:1px solid var(--line);padding:10px 4px}
-.tiers b{display:block;font-family:"Cormorant";font-style:italic;font-weight:500;font-size:26px;letter-spacing:0}
-.tiers span{font-size:13px;color:var(--red)}
-.pfit{display:flex;gap:12px;align-items:center;border:1px solid var(--line);padding:10px 12px;margin:0 0 14px;color:var(--ink)}
-.pfit svg,.sizes svg{width:30px;height:30px;flex:none;color:var(--red)}
-.pfit b,.sizes b{display:block;font-family:"Oswald";font-weight:500;font-size:14px;letter-spacing:.04em}
-.pfit small,.sizes small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
-.sizes{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
-.sizes li{display:flex;gap:12px;align-items:center;border:1px solid var(--line);padding:10px 12px}
-.sizes em{display:block;font-style:normal;color:var(--red);font-size:12px;letter-spacing:.12em;margin-top:4px}
-.custom{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
-.custom h3{font-family:"Cormorant",serif;font-style:italic;font-weight:500;font-size:30px;line-height:1.1;letter-spacing:0;margin:8px 0 10px}
-ol.steps{list-style:none;counter-reset:s;margin:6px 0 14px}
-ol.steps li{counter-increment:s;font-family:"Cormorant";font-style:italic;font-size:19px;letter-spacing:0;padding:6px 0 6px 34px;position:relative;border-bottom:1px solid var(--line)}
-ol.steps li::before{content:"0" counter(s);position:absolute;left:0;top:9px;font-family:"Oswald";font-style:normal;font-size:12px;color:var(--red);letter-spacing:.1em}
+/* ---------- end: the seal ---------- */
+.seal{position:relative;margin-top:56px;display:grid;place-items:center;overflow:hidden;height:min(116vw,860px)}
+.seal .ring{position:absolute;width:min(112vw,820px);aspect-ratio:1;animation:turn 120s linear infinite}
+@keyframes turn{to{transform:rotate(1turn)}}
+.seal div{position:relative;display:grid;justify-items:center;gap:20px;text-align:center}
+.seal div img{width:clamp(54px,14vw,92px);height:auto}
+.seal p{font-size:clamp(25px,6.6vw,44px);line-height:1.1;max-width:9em}
+footer{display:flex;justify-content:space-between;align-items:center;padding:20px var(--pad) calc(env(safe-area-inset-bottom) + 24px);color:var(--ash);font-size:15px}
+footer a{display:inline-flex;min-height:44px;align-items:center;color:var(--cream)}
 
-.flash{position:fixed;inset:0;z-index:20;pointer-events:none;background:radial-gradient(circle,rgba(255,200,120,.7),#e74d02 30%,#a30d0d 60%,transparent 85%);opacity:0}
-.flash.go{animation:flash 1.1s ease-out}
-@keyframes flash{10%{opacity:.7}100%{opacity:0}}
+/* ---------- one piece ---------- */
+#piece{position:fixed;inset:0;z-index:40;visibility:hidden;pointer-events:none}
+#piece.open{visibility:visible;pointer-events:auto}
+#piece .shade{position:absolute;inset:0;background:#000c;opacity:0;transition:opacity .35s}
+#piece.open .shade{opacity:1}
+.page{position:absolute;inset:0;background:#000;overflow-y:auto;overscroll-behavior:contain;transform:translateY(24px);opacity:0;transition:transform .45s var(--ease),opacity .25s;padding-bottom:calc(env(safe-area-inset-bottom) + 96px)}
+#piece.open .page{transform:none;opacity:1}
+#piece:not(.open){transition:visibility 0s .35s}
+.close{position:fixed;z-index:3;right:12px;top:calc(env(safe-area-inset-top) + 12px);width:44px;height:44px;border-radius:50%;background:#000a;display:grid;place-items:center}
+.close svg{width:18px}
+#page:focus{outline:0}
+.shots{position:relative}
+.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:4/5;max-height:72svh;width:100%}
+.strip::-webkit-scrollbar{display:none}
+.strip figure{flex:none;width:100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always;background:#000;display:grid;place-items:center;overflow:hidden}
+.strip .full img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.strip .cut{background:radial-gradient(75% 62% at 50% 46%,#6d0a0b,#2a0505 55%,#000)}
+.strip figure{position:relative}.strip .cut img{position:absolute;left:8%;top:5%;height:90%;width:84%;object-fit:contain;filter:drop-shadow(0 20px 24px #000c)}
+.step{position:absolute;top:50%;z-index:2;width:48px;height:48px;margin-top:-24px;border-radius:50%;background:#0009;font-size:26px;line-height:1;display:none}
+.step.prev{left:14px}.step.next{right:14px}
+@media(hover:hover){.step{display:block}}
+.minis{display:flex;gap:6px;padding:10px var(--pad) 0;overflow-x:auto;scrollbar-width:none}
+.minis button{flex:none;width:48px;height:60px;border-radius:3px;overflow:hidden;opacity:.62;background:#4a0a0b;transition:opacity .2s;border-bottom:2px solid #0000}
+.minis button[aria-current]{opacity:1;border-color:var(--cream)}
+.minis img{width:100%;height:100%;object-fit:cover}.minis .c img{object-fit:contain;padding:4px}
+.facts{padding:18px var(--pad) 0}
+.facts h2{font-weight:700;font-size:clamp(48px,16vw,84px);line-height:.95;text-transform:uppercase}
+.facts h2 span{color:var(--lit)}
+.facts .note{font-size:25px;line-height:1.15;margin-top:8px}
+.facts .only{margin-top:12px;color:var(--ash);font-size:16px}
+.fits{margin-top:22px;display:grid;gap:12px}
+.fits div{display:flex;gap:14px;align-items:center}
+.fits svg{width:34px;height:34px;color:var(--lit);flex:none}
+.fits b{display:block;font-weight:500;font-size:17px;line-height:1.3}.fits small{color:var(--ash);font-size:15px}
+.tale{margin-top:26px}
+.tale p{font-size:22px;line-height:1.25;margin-top:6px}
+.tale .en p{font-size:18px;color:var(--ash);margin-top:4px}.tale .en{margin-top:14px}
+.facts dl{margin-top:26px;border-top:1px solid var(--line)}
+.facts dl div{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.facts dt{color:var(--ash)}
+.terms{margin-top:18px;color:var(--ash);font-size:15px}
+.buy{position:fixed;inset:auto 0 0;z-index:2;display:flex;align-items:center;gap:16px;padding:12px var(--pad) calc(env(safe-area-inset-bottom) + 12px);background:#0a0404;border-top:1px solid var(--line);transform:translateY(100%);transition:transform .45s var(--ease) .1s}
+#piece.open .buy{transform:none}
+.buy span{line-height:1.2;font-size:14px;color:var(--ash);white-space:nowrap}
+.buy strong{display:block;font-weight:500;font-size:23px;color:var(--cream)}
+.buy .btn{flex:1}
+.told{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 92px);z-index:60;transform:translate(-50%,12px);background:var(--cream);color:#160505;padding:10px 18px;border-radius:3px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;white-space:nowrap}
+.told.on{opacity:1;transform:translate(-50%,0)}
+.page .row{margin-top:48px}
+.sold .facts>:not(h2):not(.plist),.sold .buy{display:none}
+.sold .strip img{filter:grayscale(1) brightness(.6)}
+.sold .minis{display:none}
 
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-
-@media (min-width:1200px){
-  main{grid-template-rows:1fr;grid-template-columns:1fr min(74svh,760px) 1fr;align-items:center;column-gap:24px;padding-left:40px;padding-right:40px}
-  .count span{font-size:clamp(30px,2.8vw,52px)}
-  .head{grid-column:1;justify-self:start;text-align:left;align-self:end;margin-bottom:12vh}
-  .count{justify-content:flex-start}
-  .stagewrap{grid-column:2;grid-row:1;align-self:stretch}
-  .side{grid-column:3;justify-self:end;align-self:end;margin-bottom:12vh}
-  .hint{flex-direction:column;align-items:flex-end;text-align:right}
+@media(max-height:700px){.strip{max-height:54svh}}
+@media(min-width:600px) and (max-width:899px) and (orientation:portrait){
+  .hero{height:calc(82vw + 250px)}.slide .pic{left:auto;width:66vw;-webkit-mask:linear-gradient(90deg,#0000,#000 30%),linear-gradient(#000 62%,#0000 94%);mask:linear-gradient(90deg,#0000,#000 30%),linear-gradient(#000 62%,#0000 94%);-webkit-mask-composite:source-in;mask-composite:intersect}.acts .btn{flex:none}.say h2{font-size:min(var(--fs),17vw)}.case{width:230px}.film{width:260px}
 }
-@media (max-width:1199px){.side{grid-row:3}.hint{flex-direction:column;gap:8px}}
-.pv[hidden]{display:none!important}
-.pv{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(10px,env(safe-area-inset-bottom)) + 40px);z-index:12;display:flex;gap:4px;padding:4px;background:rgba(20,11,10,.92);border:1px solid var(--line);border-radius:3px}
-.pv button{min-height:36px;padding:0 10px;font-size:11px;letter-spacing:.14em;color:var(--muted);border-radius:2px}
-.pv button[aria-pressed="true"]{background:var(--red);color:#fff3e8}
-body.haspv main{padding-bottom:calc(max(10px,env(safe-area-inset-bottom)) + 92px)}
-@media (prefers-reduced-motion:reduce){body::after,.ticker div{animation:none}}
-
-/* ===== The Seal: quiet black lacquer, cream engraving, one red ======================= */
-:root{--bg:#000;--ink:#efe6d6;--muted:#9a8f84;--red:#a30d0e;--crimson:#a30d0e;--line:#2a2220}
-body::after{animation:none;opacity:.05}
-body::before{background:radial-gradient(110% 80% at 50% 50%,transparent 50%,rgba(0,0,0,.7) 85%,#000)}
-#heatwash{background:radial-gradient(55% 50% at 50% 50%,rgba(163,13,14,.42),rgba(163,13,14,.08) 60%,transparent 80%)}
-.mark{display:inline-flex;align-items:center;gap:10px;letter-spacing:.32em;font-weight:500;font-size:14px}
-.mark b{color:var(--ink);font-weight:500}
-.crest{width:13px;height:auto;display:block}
-.drop{letter-spacing:.42em;font-size:11px}
-.ctrl button{border-color:rgba(239,230,214,.16);border-radius:0;font-size:11px;letter-spacing:.24em}
-.ctrl button[aria-pressed="true"]{background:none;border-color:var(--red);color:var(--ink)}
-.quote{font-size:clamp(20px,2.6vw,30px);color:var(--ink);opacity:.92}
-.count{gap:clamp(14px,2.6vw,30px);margin-top:10px}
-.count span{color:var(--ink);font-weight:400;letter-spacing:.02em;font-size:clamp(30px,6vw,52px)}
-.count div+div span::before{content:"";}
-.count small{font-size:9px;letter-spacing:.42em;margin-top:6px}
-/* disc: lacquer body, engraved bands, a single red groove for the pieces */
-#disc{background:radial-gradient(circle at 50% 50%,#000 0 44%,#070505 44.2% 100%);box-shadow:0 0 0 1px rgba(239,230,214,.06),0 40px 120px rgba(0,0,0,.9)}
-#disc::before{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;z-index:2;
-background:conic-gradient(from 210deg,transparent 0 30%,rgba(239,230,214,.07) 38%,transparent 46% 80%,rgba(239,230,214,.04) 88%,transparent 95%)}
-#spray{display:none}
-#groove circle{stroke:rgba(163,13,14,.0)}
-.core{width:20%;background:radial-gradient(circle,rgba(163,13,14,.18),rgba(0,0,0,0) 70%)}
-.logo img{animation:none;filter:none}
-.staged .logo{opacity:0;transform:scale(.9)}
-.staged #forge{opacity:0}
-#stage{width:40%;height:52%}
-#stage img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 26px 30px rgba(0,0,0,.95)) brightness(1.04)}
-#stage .sheen::before{background:linear-gradient(100deg,transparent,rgba(255,240,225,.22) 50%,transparent)}
-.staged .item.on{opacity:0}
-.item.far{opacity:.55}
-.item.on::after{background:var(--red);box-shadow:none;width:1px}
-.win{color:var(--muted);letter-spacing:.42em;font-size:10px}
-.win .no{font-weight:400;font-size:30px}
-.win .no i{color:var(--muted)}
-.win em{color:var(--ink)}
-.guide{display:none!important}
-.hint{font-size:10px;letter-spacing:.42em}
-.meter{width:96px;height:1px;background:rgba(239,230,214,.14)}
-.ticker{display:none}
-.item.ghost img{filter:brightness(0) drop-shadow(0 0 1px rgba(239,230,214,.6));opacity:1}
-main{padding-bottom:calc(max(14px,env(safe-area-inset-bottom)) + 18px)}
-#embers{opacity:.7;filter:none}
-/* card: gallery placard */
-.sheet{background:rgba(0,0,0,.9);backdrop-filter:none}
-.card{background:#050404;border-color:rgba(239,230,214,.1);border-radius:0;padding:32px 26px}
-.pimg{background:radial-gradient(circle at 50% 48%,rgba(163,13,14,.22),#000 68%);border:1px solid rgba(239,230,214,.06)}
-.kick{color:var(--muted)}.card .kick{color:var(--muted);letter-spacing:.42em}
-.card h2{font-size:44px}
-.card .pnote{color:var(--ink);opacity:.85}
-.prow strong{color:var(--ink);font-weight:400;font-size:28px;letter-spacing:.04em}
-.btn{background:var(--red);border-radius:0;letter-spacing:.34em;font-size:13px;min-height:54px}
-.btn:hover{background:#b8100f}
-.pfit,.sizes li,.tiers div{border-color:rgba(239,230,214,.1)}
-.tiers span,.sizes em{color:var(--ink)}
-.pfit svg,.sizes svg{color:var(--red)}
-.flash{background:radial-gradient(circle,rgba(239,230,214,.25),rgba(163,13,14,.55) 35%,transparent 75%)}
-@media (max-width:640px){
-  main{padding-top:calc(max(14px,env(safe-area-inset-top)) + 50px)}
-  .discbox{--disc:min(100cqw + 0px,100cqh - 70px,1000px)}
-  #stage{width:46%;height:56%}
+/* ---------- wide screens ---------- */
+@media(min-width:900px),(orientation:landscape) and (max-height:500px) and (min-width:640px){
+  .hero{height:min(100svh - 70px,980px);min-height:330px}
+  .slide .pic{inset:0 0 0 auto;height:100%;width:auto;
+    -webkit-mask:linear-gradient(90deg,#0000,#000 34%),linear-gradient(#000 80%,#0000);mask:linear-gradient(90deg,#0000,#000 34%),linear-gradient(#000 80%,#0000);-webkit-mask-composite:source-in;mask-composite:intersect}
+  .slide .pic{right:0}
+  .say{inset:auto auto 104px var(--pad);max-width:62vw}
+  .say h2{font-size:min(var(--fs,17vw),27svh)}
+  .say p{font-size:36px;margin-top:22px}
+  .acts .btn{flex:none}
+  .ticks{right:auto;width:320px;bottom:44px}
+  .row{margin-top:64px}
+  .craft{grid-template-columns:1fr 1fr;align-items:center;margin-top:120px}
+  .craft .reel{aspect-ratio:1;max-height:88svh;width:100%}
+  .craft .reel::after{background:linear-gradient(90deg,#0000 60%,#000),linear-gradient(#000,#0000 14%,#0000 86%,#000)}
+  .craft .txt{margin:0}
+  .how{display:grid;grid-template-columns:1.1fr .9fr;column-gap:8vw;margin-top:140px}
+  .how>h2{grid-column:1/-1}
+  .own{margin-top:22px}
+  .page{inset:4svh max(4vw,calc(50vw - 590px));border-radius:6px;padding:0}
+  .in{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr}
+  .shots{position:sticky;top:0;align-self:start;grid-row:1/3}
+  .strip{max-height:none;max-height:calc(92svh - 82px)}
+  .minis{padding:10px 14px}
+  .facts{padding:56px 44px 26px}
+  .facts h2{font-size:76px}
+  .close{position:absolute}
+  .buy{position:static;grid-column:2;align-self:start;border-top:0;margin:0 44px 44px;padding:18px 0 0;background:none;transform:none}
+  .page .row{grid-column:1/-1;margin:20px 0 44px;--pad:44px}
 }
+@media(min-width:900px),(orientation:landscape) and (max-height:500px) and (min-width:640px){.page{--pad:44px}}
+@media(orientation:landscape) and (max-height:500px) and (min-width:640px){.say{bottom:62px}.say p{font-size:23px;margin-top:10px}.acts{margin-top:10px}.ticks{bottom:14px}.page{inset:0;border-radius:0}.facts{padding:30px 30px 20px}.facts h2{font-size:46px}.buy{margin:0 30px 30px}}
+/* ---------- every case on red, with its shadow; black space between ---------- */
+:root{--wall:linear-gradient(#0000 76%,#000 97%),radial-gradient(95% 80% at 58% 24%,#b90e13,#8a0a0e 52%,#4d0608)}
+.slide .pic{aspect-ratio:auto;height:var(--ph);-webkit-mask:none;mask:none}
+.slide .pic img{object-position:50% 0}
+.hero{--ph:max(270px,min(111vw,100svh - 262px));height:calc(var(--ph) + 262px)}
+.count{padding:104px var(--pad) 32px;text-align:center}
+.count span{display:block;margin-top:16px;color:var(--ash);font-size:17px}
+.row{margin-top:80px}.row>header{margin-bottom:20px}.rail{gap:22px}
+.case{width:min(76vw,400px)}
+.case .hang{height:auto;aspect-ratio:1080/1200;background:var(--wall)}
+.case .hang::before{display:none}
+.slide .pic::after,.case.full .hang::after{content:"";position:absolute;inset:auto 0 0;height:13%;background:linear-gradient(#0000,#000)}
+.case img{inset:7% 0 auto;width:100%;height:76%;filter:drop-shadow(10px 16px 12px #0009)}
+.case.full img{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;filter:none;transform-origin:50% 40%}
+.case .hang{filter:brightness(.88);transition:filter .5s}.case.lit .hang{filter:none}
+.case.lit img{filter:drop-shadow(10px 16px 12px #0009);transform:scale(1.03)}.case.lit.full img{filter:none;transform:scale(1.045);animation:none}
+.case b{display:flex;gap:9px;margin-top:4px}.case b span{font-weight:400;color:var(--ash)}
+.case.gone{width:min(46vw,230px)}.case.gone .hang{background:none;filter:none}
+.craft{margin-top:128px}.how{margin-top:128px}.own{margin-top:88px}.seal{margin-top:96px}
+.strip .cut{background:var(--wall)}
+.strip .cut img{height:80%;filter:drop-shadow(14px 24px 18px #000a)}
+.strip .full img{object-position:50% 0}.strip .full::after{content:"";position:absolute;inset:auto 0 0;height:20%;background:linear-gradient(#0000,#000 50%)}
+.sold .strip .cut{background:#000}
+.minis button{background:#7d090d}
+.page .case{width:min(58vw,260px)}
+@media(hover:hover){.case .hang{filter:brightness(.95)}}
+@media(min-width:600px) and (max-width:899px) and (orientation:portrait){.hero{--ph:100vw;height:calc(100vw + 262px)}.slide .pic{width:auto;left:0;-webkit-mask:none;mask:none}}
+@media(min-width:900px),(orientation:landscape) and (max-height:500px) and (min-width:640px){
+  .hero{height:min(100svh,940px)}
+  .slide .pic{height:100%;aspect-ratio:1080/1170;max-width:62vw;-webkit-mask:linear-gradient(90deg,#0000,#000 26%);mask:linear-gradient(90deg,#0000,#000 26%)}
+  .count{padding-top:140px}.rail{gap:36px}.row{margin-top:110px}
+  .page .rail{gap:24px}.page .row{margin-top:40px}
+}
+.top.solid::before{opacity:0}.top nav{display:flex;gap:28px}.top nav .wide{display:none}
+.cost{display:block;font-size:16px;line-height:1.3;margin-top:2px;color:var(--ash)}
+.acts{align-items:center}.acts .cost{margin:0 0 0 10px;font-size:21px;color:var(--cream);white-space:nowrap}
+.case:not(.gone) b{color:var(--cream)}.case.gone img{filter:grayscale(1) brightness(.68)}
+@media(min-width:900px){.top nav .wide{display:inline-flex}}
+@media(max-height:700px) and (max-width:599px){.strip{max-height:64svh}.strip .full::after{height:14%}.strip .full img:is([src*='/01-'],[src*='/19-'],[src*='/23-']){object-position:50% 45%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 
-/* round 2: bigger piece, quieter disc */
-#disc::before{display:none}
-#stage{width:50%;height:62%}
-.staged .item{opacity:.12!important}
-.item{transition:opacity .6s ease}
-#disc{background:radial-gradient(circle at 50% 50%,#000 0 60%,#060404 60.2% 100%)}
-@media (max-width:640px){#stage{width:56%;height:68%}.discbox{--disc:min(100cqw + 24px,100cqh - 40px,1000px)}}
-
-/* card: photo strip and details */
-.pthumbs{display:flex;gap:6px;overflow-x:auto;margin:-8px 0 16px;scrollbar-width:none}
-.pthumbs button{flex:none;width:56px;height:56px;border:1px solid rgba(239,230,214,.1);background:#000;display:grid;place-items:center;padding:4px;opacity:.55;transition:opacity .2s,border-color .2s}
-.pthumbs button[aria-current]{opacity:1;border-color:var(--red)}
-.pthumbs img{max-width:100%;max-height:100%;object-fit:contain}
-.pfit{flex-direction:column;align-items:stretch;gap:10px}
-.pfit .frow{display:flex;gap:12px;align-items:center}
-.pspec{margin:0 0 14px;border-top:1px solid rgba(239,230,214,.1)}
-.pspec div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid rgba(239,230,214,.1);font-size:13px;letter-spacing:.04em}
-.pspec dt{color:var(--muted)}.pspec dd{text-align:right;color:var(--ink)}
-
-/* arrow buttons: one tap, one piece */
-.navb{position:absolute;top:50%;z-index:8;width:56px;height:56px;margin-top:-28px;border-radius:50%;border:1px solid rgba(239,230,214,.28);background:rgba(0,0,0,.6);color:var(--ink);font-size:30px;line-height:1;display:grid;place-items:center;padding-bottom:4px;transition:border-color .2s,background .2s}
-.navb:hover,.navb:focus-visible{border-color:var(--red);background:rgba(163,13,14,.25)}
-.navb:active{transform:scale(.94)}
-.navb.prev{left:max(6px,calc(50% - var(--disc) / 2 - 76px))}
-.navb.next{right:max(6px,calc(50% - var(--disc) / 2 - 76px))}
-main{touch-action:none}
-#hinttext{letter-spacing:.18em}
-
-/* card: photo arrows; no spec table */
-.pspec{display:none!important}
-.pimg{touch-action:pan-y}
-.pnav{position:absolute;top:50%;margin-top:-24px;width:48px;height:48px;border-radius:50%;border:1px solid rgba(239,230,214,.28);background:rgba(0,0,0,.6);color:var(--ink);font-size:28px;line-height:1;display:grid;place-items:center;padding-bottom:4px;z-index:2}
-.pnav[hidden]{display:none}
-.pnav.prev{left:10px}.pnav.next{right:10px}
-.pnav:hover,.pnav:focus-visible{border-color:var(--red);background:rgba(163,13,14,.25)}
-
-/* next-drop pieces: black silhouette with the flame */
-.item.nextd img,#stage.nextd img{opacity:1;filter:grayscale(1) brightness(.5) contrast(1.4) sepia(.55) saturate(2.4) hue-rotate(-28deg) drop-shadow(0 0 1.5px rgba(239,230,214,.6)) drop-shadow(0 0 12px rgba(163,13,14,.65))}
-
-/* copy the piece number and name for the DM */
-.pcopy{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;margin-top:16px;padding:14px 16px;border:1px dashed rgba(239,230,214,.35);background:rgba(239,230,214,.03);text-align:left}
-.pcopy[hidden]{display:none}
-.pcopy span{font-size:18px;letter-spacing:.06em;color:var(--ink)}
-.pcopy b{font-weight:500;font-size:11px;letter-spacing:.24em;color:var(--red);white-space:nowrap}
-.pcopy:hover{border-color:var(--red)}
-.pcopy + .btn{margin-top:10px}
-
-/* spotlight: a soft cone of light from one point above; edges fade, it fades out as it falls, and pools on the floor */
-#stage::before{content:"";position:absolute;left:-70%;right:-70%;top:-52%;bottom:-10%;z-index:-1;pointer-events:none;
-background:radial-gradient(ellipse 20% 5% at 50% 92%,rgba(255,238,218,.24),transparent 75%),
-conic-gradient(from 157deg at 50% 0%,transparent 0deg,rgba(255,240,222,.08) 10deg,rgba(255,240,222,.22) 20deg,rgba(255,240,222,.27) 23deg,rgba(255,240,222,.22) 26deg,rgba(255,240,222,.08) 36deg,transparent 46deg,transparent 360deg);
-filter:blur(12px);opacity:0;transform-origin:50% 0;transform:scaleY(.2);
--webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 55%,rgba(0,0,0,.35) 85%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 55%,rgba(0,0,0,.35) 85%,transparent 100%)}
-#stage.on::before{animation:spot .9s cubic-bezier(.3,0,.2,1) .05s forwards}
-@keyframes spot{0%{opacity:0;transform:scaleY(.2)}40%{opacity:1}100%{opacity:1;transform:scaleY(1)}}
-/* light on the piece itself: brighter top, falling off downwards, shaped exactly to the piece */
-#stage .sheen::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 90% 70% at 50% 0%,rgba(255,242,228,.42),rgba(255,236,214,.12) 45%,transparent 75%);mix-blend-mode:soft-light;opacity:0}
-#stage.on:not(.ghost):not(.sold):not(.nextd) .sheen::after{animation:onpiece .8s cubic-bezier(.3,0,.2,1) .2s forwards}
-@keyframes onpiece{to{opacity:1}}
-#stage.on:not(.ghost):not(.sold):not(.nextd) img{animation:lit .9s cubic-bezier(.3,0,.2,1) .05s both}
-@keyframes lit{0%,20%{filter:brightness(.3) drop-shadow(0 26px 30px rgba(0,0,0,.95))}100%{filter:brightness(1.06) drop-shadow(0 26px 30px rgba(0,0,0,.95))}}
-@media (prefers-reduced-motion:reduce){#stage.on::before,#stage.on img,#stage.on .sheen::after{animation:none!important}#stage.on::before{opacity:1;transform:none}#stage.on .sheen::after{opacity:1}}
+/* the chosen picture travels from the row into the page of the piece */
+::view-transition-group(shot){animation-duration:.42s;animation-timing-function:cubic-bezier(.2,.75,.2,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
+.craft .reel{aspect-ratio:9/16;max-height:none}.craft .reel::after{background:linear-gradient(#000 0,#0000 8%,#0000 92%,#000 100%)}.craft .txt{margin-top:22px}
+@media(min-width:600px) and (max-width:899px){.craft .reel{height:min(80svh,820px);width:auto;justify-self:center}.craft .txt{text-align:center}.craft .txt p{margin-inline:auto}}
+@media(min-width:900px),(orientation:landscape) and (max-height:500px) and (min-width:640px){.craft{grid-template-columns:auto 1fr;align-items:center;column-gap:5vw;padding-left:var(--pad)}.craft .reel{height:min(86svh,820px);width:auto}.craft .txt{margin:0}}
+@media(orientation:landscape) and (max-height:500px){.craft .reel{height:92svh}}
+footer{gap:20px}footer span{line-height:1.6}
+.say .what,.say .for{font:400 16px/1.4 "Oswald",sans-serif;letter-spacing:.03em;color:#e2d6c6;margin:0}.say .what{margin-bottom:12px}.say .for{margin-top:8px}
+@media(max-width:599px){.hero{--ph:max(250px,min(108vw,100svh - 322px));height:calc(var(--ph) + 322px)}}
+.facts .only,.facts .terms,.terms,.fits small,.how small,.cost,.count span,.row header span,.facts dl,footer,.buy span{font-size:16px;letter-spacing:.025em;line-height:1.5;color:#c9bcab}.facts dd{color:var(--cream)}.fits b{font-size:18px;letter-spacing:.02em}.buy span{line-height:1.25}.acts .cost{font-size:21px}
+.craft p,.own p{letter-spacing:.02em;line-height:1.55}
+.minis button{opacity:1;background:#a80e13}.minis button:not([aria-current]) img{filter:brightness(1.25)}.minis button[aria-current]{border-color:var(--cream);box-shadow:0 0 0 1px var(--cream)}.minis{padding-bottom:2px}
+.step{width:36px;height:36px;margin-top:-18px;font-size:20px;background:#0007}
+@media(min-width:600px) and (max-width:899px) and (orientation:portrait){.hero{height:calc(100vw + 330px)}}
+@media(max-width:599px) and (max-height:700px){.say .for{display:none}.say h2{font-size:min(var(--fs,25vw),13svh)}.say .what{margin-bottom:8px}.acts{margin-top:12px}.say{bottom:44px}.hero{--ph:max(290px,min(108vw,100svh - 236px));height:calc(var(--ph) + 236px)}}
+@media(min-width:900px){.say .what,.say .for{font-size:20px}.count span{font-size:19px}}
+@media(orientation:landscape) and (max-height:500px){.say .what{margin-bottom:6px}.say .for{display:none}}
+.plist{margin-top:96px;padding:0 var(--pad)}.plist>div{border-top:1px solid var(--red);border-bottom:1px solid var(--line);padding:36px 0 34px}
+.plist h3,.invite h3{font-weight:700;font-size:clamp(34px,9.4vw,68px);line-height:1;text-transform:uppercase;text-wrap:balance}
+.plist p,.invite p{margin:14px 0 22px;color:#d8ccbd;font-size:18px;line-height:1.5;letter-spacing:.02em;max-width:36ch}
+.plist small,.invite small{display:block;margin-top:12px;color:#c9bcab;font-size:16px;letter-spacing:.02em}
+.plist.inl{padding:0;margin-top:26px;border-top:1px solid var(--red);padding-top:24px}.plist.inl h3{font-size:34px}
+.invite{position:fixed;z-index:50;left:0;right:0;bottom:0;background:#0a0404;border-top:1px solid var(--red);padding:22px var(--pad) calc(env(safe-area-inset-bottom) + 20px);transform:translateY(102%);transition:transform .4s var(--ease)}
+.invite.on{transform:none}.invite[hidden]{display:none}.invite h3{font-size:28px;padding-right:48px}.invite p{font-size:17px;margin:10px 0 16px}
+.invite .btn{width:100%}.invite .x{position:absolute;right:8px;top:8px;width:44px;height:44px;display:grid;place-items:center}.invite .x svg{width:18px;height:18px;fill:none}
+@media(min-width:900px){.plist{margin-top:128px}.plist:not(.inl)>div{display:grid;grid-template-columns:1.1fr .9fr;column-gap:8vw;align-items:start;padding:56px 0}.plist:not(.inl) h3{grid-row:1/4}.plist:not(.inl) p{margin-top:4px}.plist:not(.inl) .btn{justify-self:start}
+.invite{left:auto;right:28px;bottom:28px;width:380px;border:1px solid var(--line);border-top-color:var(--red);padding:24px;transform:translateY(calc(100% + 40px))}}
+.mailform{display:flex;flex-wrap:wrap;gap:8px;max-width:480px;margin-bottom:14px}.mailform label{flex:1 1 180px;display:block}.mailform input{width:100%;height:50px;padding:0 14px;border:1px solid #6b5d51;border-radius:3px;background:#120909;color:var(--cream);font:400 17px/1 "Oswald",sans-serif;letter-spacing:.02em}.mailform input::placeholder{color:#a99c8d}.mailform input:focus{outline:2px solid var(--cream);outline-offset:1px}
+.plist .mailform .fb,.invite .mailform .fb{flex:1 0 100%;margin:0;max-width:none;font-size:16px;color:#e2d6c6}.mailform .fb:empty{display:none}.plist .mailform .fb.bad,.invite .mailform .fb.bad{color:#ff8a80}
+.mailform.ok label,.mailform.ok button{display:none}.nomail .mailform{display:none}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.trial .mailform::after{content:"Туршилтын хувилбар: имэйл хараахан хадгалагдахгүй.";flex:1 0 100%;font-size:15px;color:#ffb3a8}
+.trial .btn.dm,html:not(.nomail) .btn.dm{background:none;border:1px solid #6b5d51;color:var(--cream)}.invite .mailform .btn{width:auto}
+@media(min-width:900px){.plist:not(.inl) h3{grid-row:1/5}}
+@media(max-height:700px){.invite p:not(.fb){margin:6px 0 12px;font-size:16px}.invite small{display:none}}
+.pcopy{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;min-height:52px;margin-top:16px;padding:12px 16px;border:1px dashed #8a7a6b;border-radius:3px;background:#120909;text-align:left;transition:border-color .2s}
+.pcopy span{font-size:17px;line-height:1.35;letter-spacing:.02em;color:var(--cream);user-select:text;-webkit-user-select:text}.pcopy b{flex:none;font-weight:500;font-size:16px;letter-spacing:.05em;text-transform:uppercase;color:#ff5a4d}.pcopy:hover{border-color:var(--cream)}
 </style>
 </head>
 <body>
-<canvas id="embers" aria-hidden="true"></canvas>
-<div id="heatwash" aria-hidden="true"></div>
-<div class="flash" id="flash" aria-hidden="true"></div>
+<canvas id="opening" aria-hidden="true"></canvas>
 
-<header class="bar top">
-  <a class="mark" href="#" aria-label="Ulaan Gal"><img class="crest" src="assets/img/flame.png" alt="">ULAAN <b>GAL</b></a>
-  <span class="drop" id="droplabel">DROP 001</span>
-  <div class="ctrl">
-    <button id="snd" aria-pressed="false" aria-label="Галын дуу асаах">ДУУ</button>
-    <button id="infoBtn" aria-label="Үнэ, хүргэлт, хэрхэн авах">?</button>
-  </div>
+<header class="top" id="top">
+  <a class="mark" href="#" id="home"><img src="assets/img/flame.png" alt="" width="17" height="26">ULAAN GAL</a>
+  <nav><a class="wide" href="#lips">Уруулын будаг</a><a class="wide" href="#gloss">Lipgloss, асаагуур</a><a href="#how">Хэрхэн авах</a></nav>
 </header>
 
-<main>
-  <section class="head" aria-live="polite">
-    <h1 class="quote">Галаа өөртэйгөө авч яв.</h1>
-    <div id="pre">
-      <div class="count" role="timer" aria-label="Нээлт хүртэл">
-        <div><span id="cd-d">00</span><small>ӨДӨР</small></div>
-        <div><span id="cd-h">00</span><small>ЦАГ</small></div>
-        <div><span id="cd-m">00</span><small>МИН</small></div>
-        <div><span id="cd-s">00</span><small>СЕК</small></div>
-      </div>
-      <p class="status">12.20 · 20:00 · <b>УЛААНБААТАР</b></p>
+<main id="main">
+  <h1 class="sr">Ulaan Gal · Улаан Гал. Галаа өөртэйгөө авч яв.</h1>
+  <section class="hero" id="hero" aria-label="Онцлох"></section>
+  <div id="rows"></div>
+
+  <section class="craft">
+    <div class="reel"><video id="reel" muted loop playsinline preload="none" data-poster="assets/film/reel.webp" data-src="assets/film/reel.mp4" aria-label="Гараар хийж буй бичлэг"></video></div>
+    <div class="txt"><h2 class="serif big">Гараар. Нэг л удаа.</h2><p>Гараар, нэг нэгээр нь хийсэн. Нэг бүр нь өөр.</p></div>
+  </section>
+
+  <div id="gone"></div>
+
+  <section class="how" id="how">
+    <h2>Хэрхэн авах</h2>
+    <div>
+      <ol>
+        <li><b>1</b>Таалагдсан галаа сонгоод DM бич.</li>
+        <li><b>2</b>Шилжүүлэг хийгээд screenshot илгээ.</li>
+        <li><b>3</b>Эхэлж төлсөн хүнийх болно.</li>
+      </ol>
+      <div class="fires" id="fires"></div>
+      <small>Улаанбаатарт хүргэлт үнэгүй.</small>
     </div>
-    <div id="post" hidden>
-      <p class="status"><b>НЭЭЛТТЭЙ</b> · <span id="left">0</span> ҮЛДСЭН</p>
+    <div class="own">
+      <h3 class="serif">Өөрийн галаа захиал.</h3>
+      <p>Өнгө, хэмжээ, дэгээгээ сонго. Чамд зориулж ганцхан ширхэг хийнэ. Үнэ, хугацааг DM-ээр тохирно.</p>
+      <a class="btn quiet" href="https://ig.me/m/ulaangal.official_" target="_blank" rel="noopener">Захиалга өгөх</a>
     </div>
   </section>
 
-  <div class="stagewrap">
-    <div class="discbox">
-    <p class="win" id="win" aria-live="polite"></p>
-    <canvas id="flames" aria-hidden="true"></canvas>
-    <div id="disc" role="slider" tabindex="0" aria-label="Дискийг эргүүлж гал гарга" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-      <canvas id="spray" aria-hidden="true"></canvas>
-      <svg id="rings" viewBox="0 0 1000 1000" aria-hidden="true"></svg>
-      <svg id="groove" viewBox="0 0 1000 1000" aria-hidden="true"><circle id="groovec" cx="500" cy="500" r="355" fill="none" stroke="rgba(5,2,2,.93)" stroke-width="0"/><circle id="groovei" cx="500" cy="500" r="355" fill="none" stroke="rgba(200,18,15,.45)" stroke-width="1.5"/><circle id="groovee" cx="500" cy="500" r="355" fill="none" stroke="rgba(200,18,15,.45)" stroke-width="1.5"/></svg>
-      <div class="layer" id="items"></div>
-      <div class="core" id="core" aria-hidden="true"><div class="logo" id="logo"><img src="assets/img/flame.png" alt=""></div><canvas id="forge"></canvas></div>
-      <canvas id="fuse" aria-hidden="true"></canvas>
-      <div id="stage"><img alt="" draggable="false"><i class="sheen" aria-hidden="true"></i></div>
-      <div class="guide" id="guide" aria-hidden="true">
-        <svg viewBox="0 0 1000 1000">
-          <path id="gpath" class="garc" d="M 110 318 A 430 430 0 0 1 890 318"/>
-          <path class="ghead" d="M 912 360 L 914 300 L 862 324 Z"/>
-          <circle class="gdot" r="17"><animateMotion dur="2.2s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.55;1" calcMode="spline" keySplines=".5 0 .3 1;0 0 1 1"><mpath href="#gpath"/></animateMotion></circle>
-        </svg>
-        <p class="gtxt"><b id="gt1">ДИСКИЙГ ЭРГҮҮЛ</b><span id="gt2">Гал гарга.</span></p>
-      </div>
-    </div>
-    </div>
-  </div>
+  <section class="plist" id="list">
+    <div><h3>The Private List</h3><p>Бүтээл бүр ганцхан ширхэг.<br>Дараагийн цуглуулгыг бусдаас 24 цагийн өмнө үзэх эрхтэй болоорой.</p>
+      <form class="mailform" novalidate><label><span class="sr">Имэйл хаяг</span><input type="email" name="email_address" placeholder="Имэйл хаяг" autocomplete="email" inputmode="email" required></label><button class="btn">Нэгдэх</button><p class="fb" role="status"></p></form><a class="btn dm" data-join href="https://ig.me/m/ulaangal.official_" target="_blank" rel="noopener">DM-ээр нэгдэх</a><small>Instagram DM-д «ГАЛ» гэж бичээд нэгдэнэ.</small></div>
+  </section>
 
-  <aside class="side">
-    <div class="hint"><span id="hinttext">Гүйлгэ, эсвэл ‹ › дар. Дарж дэлгэрэнгүй үз.</span><span class="meter" aria-hidden="true"><i id="meter"></i></span></div>
-  </aside>
+  <section class="seal">
+    <img class="ring" src="assets/film/ring.svg" alt="" loading="lazy">
+    <div><img src="assets/img/flame.png" alt="" loading="lazy" width="420" height="633"><p class="serif">Галаа өөртэйгөө авч яв.</p></div>
+  </section>
 </main>
+<footer><span>© 2026 Ulaan Gal. Бүх эрх хуулиар хамгаалагдсан.<br>Handmade in Mongolia</span><a href="https://instagram.com/ulaangal.official_" target="_blank" rel="noopener">Instagram</a></footer>
 
-<nav class="pv" id="pv" aria-label="Туршилт" hidden>
-  <button data-pv="closed">ӨМНӨ</button><button data-pv="reveal">НЭЭЛТ</button><button data-pv="open">ДАРАА</button><button data-pv="sold">ЗАРАГДСАН</button>
-</nav>
-<div class="ticker" aria-hidden="true"><div id="tick"></div></div>
-
-
-<!-- product -->
-<div class="sheet" id="prodSheet" role="dialog" aria-modal="true" aria-labelledby="p-h">
-  <div class="card">
-    <button class="x" data-close aria-label="Хаах">×</button>
-    <div class="pimg"><img id="p-img" alt=""><button type="button" class="pnav prev" aria-label="Өмнөх зураг">‹</button><button type="button" class="pnav next" aria-label="Дараах зураг">›</button></div>
-    <div class="pthumbs" id="p-thumbs" hidden></div>
-    <p class="kick" id="p-no"></p>
-    <h2 id="p-h"></h2>
-    <p class="pnote" id="p-note"></p>
-    <div class="pstory" id="p-story" hidden><div class="mn"></div><div class="en" lang="en"></div></div>
-    <div class="pfit" id="p-fit" hidden></div>
-    <dl class="pspec" id="p-spec" hidden></dl>
-    <p class="ponly">Нэг л ширхэг. Дахин хийгдэхгүй.</p>
-    <div class="prow"><span class="fine" id="p-tier"></span><strong id="p-price"></strong></div>
-    <button type="button" class="pcopy" id="p-copy"><span id="p-copyt"></span><b id="p-copyb">ХУУЛАХ</b></button>
-    <a class="btn" id="p-cta" href="https://ig.me/m/ulaangal.official_" target="_blank" rel="noopener">DM-ЭЭР АВАХ</a>
-    <div id="p-custom" hidden>
-      <p style="margin-top:14px">Энэ гал дахин хийгдэхгүй. Харин чамд зориулж шинийг хийж болно.</p>
-      <a class="btn ghost" href="https://ig.me/m/ulaangal.official_" target="_blank" rel="noopener" style="margin-top:6px">ӨӨРИЙН ГАЛАА ЗАХИАЛАХ</a>
-    </div>
-    <p class="fine" style="margin-top:14px">Шилжүүлэг + screenshot. Эхэлж төлсөн хүнийх болно. Улаанбаатарт хүргэлт үнэгүй.</p>
-  </div>
-</div>
-
-<!-- info -->
-<div class="sheet" id="infoSheet" role="dialog" aria-modal="true" aria-labelledby="i-h">
-  <div class="card">
-    <button class="x" data-close aria-label="Хаах">×</button>
-    <p class="kick">DROP 001 · 12.20 · 20:00</p>
-    <h2 id="i-h">Уруулын будаг, асаагуурын гэр.</h2>
-    <p>Clip-on. Гараар, нэг нэгээр нь хийсэн. 25 орчим ширхэг, нэг бүр нь өөр.</p>
-    <div class="tiers">
-      <div><b>Оч</b><span>49,000₮</span></div>
-      <div><b>Дөл</b><span>69,000₮</span></div>
-      <div><b>Гал</b><span>99,000₮</span></div>
-    </div>
-    <ol class="steps">
-      <li>Таалагдсан галаа сонгоод DM бич.</li>
-      <li>Шилжүүлэг хийгээд screenshot илгээ.</li>
-      <li>Эхэлж төлсөн хүнийх болно.</li>
-    </ol>
-    <p class="fine">Улаанбаатарт хүргэлт үнэгүй · Handmade in Mongolia · One of one, never remade</p>
-    <a class="btn ghost" href="https://instagram.com/ulaangal.official_" target="_blank" rel="noopener">INSTAGRAM</a>
-    <div class="custom size">
-      <p class="kick">SIZE GUIDE</p>
-      <h3>Хэмжээ</h3>
-      <p>Ширхэг бүр өөр хэмжээтэй. Таг нь дээрээсээ цухуйж харагдана, тиймээс гаргахад хялбар.</p>
-      <ul class="sizes" id="sizes"></ul>
-    </div>
-    <div class="custom">
-      <p class="kick">ЗАХИАЛГААР · CUSTOM</p>
-      <h3>Өөрийн галаа захиал.</h3>
-      <p>Өнгө, хэмжээ, дэгээгээ сонго. Чамд зориулж ганцхан ширхэг хийнэ. Үнэ, хугацааг DM-ээр тохирно.</p>
-      <p class="fine">Your fire, your way. Made once, for you.</p>
-      <a class="btn" href="https://ig.me/m/ulaangal.official_" target="_blank" rel="noopener">ЗАХИАЛГА ӨГӨХ</a>
+<div id="piece" role="dialog" aria-modal="true" aria-labelledby="p-name">
+  <div class="shade" data-close></div>
+  <div class="page" id="page" tabindex="-1">
+    <button class="close" data-close aria-label="Хаах"><svg viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.6"><path d="M2 2l14 14M16 2L2 16"/></svg></button>
+    <div class="in">
+    <div class="shots"><div class="strip" id="strip" tabindex="0"></div>
+      <button class="step prev" aria-label="Өмнөх зураг">‹</button><button class="step next" aria-label="Дараах зураг">›</button>
+      <div class="minis" id="minis"></div></div>
+    <div class="facts" id="facts"></div>
+    <div class="buy"><span id="p-tier"></span><a class="btn" id="p-dm" href="https://ig.me/m/ulaangal.official_" target="_blank" rel="noopener">Захиалах</a></div>
+    <div id="more"></div>
     </div>
   </div>
 </div>
-
+<aside class="invite" id="invite" aria-label="The Private List" hidden><button class="x" aria-label="Хаах"><svg viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.6"><path d="M2 2l14 14M16 2L2 16"/></svg></button>
+      <h3>The Private List</h3><p>Бүтээл бүр ганцхан ширхэг.<br>Дараагийн цуглуулгыг бусдаас 24 цагийн өмнө үзэх эрхтэй болоорой.</p>
+      <form class="mailform" novalidate><label><span class="sr">Имэйл хаяг</span><input type="email" name="email_address" placeholder="Имэйл хаяг" autocomplete="email" inputmode="email" required></label><button class="btn">Нэгдэх</button><p class="fb" role="status"></p></form><a class="btn dm" data-join href="https://ig.me/m/ulaangal.official_" target="_blank" rel="noopener">DM-ээр нэгдэх</a><small>Instagram DM-д «ГАЛ» гэж бичээд нэгдэнэ.</small></aside>
+<p class="told" id="told" role="status"></p>
 
 <script>
 /* ============ EDIT HERE ============
-   Launch moment (UTC). 12.20 20:00 Ulaanbaatar = 12:00 UTC.
-   Preview: add #open, #closed, #sold or #reveal to the end of the address.            */
-const LAUNCH = Date.UTC(2026, 11, 20, 12, 0, 0);
-const DM = "https://ig.me/m/ulaangal.official_";
-const TIERS = { "Оч": "49,000₮", "Дөл": "69,000₮", "Гал": "99,000₮" };
-/* The live list is products.json (one line per piece, status "open" or "sold").
-   The page checks it every 30 seconds; a piece that turns "sold" burns away live.
-   This list is only the fallback if that file can't be read. */
-const FITS = {
-  lighter: { t: "Асаагуур эсвэл Lipgloss багтана", s: "BIC Maxi хэмжээтэй, хоёулаа ижил", i: '<rect x="13" y="10" width="14" height="27" rx="3"/><path d="M15 10V5h10v5M19 3v2"/>' },
-  round:   { t: "Дугуй уруулын будаг багтана", s: "Энгийн хэмжээтэй", i: '<rect x="14" y="19" width="12" height="18" rx="1"/><path d="M16 19v-8l8-5v13"/>' },
-  square:  { t: "Том дөрвөлжин уруулын будаг багтана", s: "YSL", i: '<rect x="11" y="18" width="18" height="19"/><path d="M14 18v-8l12-4v12"/>' },
-  gloss:   { t: "Lipgloss эсвэл асаагуур багтана", s: "BIC Maxi хэмжээтэй, хоёулаа ижил", i: '<rect x="15" y="17" width="10" height="20" rx="2"/><rect x="16" y="5" width="8" height="12" rx="4"/>' },
-};
-const fitSvg = k => `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">${FITS[k].i}</svg>`;
-const PRODUCTS = [
+   The live list is products.json (one line per piece, status "open" or "sold"); the page
+   checks it every 30 seconds. The list below only fills the page until that file arrives. */
+let PRODUCTS = [
   {"no": 1, "name": "Чоно", "note": "Сүргээ хэзээ ч орхихгүй.", "fit": ["round"], "img": "assets/img/case-01-chono-main.webp", "imgs": ["assets/img/case-01-chono-main.webp", "assets/img/case-01-chono-back.webp", "assets/img/case-01-chono-item1.webp"], "tier": "Дөл", "status": "open", "leather": "Үхрийн арьс", "clip": "Хар хавчаар, гинж", "studs": "мөнгөлөг хадаас, мөнгөлөг цагираг"},
   {"no": 2, "name": "Ирвэс", "note": "Чимээгүй ирж, бүгдийг эзэмшинэ.", "fit": ["round"], "img": "assets/img/case-02-irves-main.webp", "imgs": ["assets/img/case-02-irves-main.webp", "assets/img/case-02-irves-item2.webp", "assets/img/case-02-irves-detail1.webp"], "tier": "Гал", "status": "open", "leather": "Үхрийн арьс", "clip": "Хар хавчаар", "studs": "мөнгөлөг, хар хадаас, хар цагираг"},
-  {"no": 3, "name": "Зараа", "note": "Өөрийгөө хамгаалж чадна.", "fit": ["round", "gloss"], "img": "assets/img/case-03-zaraa-front.webp", "imgs": ["assets/img/case-03-zaraa-front.webp", "assets/img/case-03-zaraa-back.webp", "assets/img/case-03-zaraa-item1.webp", "assets/img/case-03-zaraa-item2.webp"], "tier": "Дөл", "status": "open", "leather": "Тосон боловсруулалттай үхрийн арьс", "clip": "Хар хавчаар", "studs": "хар хадаас, хар цагираг, галын хэлбэртэй хавтас"},
+  {"no": 3, "name": "Зараа", "note": "Өөрийгөө хамгаалж чадна.", "fit": ["round", "gloss"], "img": "assets/img/case-03-zaraa-front.webp", "imgs": ["assets/img/case-03-zaraa-front.webp", "assets/img/case-03-zaraa-back.webp", "assets/img/case-03-zaraa-item1.webp", "assets/img/case-03-zaraa-item2.webp"], "tier": "Дөл", "status": "sold", "leather": "Тосон боловсруулалттай үхрийн арьс", "clip": "Хар хавчаар", "studs": "хар хадаас, хар цагираг, галын хэлбэртэй хавтас"},
   {"no": 4, "name": "Тас", "fit": ["lighter"], "img": "assets/img/case-04-tas-front.webp", "imgs": ["assets/img/case-04-tas-front.webp", "assets/img/case-04-tas-back.webp", "assets/img/case-04-tas-item1.webp", "assets/img/case-04-tas-item2.webp", "assets/img/case-04-tas-detail1.webp"], "tier": "Дөл", "status": "open", "leather": "Үхрийн арьс", "clip": "Хар хавчаар", "studs": "мөнгөлөг хадаас, хар цагираг"},
   {"no": 5, "name": "Хар морь", "note": "Сүр жавхаагаа өөртөө нэм.", "fit": ["lighter"], "img": "assets/img/case-05-kharmori-item1.webp", "imgs": ["assets/img/case-05-kharmori-item1.webp", "assets/img/case-05-kharmori-item2.webp", "assets/img/case-05-kharmori-detail1.webp"], "tier": "Оч", "status": "open", "leather": "Үхрийн арьс", "clip": "Хар хавчаар", "studs": "мөнгөлөг хадаас, хар оосор", "reveal": true, "story": {"mn": ["Хар морь хэзээд толгойгоо өндөр барьдаг.", "Зэрлэг. Зоригтой. Хийморьлог.", "Үүнээс сэдэвлэн бүтээсэн Хар морь танд эр зориг, хийморь, өөртөө итгэх итгэлийг өгнө гэж найдаж байна.", "Ганц л хийгдсэн."], "en": ["A black horse always holds its head high.", "Wild. Brave. Full of spirit.", "Khar Mori was made from that feeling. I hope it gives you courage, spirit and faith in yourself.", "Only one was made."]}},
   {"no": 6, "name": "Туулай", "note": "Хурдан. Сэргэлэн.", "fit": ["gloss"], "img": "assets/img/case-06-tuulai-front.webp", "imgs": ["assets/img/case-06-tuulai-front.webp", "assets/img/case-06-tuulai-back.webp", "assets/img/case-06-tuulai-item1.webp", "assets/img/case-06-tuulai-item2.webp", "assets/img/case-06-tuulai-detail1.webp"], "tier": "Дөл", "status": "open", "leather": "Үхрийн арьс", "clip": "Хар хавчаар", "studs": "мөнгөлөг хадаас, товгор галын хээ"},
@@ -540,858 +428,311 @@ const PRODUCTS = [
   {"no": 12, "name": "Шар үнэг", "note": "Ухаанаараа ялна.", "fit": ["lighter"], "img": "assets/img/case-12-sharuneg-item1.webp", "imgs": ["assets/img/case-12-sharuneg-item1.webp", "assets/img/case-12-sharuneg-front.webp", "assets/img/case-12-sharuneg-item2.webp"], "tier": "Гал", "status": "open", "leather": "Үхрийн арьс", "clip": "Мөнгөлөг эргэдэг дэгээ", "studs": "гуулин хадаас, хадаастай хар оосор"},
   {"no": 13, "name": "Шилүүс", "note": "Харанхуйд ч тод харна.", "fit": ["gloss"], "img": "assets/img/case-13-shiluus-front.webp", "imgs": ["assets/img/case-13-shiluus-front.webp", "assets/img/case-13-shiluus-back.webp", "assets/img/case-13-shiluus-item1.webp"], "tier": "Дөл", "status": "open", "leather": "Үхрийн арьс", "clip": "Хар хавчаар", "studs": "хар хадаас"},
   {"no": 14, "name": "Хэрээ", "fit": ["lighter"], "img": "assets/img/case-14-kheree-item1.webp", "imgs": ["assets/img/case-14-kheree-item1.webp", "assets/img/case-14-kheree-back.webp", "assets/img/case-14-kheree-item2.webp"], "tier": "Дөл", "status": "open", "leather": "Үхрийн арьс", "clip": "Мөнгөлөг хавчаар", "studs": "мөнгөлөг хадаас, мөнгөлөг цагираг"},
-  {"no": 15, "name": "Галт шувуу", "note": "Өөрийн галаас дахин мандана.", "fit": ["square"], "img": "assets/img/case-15-galtshuvuu-item1.webp", "imgs": ["assets/img/case-15-galtshuvuu-item1.webp", "assets/img/case-15-galtshuvuu-back.webp", "assets/img/case-15-galtshuvuu-item2.webp", "assets/img/case-15-galtshuvuu-detail1.webp"], "tier": "Оч", "status": "open", "leather": "Үхрийн арьс", "clip": "Хар хавчаар", "studs": "хар хадаас, улаан галын шошго", "story": {"mn": ["Галт шувуу хэзээ ч унтардаггүй.", "Ганц л хийгдсэн."], "en": ["The fire bird never goes out.", "Only one was made."]}},
+  {"no": 15, "name": "Галт шувуу", "note": "Өөрийн галаас дахин мандана.", "fit": ["square"], "img": "assets/img/case-15-galtshuvuu-item1.webp", "imgs": ["assets/img/case-15-galtshuvuu-item1.webp", "assets/img/case-15-galtshuvuu-back.webp", "assets/img/case-15-galtshuvuu-item2.webp", "assets/img/case-15-galtshuvuu-detail1.webp"], "tier": "Оч", "status": "sold", "leather": "Үхрийн арьс", "clip": "Хар хавчаар", "studs": "хар хадаас, улаан галын шошго", "story": {"mn": ["Галт шувуу хэзээ ч унтардаггүй.", "Ганц л хийгдсэн."], "en": ["The fire bird never goes out.", "Only one was made."]}},
   {"no": 16, "name": "Улаан үнэг", "fit": ["lighter"], "img": "assets/img/case-16-ulaanuneg-item1.webp", "imgs": ["assets/img/case-16-ulaanuneg-item1.webp", "assets/img/case-16-ulaanuneg-item2.webp", "assets/img/case-16-ulaanuneg-item3.webp"], "tier": "Оч", "status": "open", "leather": "Үхрийн арьс", "clip": "Мөнгөлөг хавчаар", "studs": "мөнгөлөг хадаас, Улаан Гал оосор"},
-  {"no": 17, "name": "Хун", "fit": ["gloss"], "img": "assets/img/case-17-khun-item1.webp", "imgs": ["assets/img/case-17-khun-item1.webp"], "tier": "Оч", "status": "open", "leather": "Илгэ", "clip": "Хар хавчаар", "studs": "хар хадаас", "next_at": 10},
-  {"no": 18, "name": "Бар", "fit": ["round"], "img": "assets/img/case-18-bars-item1.webp", "imgs": ["assets/img/case-18-bars-item1.webp", "assets/img/case-18-bars-item2.webp"], "tier": "Гал", "status": "open", "leather": "Үхрийн арьс, Хонины арьс", "clip": "Хар хавчаар", "studs": "мөнгөлөг хадаас", "next_at": 20},
+  {"no": 17, "name": "Хун", "fit": ["gloss"], "img": "assets/img/case-17-khun-item1.webp", "imgs": ["assets/img/case-17-khun-item1.webp"], "tier": "Оч", "status": "sold", "leather": "Илгэ", "clip": "Хар хавчаар", "studs": "хар хадаас"},
+  {"no": 18, "name": "Бар", "fit": ["round"], "img": "assets/img/case-18-bars-item1.webp", "imgs": ["assets/img/case-18-bars-item1.webp", "assets/img/case-18-bars-item2.webp"], "tier": "Гал", "status": "sold", "leather": "Үхрийн арьс, Хонины арьс", "clip": "Хар хавчаар", "studs": "мөнгөлөг хадаас"},
   {"no": 19, "name": "Зээр", "fit": ["square"], "img": "assets/img/case-19-zeer-item1.webp", "imgs": ["assets/img/case-19-zeer-item1.webp", "assets/img/case-19-zeer-item2.webp"], "tier": "Дөл", "status": "open", "leather": "Хонины арьс", "clip": "Хар хавчаар", "studs": "хар хадаас"},
-  {"no": 20, "name": "Бүргэд", "note": "Алсыг харна.", "fit": ["square"], "img": "assets/img/case-20-burged-item1.webp", "imgs": ["assets/img/case-20-burged-item1.webp", "assets/img/case-20-burged-item2.webp", "assets/img/case-20-burged-detail1.webp"], "tier": "Гал", "status": "open", "leather": "Үхрийн арьс, Хонины арьс", "clip": "Гуулин эргэдэг хавчаар", "studs": "гуулин хадаас, загалмай чимэглэл", "story": {"mn": ["Бүргэд өглөөний анхны гэрлийг хүнээс түрүүлж хардаг.", "Ганцаараа ниснэ. Тэнгэрийг захирна.", "Ганц л хийгдсэн."], "en": ["The eagle sees the first light before anyone.", "Flies alone. Rules the sky.", "Only one was made."]}, "next_at": 30},
+  {"no": 20, "name": "Бүргэд", "note": "Алсыг харна.", "fit": ["square"], "img": "assets/img/case-20-burged-item1.webp", "imgs": ["assets/img/case-20-burged-item1.webp", "assets/img/case-20-burged-item2.webp", "assets/img/case-20-burged-detail1.webp"], "tier": "Гал", "status": "sold", "leather": "Үхрийн арьс, Хонины арьс", "clip": "Гуулин эргэдэг хавчаар", "studs": "гуулин хадаас, загалмай чимэглэл", "story": {"mn": ["Бүргэд өглөөний анхны гэрлийг хүнээс түрүүлж хардаг.", "Ганцаараа ниснэ. Тэнгэрийг захирна.", "Ганц л хийгдсэн."], "en": ["The eagle sees the first light before anyone.", "Flies alone. Rules the sky.", "Only one was made."]}},
   {"no": 21, "name": "Тогоруу", "note": "Өндөрт, ганцаараа.", "fit": ["lighter", "gloss"], "img": "assets/img/case-21-togoruu-item1.webp", "imgs": ["assets/img/case-21-togoruu-item1.webp", "assets/img/case-21-togoruu-item2.webp"], "tier": "Оч", "status": "open", "clip": "Мөнгөлөг эргэдэг хавчаар", "studs": "Мөнгөлөг хадаас, мөнгөлөг цагираг"},
   {"no": 22, "name": "Мануул", "note": "Чимээгүй. Ганцаараа. Догшин.", "fit": ["gloss"], "img": "assets/img/case-22-manuul-item1.webp", "imgs": ["assets/img/case-22-manuul-item1.webp", "assets/img/case-22-manuul-item2.webp", "assets/img/case-22-manuul-detail3.webp"], "tier": "Дөл", "status": "open", "clip": "Хар хавчаар", "studs": "Хар хадаас, хар цагираг, Улаан Гал сийлбэр"},
   {"no": 23, "name": "Галт гүрвэл", "note": "Галд түлэгдэхгүй.", "fit": ["gloss"], "img": "assets/img/case-23-galtgurvel-item1.webp", "imgs": ["assets/img/case-23-galtgurvel-item1.webp", "assets/img/case-23-galtgurvel-detail2.webp"], "tier": "Дөл", "status": "open", "clip": "Хар хавчаар", "studs": "Хар хадаас, Улаан Гал сийлбэр", "story": {"mn": ["Галт гүрвэл галын дунд амьдардаг.", "Улаан Гал шиг.", "Ганц л хийгдсэн."], "en": ["The salamander lives in the fire.", "Like Ulaan Gal.", "Only one was made."]}},
-  {"no": 24, "name": "Ууль", "note": "Чимээгүй. Шөнийн эзэн.", "fit": ["round"], "img": "assets/img/case-24-nuurs-1.webp", "imgs": ["assets/img/case-24-nuurs-1.webp", "assets/img/case-24-nuurs-2.webp"], "tier": "Дөл", "status": "open", "clip": "Хар хавчаар", "studs": "Мөнгөлөг хадаас, мөнгөлөг цагираг", "next_at": 40},
-  {"no": 25, "name": "Хээр", "note": "Хээр морины зүсийн хүрэн.", "fit": ["lighter"], "img": "assets/img/case-25-kheer-1.webp", "imgs": ["assets/img/case-25-kheer-1.webp", "assets/img/case-25-kheer-2.webp"], "tier": "Дөл", "status": "open", "clip": "Хар хавчаар", "studs": "Мөнгөлөг хадаас, мөнгөлөг цагираг", "next_at": 50}
+  {"no": 24, "name": "Ууль", "note": "Чимээгүй. Шөнийн эзэн.", "fit": ["round"], "img": "assets/img/case-24-nuurs-1.webp", "imgs": ["assets/img/case-24-nuurs-1.webp", "assets/img/case-24-nuurs-2.webp"], "tier": "Дөл", "status": "sold", "clip": "Хар хавчаар", "studs": "Мөнгөлөг хадаас, мөнгөлөг цагираг"},
+  {"no": 25, "name": "Хээр", "note": "Хээр морины зүсийн хүрэн.", "fit": ["lighter"], "img": "assets/img/case-25-kheer-1.webp", "imgs": ["assets/img/case-25-kheer-1.webp", "assets/img/case-25-kheer-2.webp"], "tier": "Дөл", "status": "sold", "clip": "Хар хавчаар", "studs": "Мөнгөлөг хадаас, мөнгөлөг цагираг"}
 ];
-/* Test buttons on the page for you. Set to false before the site goes public. */
-const PREVIEW = false;
-const HIDDEN = () => PRODUCTS.length;           // burnt silhouettes shown before launch
-const SCRIPT = "ᠤᠯᠠᠭᠠᠨ ᠭᠠᠯ  "; // Ulaan Gal, in Mongol bichig
+const TIERS = { "Оч": "49,000₮", "Дөл": "69,000₮", "Гал": "99,000₮" };
+const WALL = new Set([1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 19, 21, 22, 23]);                  // pieces whose red picture with the animal shadow is ready (assets/wall/NN)
+const HERO = [8, 14, 2, 22, 13];                       // big pictures at the top; a sold piece drops out by itself
+const LINES = { 8: "Хатуу биш. Уян бай." };          // founder's caption, for a piece without a note
+const FITS = {
+  lighter: { t: "Асаагуур эсвэл Lipgloss багтана", s: "BIC Maxi хэмжээтэй, хоёулаа ижил", i: '<rect x="13" y="10" width="14" height="27" rx="3"/><path d="M15 10V5h10v5M19 3v2"/>' },
+  round:   { t: "Дугуй уруулын будаг багтана", s: "Энгийн хэмжээтэй", i: '<rect x="14" y="19" width="12" height="18" rx="1"/><path d="M16 19v-8l8-5v13"/>' },
+  square:  { t: "Том дөрвөлжин уруулын будаг багтана", s: "YSL", i: '<rect x="11" y="18" width="18" height="19"/><path d="M14 18v-8l12-4v12"/>' },
+  gloss:   { t: "Lipgloss эсвэл асаагуур багтана", s: "BIC Maxi хэмжээтэй, хоёулаа ижил", i: '<rect x="15" y="17" width="10" height="20" rx="2"/><rect x="16" y="5" width="8" height="12" rx="4"/>' }
+};
 /* =================================== */
 
-const $ = s => document.querySelector(s);
-const hash = location.hash.slice(1);
-const force = PREVIEW ? ({ "open": "open", "closed": "closed", "sold": "open" }[hash] || null) : null; // test links only work in preview
-if (PREVIEW && hash === "sold") PRODUCTS[0].status = "sold";        // preview: how a sold piece looks
-const EARLY = hash === "gal";                        // secret link for the "ГАЛ" list: opens at 19:00
-const OPEN_AT = PREVIEW && hash === "reveal" ? Date.now() + 5000 // preview the launch moment
-  : EARLY ? LAUNCH - 36e5 : LAUNCH;
-addEventListener("hashchange", () => location.reload());
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-let isOpen = force === "open" ? true : force === "closed" ? false : Date.now() >= OPEN_AT;
+const $ = s => document.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const nn = n => String(n).padStart(2, "0");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const by = no => PRODUCTS.find(p => p.no === no);
+const open_ = p => p && p.status !== "sold";
+const has = (p, ...k) => [].concat(p.fit || []).some(f => k.includes(f));
+const USE = new Set([8]);
+const CLOSE = new Set([1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 19, 21, 22, 23]);
+const wall = (no, w) => `assets/wall/${nn(no)}-${w}.webp`;
+const cost = p => open_(p) && TIERS[p.tier] ? `<span class="cost">${TIERS[p.tier]}</span>` : "";
+const line = p => p.note || LINES[p.no] || "";
 
-/* ---------- ticker ---------- */
-(() => {
-  const words = ["ГАРААР ХИЙВ", "НЭГ Л УДАА", "ДАХИН ХИЙГДЭХГҮЙ", "УЛААНБААТАРТ ҮНЭГҮЙ ХҮРГЭЛТ", "HANDMADE IN MONGOLIA", "ONE OF ONE", "ЗАХИАЛГААР ХИЙНЭ", "12.20 · 20:00"];
-  const s = words.map(w => w + "<em>✦</em>").join("");
-  $("#tick").innerHTML = s.repeat(4);
-})();
+/* ---------- hero ---------- */
+let at = 0, slides = [], timer = 0, held = calm;
+const holds = p => [].concat(p.fit || []).filter(k => FITS[k]).filter((k, _, a) => !(k === "gloss" && a.includes("lighter"))).map(k => FITS[k].t).join(". ");
+function drawHero() {
+  const list = HERO.map(by).filter(open_);
+  $("#hero").hidden = !list.length;
+  $("#hero").innerHTML = list.map((p, i) => {
+    return `<article class="slide" data-no="${p.no}" aria-label="${esc(p.name)}">
+      <div class="pic"><img alt="" ${i ? `data-src="${wall(p.no, 1080)}"` : `src="${wall(p.no, 1080)}" fetchpriority="high"`} width="1080" height="1440"></div>
+      <div class="say"><p class="what">Монголд гараар урласан арьсан гэр</p><h2><span>${esc(p.name).replace(/ /g, "<br>")}</span></h2><p class="serif">${esc(line(p))}</p><p class="for">${holds(p)}</p>
+      <div class="acts"><button class="btn" data-open="${p.no}">Бүтээлийг үзэх</button>${cost(p)}</div></div></article>`;
+  }).join("") + `<div class="ticks">${list.map((p, i) => `<button data-go="${i}" aria-label="${esc(p.name)}"><i></i></button>`).join("")}</div>`;
+  fitNames(); slides = $$(".slide"); at = Math.min(at, Math.max(0, slides.length - 1)); show(at);
+}
+/* every name is set as wide as its column, whatever its length */
+function fitNames() {
+  const wide = matchMedia("(min-width:900px),(orientation:landscape) and (max-height:500px) and (min-width:640px)").matches, room = wide ? innerWidth * .47 : innerWidth - 2 * Math.max(20, innerWidth * .044), cap = innerWidth * (wide ? .19 : .33);
+  $$(".say h2").forEach(h => { h.style.fontSize = "100px"; const w = h.firstChild.offsetWidth; h.style.fontSize = ""; h.style.setProperty("--fs", Math.min(cap, 100 * room / w * .985).toFixed(1) + "px"); });
+}
+function show(i) {
+  if (!slides.length) return;
+  at = (i + slides.length) % slides.length;
+  const load = s => { const im = s && s.querySelector("img[data-src]"); if (im) { im.src = im.dataset.src; im.removeAttribute("data-src"); } };
+  load(slides[at]); setTimeout(() => load(slides[(at + 1) % slides.length]), 1500);
+  slides.forEach((s, k) => { s.classList.toggle("on", k === at); s.inert = k !== at; });
+  $$(".ticks button").forEach((b, k) => { b.className = k === at ? "on" : k < at ? "done" : ""; });
+  $("#hero").classList.toggle("held", held);
+}
+$("#hero").addEventListener("animationend", e => { if (e.animationName === "fill" && !held) show(at + 1); });   // the bar is the clock
+$("#hero").addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) { held = true; show(+b.dataset.go); } });
+{ let x = null, y = 0; const h = $("#hero");
+  h.addEventListener("touchstart", e => { x = e.touches[0].clientX; y = e.touches[0].clientY; }, { passive: true });
+  h.addEventListener("touchend", e => { if (x === null) return; const t = e.changedTouches[0], d = t.clientX - x; if (Math.abs(d) > 45 && Math.abs(d) > Math.abs(t.clientY - y) * 1.4) show(at + (d < 0 ? 1 : -1)); x = null; }); }
+const rest = () => $("#hero").classList.toggle("still", document.hidden || $("#piece").classList.contains("open") || document.documentElement.classList.contains("opening") || scrollY > innerHeight * .7);
 
-/* ---------- spray halo (like the paint around the drawing) ---------- */
-function drawSpray() { return;
-  const c = $("#spray"), d = c.getBoundingClientRect().width, dpr = Math.min(2, devicePixelRatio || 1);
-  c.width = c.height = Math.round(d * dpr);
-  const g = c.getContext("2d"), R = c.width / 2;
-  g.clearRect(0, 0, c.width, c.height);
-  g.fillStyle = "#000"; g.beginPath(); g.arc(R, R, R * .965, 0, Math.PI * 2); g.fill();
-  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const n = Math.round(9000 * (c.width / 1000) ** 2);
-  for (let i = 0; i < n; i++) {
-    const a = rnd() * Math.PI * 2, t = rnd();
-    const r = R * (.9 + Math.pow(t, 2.2) * .1);
-    const s = (rnd() * 1.6 + .3) * dpr;
-    g.fillStyle = `rgba(239,230,218,${.15 + rnd() * .5})`;
-    g.fillRect(R + Math.cos(a) * r, R + Math.sin(a) * r, s, s);
-  }
+/* ---------- rows ---------- */
+const small = s => s.replace("/img/", "/thumb/"), thumb = p => small(p.img);
+const caseCard = p => { const on = open_(p), w = on && WALL.has(p.no);
+  return `<button class="case${on ? "" : " gone"}${w ? " full" : ""}" data-open="${p.no}" aria-label="№${p.no} ${on ? esc(p.name) : "SOLD OUT"}"><div class="hang">${w
+    ? `<img src="${wall(p.no, 540)}" srcset="${wall(p.no, 540)} 540w, ${wall(p.no, 1080)} 1080w" sizes="(min-width:900px) 400px, 76vw" alt="" loading="lazy">`
+    : `<img src="${esc(thumb(p))}" srcset="${esc(thumb(p))} 240w, ${esc(p.img)} 640w" sizes="(min-width:900px) 200px, 40vw" data-full="${esc(p.img)}" alt="" loading="lazy">`}</div><b>${on ? esc(p.name) : "SOLD OUT"}<span>№${p.no}</span></b>${cost(p)}</button>`; };
+function row(title, count, cards, id) {
+  return cards.length ? `<section class="row"${id ? ` id="${id}"` : ""}><header><h2>${title}</h2>${count ? `<span>${count}</span>` : ""}</header>
+    <button class="arrow prev" aria-label="Өмнөх" disabled>‹</button><div class="rail">${cards.join("")}</div><button class="arrow next" aria-label="Дараах">›</button></section>` : "";
 }
-
-/* ---------- script rings ---------- */
-/* "ᠤᠯᠠᠭᠠᠨ ᠭᠠᠯ" as finished letter shapes, already joined (made by tools/script_outline.py from
-   Noto Sans Mongolian). Shapes look the same on every phone; Safari can't join Mongol letters itself. */
-const GLYPHS = {"shapes":{"glyph00976":"M292 -74H226L200 -437Q196 -501 180.5 -538.0Q165 -575 118 -575Q72 -575 10 -550V-623Q81 -653 139 -653Q189 -653 217.0 -633.0Q245 -613 257.5 -575.5Q270 -538 274.0 -484.0Q278 -430 281 -361H285Q318 -444 444 -444H522V-364H445Q391 -364 361.5 -350.5Q332 -337 319.0 -305.5Q306 -274 302 -219ZM689 -40Q592 -40 542.0 -95.0Q492 -150 492 -249Q492 -316 512 -364H492V-444H1095V-364H865Q887 -316 887 -249Q887 -155 835.5 -97.5Q784 -40 689 -40ZM689 -123Q745 -123 776.5 -155.0Q808 -187 808 -251Q808 -316 788 -364H591Q571 -316 571 -251Q571 -123 689 -123Z","glyph01434":"M19 -96Q14 -163 11.0 -206.0Q8 -249 6.0 -276.0Q4 -303 2.5 -320.5Q1 -338 0.5 -354.0Q0 -370 0.0 -390.5Q0 -411 0 -444H16Q21 -552 62 -639H28Q-33 -639 -77.5 -645.0Q-122 -651 -152 -677V-755Q-114 -730 -69.5 -724.5Q-25 -719 28 -719H148V-653Q119 -599 103.5 -549.5Q88 -500 86 -444H314V-364H104L85 -96Z","glyph00926":"M19 -96Q14 -163 11.0 -206.0Q8 -249 6.0 -276.0Q4 -303 2.5 -320.5Q1 -338 0.5 -354.0Q0 -370 0.0 -390.5Q0 -411 0 -444H314V-364H104L85 -96Z","glyph01322":"M19 -96Q14 -163 11.0 -206.0Q8 -249 6.0 -276.0Q4 -303 2.5 -320.5Q1 -338 0.5 -354.0Q0 -370 0.0 -390.5Q0 -411 0 -444H598V-364H388L369 -96H303L284 -364H104L85 -96Z","glyph01014":"M228 -53Q148 -58 89.0 -102.5Q30 -147 -1.5 -216.0Q-33 -285 -33 -364V-444H41Q41 -378 49.0 -323.0Q57 -268 81.0 -225.5Q105 -183 151 -156Q151 -308 173.5 -437.5Q196 -567 235.5 -668.5Q275 -770 325 -836H417Q325 -723 276.5 -546.5Q228 -370 228 -156Z","space":"","glyph01325":"M221 -96Q217 -147 210.5 -195.5Q204 -244 192.5 -282.5Q181 -321 161.5 -343.5Q142 -366 112 -366Q70 -366 45 -353V-433Q80 -450 129 -451Q136 -530 164.5 -592.5Q193 -655 242.5 -691.0Q292 -727 362 -727Q564 -727 591 -444H818V-364H594Q594 -240 573 -96H495Q503 -163 507.5 -233.5Q512 -304 512 -378Q512 -517 474.5 -580.5Q437 -644 362 -644Q295 -644 253.5 -590.0Q212 -536 206 -423Q284 -354 299 -96ZM172 102Q234 15 293 -44L354 25Q309 57 274.5 86.0Q240 115 215 141ZM348 179Q410 92 469 33L530 102Q485 134 450.5 163.0Q416 192 391 218Z","glyph01431":"M244 -45Q184 -47 133.5 -73.5Q83 -100 45.5 -144.0Q8 -188 -12.5 -244.5Q-33 -301 -33 -364V-444H48Q48 -379 57.0 -324.0Q66 -269 91.0 -227.5Q116 -186 165 -159Q165 -438 240 -634H162Q92 -634 51.5 -641.5Q11 -649 -18 -672V-750Q20 -727 60.0 -720.5Q100 -714 162 -714H338V-653Q304 -575 285.0 -504.0Q266 -433 257.0 -362.5Q248 -292 246.0 -214.5Q244 -137 244 -45Z"},"seq":[["glyph00976",0,0,1065],["glyph01434",1065,0,284],["glyph00926",1349,0,284],["glyph01322",1633,0,568],["glyph00926",2201,0,284],["glyph01014",2485,0,427],["glyph01325",3172,0,788],["glyph00926",3960,0,284],["glyph01431",4244,0,383]],"adv":5407,"bbox":[10,-836,4582,218]};
-function buildRings() {
-  // Rings of ᠤᠯᠠᠭᠠᠨ ᠭᠠᠯ following the circle. Each letter is set on the curve by itself,
-  // so the word bends with the ring and its letters stay joined.
-  const svg = $("#rings"), NS = "http://www.w3.org/2000/svg";
-  svg.innerHTML = "";
-  const defs = document.createElementNS(NS, "defs"); svg.appendChild(defs);
-  for (const [name, d] of Object.entries(GLYPHS.shapes)) {
-    if (!d) continue;
-    const p = document.createElementNS(NS, "path"); p.setAttribute("id", "mg-" + name); p.setAttribute("d", d); defs.appendChild(p);
-  }
-  const midY = (GLYPHS.bbox[1] + GLYPHS.bbox[3]) / 2;   // centre the letters on the ring line
-  let i = 0;
-  for (const r of [440]) { i++;
-    const g = document.createElementNS(NS, "g");
-    g.setAttribute("fill", "#efe6d6"); g.setAttribute("opacity", r > 300 ? ".62" : ".2");
-    const circ = 2 * Math.PI * r, want = (20 + (r / 470) * 4) / 1000;
-    const reps = Math.max(1, Math.round(circ / (GLYPHS.adv * want))), s = circ / (reps * GLYPHS.adv);
-    const off = (i * 37) % 360;
-    for (let k = 0; k < reps; k++) {
-      for (const [name, gx, gy, adv] of GLYPHS.seq) {
-        const along = (k * GLYPHS.adv + gx + adv / 2) * s;           // distance along the ring to this letter's middle
-        const deg = off + along / r * 180 / Math.PI;
-        const u = document.createElementNS(NS, "use");
-        u.setAttribute("href", "#mg-" + name);
-        u.setAttribute("transform", `rotate(${deg.toFixed(3)} 500 500) translate(500 ${500 - r}) scale(${s.toFixed(5)}) translate(${-adv / 2} ${gy - midY})`);
-        g.appendChild(u);
-      }
-    }
-    svg.appendChild(g);
-  }
-  for (const [r, c, w] of [[472, "#efe6d6", .8], [412, "#efe6d6", .6], [300, "#a30d0e", 1]]) {
-    const ci = document.createElementNS(NS, "circle"); ci.setAttribute("cx", 500); ci.setAttribute("cy", 500); ci.setAttribute("r", r);
-    ci.setAttribute("fill", "none"); ci.setAttribute("stroke", c); ci.setAttribute("stroke-width", w); ci.setAttribute("opacity", c === "#a30d0e" ? ".9" : ".28"); svg.appendChild(ci);
-  }
-  for (let k = 0; k < 120; k++) { // engraved minute marks: the pattern the eye follows while it turns
-    const l = document.createElementNS(NS, "line"), long = k % 10 === 0;
-    l.setAttribute("x1", 500); l.setAttribute("x2", 500); l.setAttribute("y1", 500 - 472); l.setAttribute("y2", 500 - (long ? 462 : 467));
-    l.setAttribute("stroke", long ? "#a30d0e" : "#efe6d6"); l.setAttribute("stroke-width", long ? 2 : .8); l.setAttribute("opacity", long ? "1" : ".4");
-    l.setAttribute("transform", `rotate(${k * 3} 500 500)`); svg.appendChild(l);
-  }
-  // flatten: one image to rotate, not thousands of shapes (this was the stutter on phones)
-  const flat = new XMLSerializer().serializeToString(svg);
-  const im = document.createElementNS(NS, "image"); im.setAttribute("width", 1000); im.setAttribute("height", 1000);
-  im.setAttribute("href", "data:image/svg+xml;charset=utf-8," + encodeURIComponent(flat));
-  svg.innerHTML = ""; svg.appendChild(im);
+const redFirst = l => [...l.filter(p => WALL.has(p.no)), ...l.filter(p => !WALL.has(p.no))];
+function drawRows() {
+  const live = PRODUCTS.filter(open_), keep = $$(".rail").map(r => r.scrollLeft);
+  $("#rows").innerHTML =
+    `<div class="count"><p class="serif big">Нэг бүр нь цор ганц.</p><span>${live.length} дахин давтагдашгүй бүтээл</span></div>` +
+    row("Уруулын будаг", "", redFirst(live.filter(p => has(p, "round", "square"))).map(caseCard), "lips") +
+    row("Lipgloss, асаагуур", "", redFirst(live.filter(p => has(p, "gloss", "lighter"))).map(caseCard), "gloss");
+  $("#gone").innerHTML = row("Архив", "", PRODUCTS.filter(p => !open_(p)).map(caseCard));
+  $$(".rail").forEach((r, i) => { r.scrollLeft = keep[i] || 0; wireRail(r); });
 }
-
-/* ---------- items on the ring ---------- */
-const ITEM_R = 35.5; // % of disc
-let ring = [], winIdx = -1;
-let ringOpen = false;  // true once the ring holds the real pieces (not the 25 silhouettes)
-const TEASED = i => !isOpen ? PRODUCTS.find(p => p.reveal && p.no === i + 1) : null;  // pieces shown before launch
-function buildItems() {
-  const box = $("#items"); box.innerHTML = ""; ring = []; winIdx = -1;
-  ringOpen = isOpen;
-  const n = isOpen ? PRODUCTS.length : HIDDEN();
-  const iw = Math.min(isOpen ? 14 : 12, 2 * Math.PI * ITEM_R / n * .78);
-  box.style.setProperty("--iw", iw + "%");
-  const band = iw / .72 * 10 * 1.08;                // dark track the pieces sit in (viewBox units)
-  $("#groovec").setAttribute("stroke-width", band.toFixed(0));
-  $("#groovei").setAttribute("r", (355 - band / 2).toFixed(0)); $("#groovee").setAttribute("r", (355 + band / 2).toFixed(0));
-  const lift = ITEM_R / (iw / .72) * 100;          // translateY in % of the item's own height
-  for (let i = 0; i < n; i++) {
-    const p = isOpen ? PRODUCTS[i] : null, tp = TEASED(i);
-    const b = document.createElement("button");
-    const nx = isOpen && NEXTED(p); if (isOpen && p.next_at) p._nx = nx;
-    const intro = isOpen && INTRO && (p.status === "sold" || nx);   // burns on screen in the opening seconds
-    if (intro) introBurn.push({ i, cls: p.status === "sold" ? "sold" : "nextd" }); else if (isOpen && INTRO) introPop.push(i);
-    b.className = "item" + (intro ? "" : isOpen ? (p.status === "sold" ? " sold" : nx ? " nextd" : "") : tp ? " teased" : " ghost");
-    b.style.setProperty("--d", (-(i * 0.37) % 2.6).toFixed(2) + "s");
-    b.innerHTML = `<img src="${isOpen ? p.img : tp ? tp.img : `assets/img/shade/${pad(i + 1)}.webp`}" alt="" draggable="false">`;
-    b.dataset.i = i;
-    b.setAttribute("aria-label", isOpen
-      ? `№${pad(p.no)} ${p.name}, ${p.tier} ${TIERS[p.tier]}${p.status === "sold" ? ", авсан" : ""}`
-      : tp ? `№${pad(tp.no)} ${tp.name}, ${tp.tier} ${TIERS[tp.tier]}. 12.20-нд нээгдэнэ` : `№${pad(i + 1)}, нууц. 12.20-нд нээгдэнэ`);
-    b.addEventListener("click", e => { if (e.detail === 0) tapItem(i); }); // keyboard
-    b.addEventListener("pointerenter", () => hold = true);
-    b.addEventListener("pointerleave", () => hold = false);
-    b.addEventListener("focus", () => hold = true);
-    b.addEventListener("blur", () => hold = false);
-    if (isOpen && !intro && (p.status === "sold" || nx)) addFlame(b, false);
-    box.appendChild(b);
-    ring.push({ el: b, a: i / n * 360, lift });
-  }
-  if (isOpen) $("#left").textContent = PRODUCTS.filter(p => p.status !== "sold" && !p.next_at).length;
-  if (isOpen && INTRO) runIntro();
-}
-/* opening seconds: what is gone burns away on the ring, then the pieces still for sale pop forward */
-let INTRO = !matchMedia("(prefers-reduced-motion: reduce)").matches, introBurn = [], introPop = [];
-let introT = [], introEnd = INTRO && isOpen ? performance.now() + 8000 : 0;
-const INTRO_ON = () => performance.now() < introEnd;   // opening: only the turning ring, nothing staged
-function runIntro() {   // a rebuild during the opening (fresh products.json) restarts it on the new elements
-  introT.forEach(clearTimeout); introT = [];
-  const burnList = introBurn, popList = introPop; introBurn = []; introPop = [];
-  const gap = 330, start = 500, T = (f, t) => introT.push(setTimeout(f, t));
-  burnList.forEach((b, k) => T(() => burnTo(b.i, b.cls), start + k * gap));
-  const popAt = burnList.length ? start + (burnList.length - 1) * gap + 1700 : 300;
-  popList.forEach((i, k) => T(() => { const it = ring[i]; if (it) it.el.classList.add("pop"); }, popAt + k * 45));
-  introEnd = performance.now() + popAt + popList.length * 45 + 700;
-  T(() => { INTRO = false; }, introEnd - performance.now());
-}
-function burnTo(i, cls) {
-  const it = ring[i]; if (!it) return;
-  it.el.classList.add("burning"); burns.push({ el: it.el, t0: performance.now() });
-  let k = 0; const iv = setInterval(() => { for (let j = 0; j < 3; j++) sparkFrom(it.el); if (++k > 18) clearInterval(iv); }, 100);
-  setTimeout(() => addFlame(it.el, true), 1500);
-  setTimeout(() => { it.el.classList.remove("burning"); it.el.classList.add(cls); if (winIdx === i) stageShow(i); }, 2250);
-}
-/* pieces for the next drop: at their minute after 19:00 (early open) they burn into a black silhouette carrying the flame */
-const NEXTED = p => !!p.next_at && Date.now() >= LAUNCH - 36e5 + p.next_at * 60000;
-function burnNext(i) {
-  const p = PRODUCTS[i], it = ring[i]; if (!p || !it) return;
-  it.el.classList.add("burning"); burns.push({ el: it.el, t0: performance.now() }); sfx.flare();
-  let k = 0; const iv = setInterval(() => { for (let j = 0; j < 3; j++) sparkFrom(it.el); if (++k > 20) clearInterval(iv); }, 100);
-  setTimeout(() => addFlame(it.el, true), 1500);
-  setTimeout(() => { it.el.classList.remove("burning"); it.el.classList.add("nextd"); if (winIdx === i) stageShow(i); }, 2250);
-}
-setInterval(() => { if (!ringOpen) return; PRODUCTS.forEach((p, i) => { if (p.next_at && !p._nx && NEXTED(p)) { p._nx = true; burnNext(i); } }); }, 3000);
-function addFlame(el, rise) {
-  if (el.querySelector(".sf")) return;
-  const g = document.createElement("span"), f = document.createElement("span");
-  g.className = "sg" + (rise ? " rise" : ""); f.className = "sf" + (rise ? " rise" : "");
-  el.appendChild(g); el.appendChild(f);
-}
-/* a piece sells: it catches fire and burns away, its own small flame rises from the ashes */
-function sellPiece(i) {
-  const p = PRODUCTS[i], it = ring[i]; if (!p || !it || p.status === "sold") return;
-  p.status = "sold"; it.el.classList.add("burning"); burns.push({ el: it.el, t0: performance.now() }); sfx.flare();
-  let k = 0; const iv = setInterval(() => { for (let j = 0; j < 3; j++) sparkFrom(it.el); sfx.tick(); if (++k > 20) clearInterval(iv); }, 100);
-  setTimeout(() => addFlame(it.el, true), 1500);
-  setTimeout(() => {
-    it.el.classList.remove("burning"); it.el.classList.add("sold");
-    it.el.setAttribute("aria-label", `№${pad(p.no)} ${p.name}, авсан`);
-    $("#left").textContent = PRODUCTS.filter(q => q.status !== "sold" && !q.next_at).length;
-    if (winIdx === i) showWin(i);
-  }, 2250);
-}
-function tapItem(i) {
-  if (i !== winIdx && ring[i]) { glide = (glide ?? angle) - wrapD(ring[i].a + angle); touched(); return; }
-  if (ringOpen) return openProduct(PRODUCTS[i]);
-  if (isOpen) return;
-  const tp = TEASED(i); if (tp) return openProduct(tp);
-  sfx.tick(); showWin(i, true);
-}
-function showWin(i, pin) {
-  const w = $("#win");
-  if (ringOpen && PRODUCTS[i]) {
-    const p = PRODUCTS[i];
-    w.innerHTML = `<span class="no"><span><i>№</i>${pad(p.no)}</span></span>${p.status === "sold" ? "<b>SOLD OUT</b>" : `<b>${p.name}</b> · <em>${TIERS[p.tier]}</em>`}`;
-  } else if (TEASED(i)) { const tp = TEASED(i); w.innerHTML = `<span class="no"><span><i>№</i>${pad(tp.no)}</span></span><b>${tp.name}</b> · <em>${EARLY ? "19:00" : "12.20 · 20:00"}</em>`; }
-  else w.innerHTML = `<span class="no"><span><i>№</i>${pad(i + 1)}</span></span><b>НУУЦ</b> · <em>${EARLY ? "19:00" : "12.20 · 20:00"}</em>`;
-}
-/* the piece passing 12 o'clock grows into the window */
-/* charms hang from their clips: all swing together, a damped pendulum pushed by the spin */
-let sw = 0, swv = 0, swT = 0, nearD = 0, bi0 = 0;
-function stageShow(i) {
-  const st = $("#stage"), it = ring[i];
-  document.querySelectorAll(".item.on").forEach(e => e.classList.remove("on"));
-  if (!it) { st.classList.remove("on"); disc.classList.remove("staged"); return; }
-  const src = it.el.querySelector("img").getAttribute("src"), im = st.querySelector("img");
-  if (im.getAttribute("src") !== src) { im.setAttribute("src", src); st.style.setProperty("--m", `url("${src}")`); swv += reduce ? 0 : 55; }
-  st.className = "on" + (it.el.classList.contains("ghost") ? " ghost" : "") + (it.el.classList.contains("sold") ? " sold" : "") + (it.el.classList.contains("nextd") ? " nextd" : "");
-  st.dataset.i = i; it.el.classList.add("on"); disc.classList.add("staged");
-}
-function swing() {
-  const t = performance.now(), dt = Math.min(.05, (t - (swT || t)) / 1000); swT = t;
-  const target = reduce ? 0 : Math.max(-5, Math.min(5, -vel * .012));
-  swv += ((target - sw) * 38 - swv * 7) * dt; sw += swv * dt;
-  items.style.setProperty("--sw", sw.toFixed(2) + "deg");
-}
-function placeItems(rot) {
-  if (!ring.length) return;
-  swing();
-  const n = ring.length, W = Math.max(16, 360 / n * 1.6), K = .18, sp = Math.min(1, Math.abs(vel) / 400);
-  let best = 1e9, bi = 0;
-  for (let i = 0; i < n; i++) { const d = Math.abs(((((ring[i].a + rot) % 360) + 540) % 360) - 180); if (d < best) { best = d; bi0 = i; } } best = 1e9;
-  for (let i = 0; i < n; i++) {
-    const it = ring[i], th = it.a + rot;
-    let d = ((th % 360) + 540) % 360 - 180;
-    const f0 = Math.max(0, 1 - Math.abs(d) / W), f = f0 * f0 * (3 - 2 * f0), sc = 1 + K * f * f;
-    if (Math.abs(d) < best) { best = Math.abs(d); bi = i; }
-    // upright: go round the track, then turn back so every piece stands straight
-    it.el.style.transform = `rotate(${th.toFixed(2)}deg) translateY(-${(it.lift * (1 - f * f * .08)).toFixed(1)}%) rotate(${(-th).toFixed(2)}deg) scale(${sc.toFixed(3)})`;
-    it.el.style.zIndex = Math.round(f * 10);
-    const far = f < .5; if (far !== it.far) { it.far = far; it.el.classList.toggle("far", far); }
-    if (i === bi0) nearD = d;
-  }
-  if (bi !== winIdx) { const moved = winIdx >= 0; winIdx = bi; showWin(bi);
-    if (moved && (dragging || Math.abs(vel) > 25)) { sfx.click(true); if (dragging && navigator.vibrate) navigator.vibrate(6); } }
-}
-
-/* ---------- countdown ---------- */
-function pad(n) { return String(n).padStart(2, "0"); }
-function tickClock() {
-  if (isOpen) return;
-  let t = Math.max(0, OPEN_AT - Date.now());
-  if (t === 0 && force !== "closed") return ignitionLaunch();
-  const d = Math.floor(t / 864e5); t -= d * 864e5;
-  const h = Math.floor(t / 36e5); t -= h * 36e5;
-  const m = Math.floor(t / 6e4); t -= m * 6e4;
-  $("#cd-d").textContent = pad(d); $("#cd-h").textContent = pad(h);
-  $("#cd-m").textContent = pad(m); $("#cd-s").textContent = pad(Math.floor(t / 1e3));
-}
-function setMode() {
-  document.body.classList.toggle("isopen", isOpen);
-  $("#pre").hidden = isOpen; $("#post").hidden = !isOpen;
-  $("#hinttext").textContent = isOpen ? "‹ › дарж сонго. Дарж дэлгэрэнгүй үз." : "Гүйлгэ, эсвэл ‹ › дар. Хурдан эргүүлбэл гал гарна.";
-  $("#gt2").textContent = isOpen ? "Галаа сонго." : "Гал гарга.";
-  if (EARLY && !isOpen) $("#pre .status").innerHTML = "ЭРТ НЭЭЛТ · <b>12.20 · 19:00</b>";
-  
-}
-/* 20:00 — the fire takes the silhouettes one by one, then the pieces are forged in colour */
-function ignitionLaunch() {
-  if (isOpen) return;
-  isOpen = true; ignite();
-  const start = Math.max(0, winIdx), n = ring.length, step = reduce ? 0 : 70;
-  ring.forEach((it, i) => setTimeout(() => { it.el.classList.add("out"); if (!reduce) sparkFrom(it.el); }, ((i - start + n) % n) * step));
-  setTimeout(() => {
-    buildItems(); setMode();
-    const m = ring.length, w = Math.max(0, winIdx);
-    ring.forEach((it, i) => {
-      it.el.classList.add("born");
-      setTimeout(() => { it.el.classList.remove("born"); if (!reduce) sparkFrom(it.el); }, 120 + ((i - w + m) % m) * (reduce ? 0 : 90));
-    });
-  }, n * step + 500);
-}
-
-/* ---------- physics: script turns clockwise, products the other way ---------- */
-const BASE = reduce ? 0 : 7;           // deg per second, idle drift
-let hold = false, angle = 0, vel = BASE, heat = 0, dragging = false, dragMoved = false, lastA = 0, lastT = 0, ignited = false, blaze = 0;
-{ const t = !isOpen && PRODUCTS.find(p => p.reveal); if (t) angle = ((t.no - 1) / HIDDEN() * 360) / 1.15; }  // start with the revealed piece at the top
-const disc = $("#disc"), rings = $("#rings"), items = $("#items"), core = $("#core"), logo = $("#logo");
-/* crimson -> ember -> orange -> gold -> white-hot */
-const RAMP = [[0,163,13,13],[.3,214,32,10],[.55,255,106,18],[.78,255,190,60],[1,255,246,214]];
-for (const [cls, dir, label, txt] of [["prev", -1, "Өмнөх", "‹"], ["next", 1, "Дараах", "›"]]) {
-  const b = document.createElement("button"); b.type = "button"; b.className = "navb " + cls; b.setAttribute("aria-label", label); b.textContent = txt;
-  b.addEventListener("click", () => step(dir)); disc.parentElement.appendChild(b);
-}
-function centerAngle(e) {
-  const r = disc.getBoundingClientRect();
-  return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI;
-}
-let downItem = null;
-const dbox = document.querySelector("main"); let lastX = 0, glide = null;  // drag anywhere on the page turns the wheel
-const wrapD = a => ((a % 360) + 540) % 360 - 180;
-function glideBy(d) { glide = (glide ?? angle) + d; touched(); startAudio(); sfx.tick(); }
-function step(dir) { const n = ring.length || 1, cur = glide ?? (angle - nearD); glide = cur - dir * 360 / n; touched(); startAudio(); }
-dbox.addEventListener("pointerdown", e => {
-  if (e.target.closest(".navb, .bar, .sheet, #pv, a")) return;
-  glide = null; lastX = e.clientX;
-  downItem = document.elementsFromPoint(e.clientX, e.clientY).find(el => el.classList && el.classList.contains("item")) || e.target.closest(".item") || (e.target.closest("#stage.on") && ring[+$("#stage").dataset.i] ? ring[+$("#stage").dataset.i].el : null);
-  dragging = true; dragMoved = false; lastA = centerAngle(e); lastT = performance.now();
-  dbox.setPointerCapture(e.pointerId); startAudio();
-});
-dbox.addEventListener("pointermove", e => {
-  if (!dragging) return;
-  const now = performance.now(), R = disc.getBoundingClientRect().width / 2;
-  const da = (e.clientX - lastX) / R * 180 / Math.PI; lastX = e.clientX;
-  if (Math.abs(da) > .6) { dragMoved = true; touched(); }
-  const dt = Math.max(8, now - lastT) / 1000;
-  angle += da; vel = vel * .5 + (da / dt) * .5;
-  lastT = now;
-});
-const end = e => {
-  if (e.type === "pointerup" && downItem && !dragMoved) tapItem(+downItem.dataset.i);
-  downItem = null; dragging = false; setTimeout(() => dragMoved = false, 30);
-};
-dbox.addEventListener("pointerup", end); dbox.addEventListener("pointercancel", end);
-disc.addEventListener("keydown", e => {
-  if (e.key.startsWith("Arrow")) touched();
-  if (e.key === "ArrowRight" || e.key === "ArrowUp") { step(1); e.preventDefault(); }
-  if (e.key === "ArrowLeft" || e.key === "ArrowDown") { step(-1); e.preventDefault(); }
-  if (e.key === "Enter" && winIdx >= 0) tapItem(winIdx);
-});
-
-/* ---------- embers ---------- */
-const ec = $("#embers"), eg = ec.getContext("2d"); let parts = [], fires = [], burns = [];
-function sizeEmbers() { ec.width = innerWidth * Math.min(2, devicePixelRatio || 1); ec.height = innerHeight * Math.min(2, devicePixelRatio || 1); }
-function spawn(n, burst) {
-  const r = disc.getBoundingClientRect(), k = ec.width / innerWidth;
-  for (let i = 0; i < n; i++) {
-    const a = Math.random() * Math.PI * 2, rr = r.width / 2 * (burst ? Math.random() : .96);
-    parts.push({ x: (r.left + r.width / 2 + Math.cos(a) * rr) * k, y: (r.top + r.height / 2 + Math.sin(a) * rr) * k,
-      vx: (Math.random() - .5) * (burst ? 9 : 1.4) * k, vy: -(Math.random() * (burst ? 9 : 2.2) + .6) * k,
-      life: 1, s: (Math.random() * 2.2 + .8) * k, h: Math.random() });
-  }
-}
-function sparkFrom(el) { // tiny sparks leaving the tip of the logo
-  const r = el.getBoundingClientRect(), k = ec.width / innerWidth;
-  parts.push({ x: (r.left + r.width * (.45 + Math.random() * .2)) * k, y: (r.top + r.height * .08) * k,
-    vx: (Math.random() - .5) * .8 * k, vy: -(Math.random() * 1.4 + .5) * k, life: 1, s: (Math.random() * 1.4 + .6) * k, h: Math.random() });
-}
-function drawEmbers(dt) {
-  eg.clearRect(0, 0, ec.width, ec.height); eg.globalCompositeOperation = "lighter";
-  parts = parts.filter(p => (p.life -= dt * (.45 + p.h * .4)) > 0);
-  for (const p of parts) {
-    p.x += p.vx + Math.sin(p.y * .01) * .4; p.y += p.vy; p.vy *= .995;
-    eg.fillStyle = `rgba(${230 + p.h * 25},${70 + p.h * 90},${10 + p.h * 20},${p.life})`;
-    eg.beginPath(); eg.arc(p.x, p.y, p.s * p.life + .3, 0, 7); eg.fill();
-  }
-  // a piece that sells catches real fire: flames climb with the burn line and lick above it
-  const now = performance.now(), k = ec.width / innerWidth;
-  burns = burns.filter(b => now - b.t0 < 2600);
-  for (const b of burns) {
-    const p = (now - b.t0) / 2300, r = b.el.getBoundingClientRect();
-    const e = p < .15 ? 0 : Math.min(1, (p - .15) / .85), front = Math.max(0, Math.min(1, -.2 + 1.3 * e * e * (3 - 2 * e)));
-    const I = p < .12 ? p / .12 : p > .85 ? Math.max(0, (1 - p) / .15) : 1;
-    const im = b.el.querySelector("img"), bp = front * 125 - 20;   // the burn line, drawn here so every browser shows it
-    if (im) im.style.webkitMaskImage = im.style.maskImage = `linear-gradient(to top,transparent ${bp.toFixed(1)}%,#000 ${(bp + 24).toFixed(1)}%)`;
-    const n = Math.round(I * (1.2 + r.width / 40) * dt * 60 + Math.random() * .6);
-    for (let i = 0; i < n; i++) {
-      const fy = r.bottom - r.height * Math.max(0, front - Math.random() * .25);
-      fires.push({ x: (r.left + r.width * (.12 + Math.random() * .76)) * k, y: fy * k,
-        vx: (Math.random() - .5) * r.width * .3 * k, vy: -(r.height * (.7 + Math.random() * .9)) * k,
-        s: r.width * (.22 + Math.random() * .3) * k, life: 1, d: 1.1 + Math.random() * .8 });
-    }
-  }
-  fires = fires.filter(f => (f.life -= dt * f.d) > 0);
-  for (const f of fires) {
-    f.x += (f.vx + Math.sin(f.y * .03 + f.life * 9) * 30 * k) * dt; f.y += f.vy * dt; f.vx *= .97;
-    const L = f.life, spr = sprites[L > .9 ? 0 : L > .6 ? 1 : L > .3 ? 2 : 3], z = f.s * (.45 + L * .7);
-    eg.globalAlpha = Math.min(1, L * 2) * .5;
-    eg.drawImage(spr, f.x - z / 2, f.y - z * 1.1, z, z * 1.9);         // tall, narrow: a tongue, not a ball
-  }
-  eg.globalAlpha = 1;
-}
-
-/* ---------- the forge: WebGL logo ---------- */
-const forge = (() => {
-  const cv = $("#forge"), gl = cv.getContext("webgl", { premultipliedAlpha: true, alpha: true });
-  const none = { draw() {} };
-  if (!gl) return none;
-  const vs = "attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0,1);}";
-  const fs = `precision highp float;varying vec2 v;uniform sampler2D tex;uniform float t,T,burn,asp;
-  float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
-  float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n(p);p=p*2.03+7.1;a*=.5;}return s;}
-  const float LH=.42; const float LY=.25;
-  vec2 lp(vec2 p){float lw=LH*(420./633.)/asp;return vec2((p.x-(.5-lw*.5))/lw,(p.y-LY)/LH);}
-  float mask(vec2 p){vec2 q=lp(p);if(q.x<0.||q.x>1.||q.y<0.||q.y>1.)return 0.;return texture2D(tex,vec2(q.x,1.-q.y)).a;}
-  vec3 ramp(float x){x=clamp(x,0.,1.);
-    vec3 c=mix(vec3(.45,.02,.02),vec3(.75,.05,.04),smoothstep(0.,.25,x));
-    c=mix(c,vec3(1.,.32,.04),smoothstep(.25,.5,x));c=mix(c,vec3(1.,.72,.2),smoothstep(.5,.75,x));
-    return mix(c,vec3(1.,.97,.85),smoothstep(.75,1.,x));}
-  void main(){
-    vec2 p=v; float y=clamp(lp(p).y,0.,1.);
-    float amp=(.003+.012*T+.025*burn)*y;
-    vec2 w=vec2(fbm(vec2(p.x*6.,p.y*3.-t*1.4))-.5,0.);
-    float body=mask(p+w*amp*2.);
-    // tongues of fire rising off the silhouette
-    float reach=.05+.22*T+.2*burn, a=0., ws=0.;
-    float j=h(p*731.+fract(t));
-    for(int i=1;i<=20;i++){float k=(float(i)-j)/20.;
-      vec2 q=p-vec2((fbm(vec2(p.x*9.,p.y*4.-t*3.)+k)-.5)*.12*k,reach*k);
-      a+=mask(q)*(1.-k);ws+=1.-k;}
-    a/=ws;
-    float fl=fbm(vec2(p.x*7.,p.y*4.)-vec2(0.,t*3.2));
-    float tongue=smoothstep(.04,.3,a*(.3+1.4*fl*fl));
-    tongue*=(1.-body)*(.45+.55*T+burn);
-    // burn away and re-forge
-    vec2 q=lp(p); float d=fbm(q*4.5+1.7)-(burn*1.45-.2);
-    float keep=smoothstep(0.,.025,d), edge=(1.-smoothstep(0.,.08,abs(d)))*step(.001,burn);
-    float core=fbm(q*3.+vec2(0.,-t*.8));
-    float vein=smoothstep(.52,.78,fbm(q*vec2(5.,3.5)-vec2(t*.15,t*.7)));
-    vec3 lc=ramp(.1+T*.82+(1.-y)*.1*T+core*.18)+ramp(.55+T*.4)*vein*(.55-.35*T);
-    vec3 fc=ramp(min(.74,.28+T*.42+a*.3+burn*.1));
-    vec3 ec=ramp(.68);
-    float la=body*keep, ea=body*edge, fa=tongue;
-    vec3 col=lc*la+ec*ea*1.3+fc*fa*(1.-la);
-    float al=clamp(la+ea+fa*(1.-la),0.,1.);
-    gl_FragColor=vec4(min(col,vec3(1.)),al);
-  }`;
-  const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(o); return o; };
-  let pr;
-  try { pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr); }
-  catch (e) { return none; }
-  gl.useProgram(pr);
-  const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
-  const loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  const U = {}; ["t","T","burn","asp"].forEach(k => U[k] = gl.getUniformLocation(pr, k));
-  let ready = false;
-  const img = new Image(); img.onload = () => {
-    const tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    ready = true; document.documentElement.classList.add("gl");
+const touch = matchMedia("(hover:none)").matches;
+function wireRail(r) {
+  const cards = $$(".case:not(.gone)", r), sec = r.closest(".row"), [a, b] = $$(".arrow", sec);
+  let q = 0;
+  const look = () => { q = 0;
+    const max = r.scrollWidth - r.clientWidth, x = r.scrollLeft;
+    a.disabled = x < 8; b.disabled = x > max - 8;
+    if (!cards.length || !touch) return;
+    const ref = x + r.clientWidth * (max > 0 ? .3 + .4 * Math.min(1, Math.max(0, x / max)) : .3);   // the lit case walks across with your finger
+    let best = cards[0], d = 1e9;
+    for (const c of cards) { const k = Math.abs(c.offsetLeft - r.offsetLeft + c.offsetWidth / 2 - ref); if (k < d) { d = k; best = c; } }
+    if (x < 8) best = cards[0]; else if (x > max - 8) best = cards[cards.length - 1];
+    cards.forEach(c => c.classList.toggle("lit", c === best));
   };
-  img.src = "assets/img/flame.png";
-  function size() { const r = cv.getBoundingClientRect(), k = Math.min(2, devicePixelRatio || 1); cv.width = Math.max(2, Math.round(r.width * k)); cv.height = Math.max(2, Math.round(r.height * k)); gl.viewport(0, 0, cv.width, cv.height); }
-  addEventListener("resize", size); size();
-  return { draw(t, T, burn) {
-    if (!ready) return;
-    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.uniform1f(U.t, t); gl.uniform1f(U.T, T); gl.uniform1f(U.burn, burn); gl.uniform1f(U.asp, cv.width / cv.height);
-    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-  } };
-})();
-
-/* ---------- fire behind the disc ---------- */
-const fc = $("#flames"), fg = fc.getContext("2d"); let flames = [];
-const sprites = [[255,236,170],[255,140,30],[230,40,10],[150,10,6]].map(([r,g,b]) => {
-  const c = document.createElement("canvas"); c.width = c.height = 64; const x = c.getContext("2d");
-  const gr = x.createRadialGradient(32,32,0,32,32,32);
-  gr.addColorStop(0,`rgba(${r},${g},${b},.9)`); gr.addColorStop(.4,`rgba(${r},${g},${b},.35)`); gr.addColorStop(1,`rgba(${r},${g},${b},0)`);
-  x.fillStyle = gr; x.fillRect(0,0,64,64); return c;
-});
-function sizeFlames() { const d = fc.getBoundingClientRect().width, k = Math.min(1.5, devicePixelRatio || 1); fc.width = fc.height = Math.round(d * k); }
-function drawFlames(dt, I) {
-  const W = fc.width, C = W / 2, R = W / 1.7 / 2 * .97;
-  if (!reduce) {
-    const n = Math.round(I * 16 * (W / 900) + Math.random());
-    for (let i = 0; i < n; i++) {
-      const a = Math.random() * Math.PI * 2;
-      const up = Math.max(0, -Math.sin(a));           // top of the disc burns taller
-      flames.push({ x: C + Math.cos(a) * R, y: C + Math.sin(a) * R,
-        vx: Math.cos(a) * (20 + Math.random() * 40) * (W / 900),
-        vy: (Math.sin(a) * 30 - 60 - up * 120 * I - Math.random() * 60) * (W / 900),
-        s: (22 + Math.random() * 30) * (W / 900) * (.8 + I * .5), life: 1, d: .9 + Math.random() * .8 - Math.min(.5, I * .2) });
-    }
-  }
-  fg.globalCompositeOperation = "source-over"; fg.clearRect(0, 0, W, W);
-  fg.globalCompositeOperation = "lighter";
-  flames = flames.filter(f => (f.life -= dt * f.d) > 0);
-  if (flames.length > 1400) flames.splice(0, flames.length - 1400);
-  for (const f of flames) {
-    f.x += (f.vx + Math.sin(f.y * .02 + f.life * 6) * 18) * dt; f.y += f.vy * dt;
-    const L = f.life, spr = sprites[L > .88 ? 0 : L > .6 ? 1 : L > .3 ? 2 : 3], z = f.s * (.4 + L * .8);
-    fg.globalAlpha = Math.min(1, L * 1.3) * Math.min(.55, .3 + I * .2);
-    fg.drawImage(spr, f.x - z / 2, f.y - z / 2, z, z);
-  }
-  fg.globalAlpha = 1;
+  r.addEventListener("scroll", () => { q ||= requestAnimationFrame(look); }, { passive: true });
+  a.onclick = () => r.scrollBy({ left: -r.clientWidth * .8, behavior: calm ? "auto" : "smooth" });
+  b.onclick = () => r.scrollBy({ left: r.clientWidth * .8, behavior: calm ? "auto" : "smooth" });
+  look();
 }
+if (!touch) for (const t of ["pointerover", "focusin"]) document.addEventListener(t, e => {
+  const c = e.target.closest?.(".case:not(.gone)"); $$(".case.lit").forEach(x => x !== c && x.classList.remove("lit")); c?.classList.add("lit"); });
+document.addEventListener("error", e => { const i = e.target; if (i.dataset?.full) { i.src = i.dataset.full; delete i.dataset.full; } }, true);   // no small copy yet: use the full photo
 
-/* ---------- the fuse: fire runs round the rim, thin to thick, then the boom ---------- */
-const fz = $("#fuse"), fzg = fz.getContext("2d"); let fparts = [], boom = 0, fuseHead = 0;
-function sizeFuse() { const d = fz.getBoundingClientRect().width, k = Math.min(2, devicePixelRatio || 1); fz.width = fz.height = Math.max(2, Math.round(d * k)); }
-function heatRGB(x) {
-  x = Math.max(0, Math.min(1, x));
-  for (let i = 1; i < RAMP.length; i++) if (x <= RAMP[i][0]) {
-    const [a, r0, g0, b0] = RAMP[i - 1], [b, r1, g1, b1] = RAMP[i], t = (x - a) / (b - a);
-    return [r0 + (r1 - r0) * t, g0 + (g1 - g0) * t, b0 + (b1 - b0) * t].map(Math.round);
-  }
-  return RAMP[RAMP.length - 1].slice(1);
+/* ---------- one piece ---------- */
+let cur = null, back = null, msg = "", pushed = false;
+const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
+function fill(p) {
+  cur = p; const sold = !open_(p), f = !sold && WALL.has(p.no) ? [1] : [];
+  const shots = [...f.map(k => ({ full: wall(p.no, 1080), mini: wall(p.no, 540) })), ...(!sold && USE.has(p.no) ? [{ full: `assets/use/${nn(p.no)}-1080.webp`, mini: `assets/use/${nn(p.no)}-540.webp` }] : []), ...(!sold && CLOSE.has(p.no) ? [{ full: `assets/close/${nn(p.no)}-1080.webp`, mini: `assets/close/${nn(p.no)}-540.webp` }] : []), ...(p.imgs?.length ? p.imgs : [p.img]).slice(0, sold ? 1 : 9).map(s => ({ cut: s, mini: s }))];
+  $("#strip").innerHTML = shots.map((s, i) => `<figure class="${s.full ? "full" : "cut"}"><img src="${esc(s.full || s.cut)}" alt="${sold ? "" : esc(p.name)}" ${i > 1 ? 'loading="lazy"' : ""}></figure>`).join("");
+  $("#strip").scrollLeft = 0;
+  $("#minis").innerHTML = shots.length > 1 ? shots.map((s, i) => `<button class="${s.full ? "" : "c"}" ${i ? "" : 'aria-current="true"'} aria-label="Зураг ${i + 1}"><img src="${esc(small(s.mini))}" data-full="${esc(s.full || s.cut)}" alt="" loading="lazy"></button>`).join("") : "";
+  $$("#minis button").forEach((b, i) => b.onclick = () => go(i));
+  $$(".step").forEach(b => b.hidden = shots.length < 2);
+  $("#page").classList.toggle("sold", sold);
+  const fits = [].concat(p.fit || []).filter(k => FITS[k]).filter((k, _, a) => !(k === "gloss" && a.includes("lighter")));
+  const spec = [["Арьс", p.leather], ["Хавчаар", p.clip], ["Чимэглэл", p.studs]].filter(r => r[1]), st = p.story;
+  $("#facts").innerHTML = sold ? `<h2 id="p-name"><span>№${p.no}</span><br>Sold out</h2><div class="plist inl"><h3>The Private List</h3><p>Бүтээл бүр ганцхан ширхэг.<br>Дараагийн цуглуулгыг бусдаас 24 цагийн өмнө үзэх эрхтэй болоорой.</p>      <form class="mailform" novalidate><label><span class="sr">Имэйл хаяг</span><input type="email" name="email_address" placeholder="Имэйл хаяг" autocomplete="email" inputmode="email" required></label><button class="btn">Нэгдэх</button><p class="fb" role="status"></p></form><a class="btn dm" data-join href="https://ig.me/m/ulaangal.official_" target="_blank" rel="noopener">DM-ээр нэгдэх</a><small>Instagram DM-д «ГАЛ» гэж бичээд нэгдэнэ.</small></div>` : `<h2 id="p-name">${esc(p.name)}</h2>
+    ${line(p) ? `<p class="note serif">${esc(line(p))}</p>` : ""}
+    <button type="button" class="pcopy" id="p-copy"><span id="p-copyt"></span><b id="p-copyb">Хуулах</b></button>
+    <p class="only">№${p.no}. Нэг л ширхэг. Дахин хийгдэхгүй.</p>
+    <div class="fits">${fits.map(k => `<div><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">${FITS[k].i}</svg><span><b>${FITS[k].t}</b><small>${FITS[k].s}</small></span></div>`).join("")}</div>
+    ${st?.mn?.length ? `<div class="tale serif">${st.mn.map(t => `<p>${esc(t)}</p>`).join("")}<div class="en" lang="en">${(st.en || []).map(t => `<p>${esc(t)}</p>`).join("")}</div></div>` : ""}
+    <dl>${spec.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(cap(v))}</dd></div>`).join("")}</dl>
+    <p class="terms">Шилжүүлэг + screenshot. Эхэлж төлсөн хүнийх болно. Улаанбаатарт хүргэлт үнэгүй.</p>`;
+  $("#p-tier").innerHTML = `<strong>${TIERS[p.tier] || ""}</strong>${esc(p.tier)} цуврал`;
+  msg = `Сайн байна уу. №${nn(p.no)} ${p.name} (${TIERS[p.tier]}) авъя.`;
+  { const t = $("#p-copyt"); if (t) t.textContent = msg; }
+  const like = PRODUCTS.filter(q => open_(q) && q.no !== p.no && has(q, ...[].concat(p.fit || []).flatMap(k => k === "gloss" || k === "lighter" ? ["gloss", "lighter"] : ["round", "square"])));
+  $("#more").className = ""; $("#more").innerHTML = row(sold ? "Үлдсэн нь" : "Ижил хэмжээтэй", "", like.map(caseCard));
+  $("#more").style.gridColumn = "1/-1"; $$("#more .rail").forEach(wireRail);
 }
-function drawFuse(dt, now) {
-  const W = fz.width, C = W / 2, u = W / 1300, R = 494 * u, g = fzg, t = now / 1000;
-  g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, W, W);
-  g.lineCap = "round";
-  g.strokeStyle = "rgba(90,30,22,.75)"; g.lineWidth = 2.2 * u; g.beginPath(); g.arc(C, C, R, 0, 7); g.stroke();
-  const full = blaze > 0, h = full ? 1 : heat, a0 = -Math.PI / 2;
-  fuseHead += (h - fuseHead) * Math.min(1, dt * 12);
-  const hh = full ? 1 : fuseHead;
-  g.globalCompositeOperation = "lighter";
-  if (hh > .003) {
-    const span = hh * Math.PI * 2, N = Math.max(6, Math.round(180 * hh));
-    for (let pass = 0; pass < 2; pass++) for (let i = 0; i < N; i++) {
-      const k = full ? .75 + .25 * blaze : (i + 1) / N;           // 0 = cold tail, 1 = the head
-      const fl = .8 + .2 * Math.sin(t * 23 + i * 1.9) * Math.sin(t * 7 + i * .7);
-      const w = (1.6 + Math.pow(k, 1.8) * (12 + 14 * hh)) * u * fl * (pass ? 1 : 3.2);
-      const [r, gg, b] = heatRGB(.15 + k * .7 + hh * .15);
-      g.strokeStyle = `rgba(${r},${gg},${b},${pass ? .9 : .16})`; g.lineWidth = w;
-      g.beginPath(); g.arc(C, C, R, a0 + span * i / N, a0 + span * (i + 1) / N + .004); g.stroke();
-    }
-    // the burning head
-    const ha = a0 + span, hx = C + Math.cos(ha) * R, hy = C + Math.sin(ha) * R;
-    if (!full) {
-      const rad = (22 + 50 * hh) * u * (.85 + .15 * Math.sin(t * 31));
-      const gr = g.createRadialGradient(hx, hy, 0, hx, hy, rad);
-      gr.addColorStop(0, "rgba(255,250,230,1)"); gr.addColorStop(.25, "rgba(255,190,60,.9)"); gr.addColorStop(.6, "rgba(231,77,2,.45)"); gr.addColorStop(1, "rgba(163,13,13,0)");
-      g.fillStyle = gr; g.beginPath(); g.arc(hx, hy, rad, 0, 7); g.fill();
-    }
-    if (!reduce) {
-      const nh = full ? 0 : Math.round((1.5 + 7 * hh) * dt * 60);
-      for (let i = 0; i < nh; i++) fparts.push(fpart(ha, (22 + 40 * hh) * u, u, 1));
-      const nt = Math.round((full ? 26 * blaze : 5 * hh) * dt * 60);
-      for (let i = 0; i < nt; i++) { const s = Math.random(); fparts.push(fpart(a0 + span * s, (10 + 30 * (full ? 1 : s) * hh) * u, u, full ? 1 : s)); }
-    }
-  }
-  fparts = fparts.filter(f => (f.life -= dt * f.d) > 0);
-  if (fparts.length > 900) fparts.splice(0, fparts.length - 900);
-  for (const f of fparts) {
-    f.x += (f.vx + Math.sin(f.y * .05 + f.life * 8) * 22 * u) * dt; f.y += f.vy * dt;
-    const L = f.life, spr = sprites[L > .8 ? 0 : L > .5 ? 1 : L > .25 ? 2 : 3], z = f.s * (.4 + L * .8);
-    g.globalAlpha = Math.min(1, L * 1.5) * .85;
-    g.drawImage(spr, f.x - z / 2, f.y - z / 2, z, z);
-  }
-  g.globalAlpha = 1;
-  // boom: a shock ring of fire leaves the rim
-  if (boom > 0) {
-    boom = Math.max(0, boom - dt / 1.1);
-    const e = 1 - boom, rr = R * (1 + e * .2);
-    g.strokeStyle = `rgba(255,236,170,${boom * .9})`; g.lineWidth = 6 * u * boom + 1; g.beginPath(); g.arc(C, C, rr, 0, 7); g.stroke();
-    g.strokeStyle = `rgba(255,106,18,${boom * .55})`; g.lineWidth = 70 * u * boom; g.beginPath(); g.arc(C, C, rr, 0, 7); g.stroke();
-  }
-  function fpart(a, s, u, k) {
-    const x = C + Math.cos(a) * R, y = C + Math.sin(a) * R;
-    return { x, y, vx: Math.cos(a) * (20 + Math.random() * 40) * u, vy: (Math.sin(a) * 25 - 70 - Math.random() * 90 * (.4 + k)) * u,
-      s: s * (.6 + Math.random() * .7), life: 1, d: 1.4 + Math.random() * 1.2 };
-  }
-}
-/* ---------- the reminder: spin the disc ---------- */
-const guide = $("#guide"); let lastTouch = performance.now(), everTouched = false;
-function touched() { lastTouch = performance.now(); everTouched = true; guide.classList.remove("show"); }
-setTimeout(() => { if (!everTouched) guide.classList.add("show"); }, 700);
+const go = i => { const s = $("#strip"); s.scrollTo({ left: i * s.clientWidth, behavior: calm ? "auto" : "smooth" }); };
+const now_ = () => Math.round($("#strip").scrollLeft / ($("#strip").clientWidth || 1));
+$("#strip").addEventListener("scroll", () => { const k = now_(); $$("#minis button").forEach((b, i) => { b.toggleAttribute("aria-current", i === k); if (i === k && !b.dataset.v) b.parentNode.scrollTo({ left: b.offsetLeft - 120, behavior: "smooth" }); }); }, { passive: true });
+$(".step.prev").onclick = () => go(Math.max(0, now_() - 1));
+$(".step.next").onclick = () => go((now_() + 1) % $("#strip").children.length);
 
-/* ---------- loop ---------- */
-/* ---------- sound: built live, follows the game ----------
-   bed    low fire breath, always there
-   drag   friction of the disc, pitch and loudness follow spin speed
-   heat   a deep hum that rises as the fire grows
-   crack  embers popping, faster as it heats
-   ignite a low strike and a roar that fades with the fire           */
-const sfx = (() => {
-  let ctx = null, out, comp, clickG, fric, fricF, hum, hum2, humG, bedG, muted = false, userOff = false;
-  const AC = window.AudioContext || window.webkitAudioContext;
-  function noise(sec, brown) {
-    const b = ctx.createBuffer(1, ctx.sampleRate * sec, ctx.sampleRate), d = b.getChannelData(0); let l = 0;
-    for (let i = 0; i < d.length; i++) { const w = Math.random() * 2 - 1; if (brown) { l = (l + .02 * w) / 1.02; d[i] = l * 3.5; } else d[i] = w; }
-    return b;
-  }
-  function loop(buf) { const s = ctx.createBufferSource(); s.buffer = buf; s.loop = true; s.start(); return s; }
-  function init() {
-    if (ctx || !AC) return;
-    ctx = new AC();
-    out = ctx.createGain(); out.gain.value = 0; out.connect(ctx.destination);
-    comp = ctx.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 4; comp.connect(out);
-    clickG = ctx.createGain(); clickG.gain.value = 1; clickG.connect(out);   // clicks skip the compressor so they cut through
-    const brown = noise(4, true), white = noise(2, false);
-    // bed
-    const bf = ctx.createBiquadFilter(); bf.type = "lowpass"; bf.frequency.value = 420;
-    bedG = ctx.createGain(); bedG.gain.value = .35; loop(brown).connect(bf).connect(bedG).connect(comp);
-    // friction
-    fricF = ctx.createBiquadFilter(); fricF.type = "bandpass"; fricF.Q.value = 1.4; fricF.frequency.value = 300;
-    fric = ctx.createGain(); fric.gain.value = 0; loop(white).connect(fricF).connect(fric).connect(comp);
-    // heat hum
-    humG = ctx.createGain(); humG.gain.value = 0; humG.connect(comp);
-    hum = ctx.createOscillator(); hum.type = "sine"; hum.frequency.value = 44; hum.connect(humG); hum.start();
-    hum2 = ctx.createOscillator(); hum2.type = "triangle"; hum2.frequency.value = 66; const h2 = ctx.createGain(); h2.gain.value = .25; hum2.connect(h2).connect(humG); hum2.start();
-    sfx.white = white; sfx.brown = brown;
-  }
-  function on() { init(); if (!ctx) return; ctx.resume(); out.gain.setTargetAtTime(muted ? 0 : .9, ctx.currentTime, .3); }
-  function crack(level) {
-    const t = ctx.currentTime, s = ctx.createBufferSource(); s.buffer = sfx.white;
-    const f = ctx.createBiquadFilter(); f.type = "highpass"; f.frequency.value = 1200 + Math.random() * 3500;
-    const g = ctx.createGain(), len = .008 + Math.random() * .03, v = (.15 + Math.random() * .5) * level;
-    g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + len);
-    const pan = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
-    let n = s.connect(f).connect(g); if (pan) { pan.pan.value = Math.random() * 1.6 - .8; n = n.connect(pan); }
-    n.connect(comp); s.start(t, Math.random() * 1.5, len + .02);
-  }
-  return {
-    start() { if (!userOff) on(); },
-    toggle() { init(); muted = !muted; userOff = muted; if (!ctx) return false; ctx.resume(); out.gain.setTargetAtTime(muted ? 0 : .9, ctx.currentTime, .2); return !muted; },
-    get on() { return !!ctx && !muted; },
-    update(speed, heat, blaze, dt) {
-      if (!ctx || muted || ctx.state !== "running") return;
-      const t = ctx.currentTime, sp = Math.min(1, speed / 1100);
-      fric.gain.setTargetAtTime(Math.min(.75, sp * .9), t, .05);
-      fricF.frequency.setTargetAtTime(220 + sp * 1500, t, .06);
-      humG.gain.setTargetAtTime(heat * .32 + blaze * .45, t, .15);
-      hum.frequency.setTargetAtTime(40 + heat * 26 + blaze * 10, t, .2);
-      hum2.frequency.setTargetAtTime(62 + heat * 40, t, .2);
-      bedG.gain.setTargetAtTime(.3 + heat * .5 + blaze * .9, t, .2);
-      const rate = .8 + heat * 14 + blaze * 30;
-      if (Math.random() < rate * dt) crack(.6 + heat * .6 + blaze);
-    },
-    ignite() {
-      if (!ctx || muted) return;
-      const t = ctx.currentTime;
-      const o = ctx.createOscillator(), g = ctx.createGain(); o.type = "sine";
-      o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(30, t + 1.4);
-      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(1, t + .03); g.gain.exponentialRampToValueAtTime(.0001, t + 2.6);
-      o.connect(g).connect(comp); o.start(t); o.stop(t + 2.7);
-      const s = ctx.createBufferSource(); s.buffer = sfx.brown; s.loop = true;
-      const f = ctx.createBiquadFilter(); f.type = "lowpass"; f.frequency.setValueAtTime(250, t);
-      f.frequency.exponentialRampToValueAtTime(5000, t + .25); f.frequency.exponentialRampToValueAtTime(400, t + 4.2);
-      const r = ctx.createGain(); r.gain.setValueAtTime(.0001, t); r.gain.exponentialRampToValueAtTime(1.3, t + .12); r.gain.exponentialRampToValueAtTime(.0001, t + 4.4);
-      s.connect(f).connect(r).connect(comp); s.start(t); s.stop(t + 4.5);
-      for (let i = 0; i < 26; i++) setTimeout(() => crack(1.4), i * 35 + Math.random() * 300);
-    },
-    tick() { if (ctx && !muted) crack(1.2); },
-    /* the ratchet: a hard, short click every notch, a deeper one when a piece reaches the window */
-    click(strong) {
-      if (!ctx || muted || ctx.state !== "running") return;
-      const t = ctx.currentTime, o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();
-      o.type = "square"; o.frequency.setValueAtTime(strong ? 1250 : 2300, t); o.frequency.exponentialRampToValueAtTime(strong ? 320 : 950, t + .03);
-      f.type = "bandpass"; f.frequency.value = strong ? 1500 : 2700; f.Q.value = 1.6;
-      g.gain.setValueAtTime(strong ? .75 : .45, t); g.gain.exponentialRampToValueAtTime(.0001, t + (strong ? .08 : .035));
-      o.connect(f).connect(g).connect(clickG); o.start(t); o.stop(t + .1);
-      const s = ctx.createBufferSource(), nf = ctx.createBiquadFilter(), ng = ctx.createGain(); s.buffer = sfx.white;
-      nf.type = "highpass"; nf.frequency.value = 2400; ng.gain.setValueAtTime(strong ? .9 : .6, t); ng.gain.exponentialRampToValueAtTime(.0001, t + .014);
-      s.connect(nf).connect(ng).connect(clickG); s.start(t, Math.random() * 1.5, .03);
-      if (strong) { const b = ctx.createOscillator(), bg = ctx.createGain(); b.type = "sine"; b.frequency.setValueAtTime(140, t); b.frequency.exponentialRampToValueAtTime(60, t + .09);
-        bg.gain.setValueAtTime(.6, t); bg.gain.exponentialRampToValueAtTime(.0001, t + .12); b.connect(bg).connect(clickG); b.start(t); b.stop(t + .13); }
-    },
-    /* a piece catching fire */
-    flare() {
-      if (!ctx || muted) return;
-      const t = ctx.currentTime, s = ctx.createBufferSource(); s.buffer = sfx.brown; s.loop = true;
-      const f = ctx.createBiquadFilter(); f.type = "lowpass"; f.frequency.setValueAtTime(300, t); f.frequency.exponentialRampToValueAtTime(3200, t + .3); f.frequency.exponentialRampToValueAtTime(350, t + 2.4);
-      const g = ctx.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.9, t + .2); g.gain.exponentialRampToValueAtTime(.0001, t + 2.5);
-      s.connect(f).connect(g).connect(comp); s.start(t); s.stop(t + 2.6);
-    },
+function openPiece(no, from, push = true) {
+  const p = by(no); if (!p) return;
+  seen.add(no);
+  const was = $("#piece").classList.contains("open");
+  if (!was) back = from || document.activeElement;
+  const paint = () => {
+    fill(p); $("#page").scrollTop = 0; $("#piece").classList.add("open"); document.body.classList.add("locked"); $("#main").inert = true; rest();
   };
-})();
-function startAudio() { sfx.start(); $("#snd").setAttribute("aria-pressed", sfx.on); }
-$("#snd").addEventListener("click", () => { const on = sfx.toggle(); $("#snd").setAttribute("aria-pressed", on); $("#snd").setAttribute("aria-label", on ? "Дууг унтраах" : "Галын дуу асаах"); });
-const meter = $("#meter"), wash = $("#heatwash");
-let prev = performance.now(), notch = 0, lastRot = 0, lastClick = 0;
-const NOTCH = 12;                              // degrees of travel between ratchet clicks
-function frame(now) {
-  const dt = Math.min(.05, (now - prev) / 1000); prev = now;
-  if (!dragging && glide !== null) {
-    const d = glide - angle; angle += d * Math.min(1, dt * 6); vel = d * 6;
-    if (Math.abs(d) < .05) { angle = glide; glide = null; vel = 0; }
-  } else if (!dragging && INTRO_ON()) { angle += 26 * dt; vel = 0;
-  } else if (!dragging) {
-    if (Math.abs(vel) > 140) vel -= vel * Math.min(1, dt * 1.1);            // free spin, slowing
-    else vel += (-nearD * 70 - vel * 15) * dt;                       // detent: settles exactly on a piece
-    angle += vel * dt;
-  }
-  { const on = !INTRO_ON() && !dragging && Math.abs(vel) < 18 && Math.abs(nearD) < 2.5;
-    if (on !== frame.st || (on && winIdx !== frame.si)) { frame.st = on; frame.si = winIdx; stageShow(on ? winIdx : -1); }
-    document.body.classList.toggle("spin", Math.abs(vel) > 60 || dragging); }
-  const speed = Math.abs(vel);
-  if (blaze > 0) {
-    blaze = Math.max(0, blaze - dt / 4.5);
-    heat = Math.max(0, heat - dt * .3);
-    if (blaze === 0) ignited = false;
-  } else {
-    if (speed > 90) heat += (Math.min(speed, 1000) - 90) * 1.1e-3 * dt;
-    heat -= dt * .12; heat = Math.max(0, Math.min(1, heat));
-    if (heat >= 1) ignite();
-  }
-  drawFlames(dt, heat * .75 + blaze * 1.3);
-  rings.style.transform = `rotate(${angle}deg)`;
-  { const b = Math.min(3, speed / 160); if (Math.abs(b - (frame.mb || 0)) > .2) { frame.mb = b; /* no live blur: it made phones stutter */ } }
-  { // the logo: a living flame that heats, burns away and is forged again
-    const t = now / 1000, m = reduce ? 0 : 1, E = Math.min(1, heat * 1.05 + blaze);
-    const idle = m * (.08 + .06 * Math.sin(t * 1.3) + .03 * Math.sin(t * 3.1));
-    const T = Math.max(E, idle);
-    const u = 1 - blaze; // 0 -> 1 across the show
-    const burn = blaze > 0 ? (u < .3 ? u / .3 : u < .45 ? 1 : Math.max(0, 1 - (u - .45) / .5)) : 0;
-    forge.draw(t * m, T, burn);
-  }
-  const rot = angle;
-  placeItems(rot);
-  if (dragging || speed > 25) {
-    notch += Math.abs(rot - lastRot);
-    if (notch >= NOTCH && now - lastClick > 34) { sfx.click(false); lastClick = now; notch = Math.min(notch - NOTCH, NOTCH); }
-  } else notch = 0;
-  lastRot = rot;
-  drawFuse(dt, now);
-  if (!everTouched || now - lastTouch > 15000) {
-    const quiet = !dragging && heat < .05 && blaze === 0 && !document.querySelector(".sheet.open");
-    if (quiet && now - lastTouch > (everTouched ? 15000 : 700)) guide.classList.add("show");
-  }
-  meter.style.transform = `scaleX(${heat})`;
-  wash.style.opacity = Math.min(1, heat * .8 + blaze).toFixed(3);
-  disc.setAttribute("aria-valuenow", Math.round(heat * 100));
-  sfx.update(Math.abs(vel), heat, blaze, dt);
-  drawEmbers(dt);
-  requestAnimationFrame(frame);
+  const img = from?.querySelector?.(".pic img, .hang img") || from?.closest?.(".slide")?.querySelector(".pic img");
+  if (document.startViewTransition && !calm && img && !was) {
+    img.style.viewTransitionName = "shot";
+    const t = document.startViewTransition(() => { img.style.viewTransitionName = ""; const pg = $("#page"); pg.style.transition = "none"; paint(); const f = $("#strip figure"); f.style.viewTransitionName = "shot"; });
+    t.finished.finally(() => { const f = $("#strip figure"); if (f) f.style.viewTransitionName = ""; $("#page").style.transition = ""; });
+    t.ready.catch(() => {});
+  } else paint();
+  if (push) { try { history[was ? "replaceState" : "pushState"]({ p: no }, "", "#" + no); if (!was) pushed = true; } catch (_) {} }
+  setTimeout(() => $("#page").focus({ preventScroll: true }), 60);
 }
-function flash() { const f = $("#flash"); f.classList.remove("go"); void f.offsetWidth; f.classList.add("go"); if (!reduce) spawn(160, true); }
-function ignite() {
-  ignited = true; blaze = 1; boom = 1; flash(); sfx.ignite();
-  document.body.classList.add("blaze");
-  const h = $("#hinttext"), old = h.textContent;
-  h.textContent = "Гал асав.";
-  setTimeout(() => { document.body.classList.remove("blaze"); setMode(); }, 4500);
+function closePiece(fromPop) {
+  if (!$("#piece").classList.contains("open")) return;
+  $("#piece").classList.remove("open"); document.body.classList.remove("locked"); $("#main").inert = false; rest(); if (seen.size > 1) setTimeout(invite, 900);
+  if (back?.isConnected) back.focus?.({ preventScroll: true });
+  if (!fromPop) { if (pushed) history.back(); else try { history.replaceState(null, "", location.pathname + location.search); } catch (_) {} }
+  pushed = false;
 }
-
-/* ---------- sheets ---------- */
-let lastFocus = null;
-function openSheet(id) { lastFocus = document.activeElement; const s = $(id); s.classList.add("open"); s.querySelector("[data-close]").focus(); }
-function closeSheets() {
-  document.querySelectorAll(".sheet.open").forEach(s => s.classList.remove("open"));
-    if (lastFocus) lastFocus.focus();
-}
-document.querySelectorAll(".sheet").forEach(s => {
-  s.addEventListener("click", e => { if (e.target === s || e.target.closest("[data-close]")) closeSheets(); });
+document.addEventListener("click", e => {
+  const o = e.target.closest("[data-open]"); if (o) return openPiece(+o.dataset.open, o);
+  if (e.target.closest("[data-close]")) closePiece();
 });
-addEventListener("keydown", e => { if (e.key === "Escape") closeSheets(); });
-$("#infoBtn").addEventListener("click", () => { fillSizes(); openSheet("#infoSheet"); });
-function fillSizes() {
-  const ul = $("#sizes"); if (!ul) return;
-  ul.innerHTML = Object.keys(FITS).map(k => {
-    return PRODUCTS.some(p => [].concat(p.fit).includes(k) && p.status !== "sold") ? `<li>${fitSvg(k)}<span><b>${FITS[k].t}</b><small>${FITS[k].s}</small></span></li>` : "";
-  }).join("");
-}
-let pImgs = [], pIdx = 0, pX = null, pMsg = "";
-async function copyMsg() {
-  try { await navigator.clipboard.writeText(pMsg); }
-  catch (_) { const t = document.createElement("textarea"); t.value = pMsg; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); } catch (_) {} t.remove(); }
-  $("#p-copyb").textContent = "ХУУЛЛАА · DM-д ПАСТ ХИЙ";
-}
-$("#p-copy").addEventListener("click", copyMsg);
-$("#p-cta").addEventListener("click", () => { if (pMsg) copyMsg(); });
-function showP(k) {
-  pIdx = (k + pImgs.length) % pImgs.length; $("#p-img").src = pImgs[pIdx];
-  $("#p-thumbs").querySelectorAll("button").forEach((x, j) => x.toggleAttribute("aria-current", j === pIdx));
-  const t = $("#p-thumbs").children[pIdx]; if (t) t.scrollIntoView({ block: "nearest", inline: "nearest" });
-}
-document.querySelector(".pnav.prev").addEventListener("click", () => showP(pIdx - 1));
-document.querySelector(".pnav.next").addEventListener("click", () => showP(pIdx + 1));
-const pimgBox = document.querySelector(".pimg");
-pimgBox.addEventListener("pointerdown", e => { if (!e.target.closest(".pnav")) pX = e.clientX; });
-pimgBox.addEventListener("pointerup", e => { if (pX !== null && Math.abs(e.clientX - pX) > 40) showP(pIdx + (e.clientX < pX ? 1 : -1)); pX = null; });
-function openProduct(p) {
-  sfx.tick();
-  $("#p-img").src = p.img; $("#p-img").alt = p.name;
-  $("#p-no").textContent = "№ " + String(p.no).padStart(2, "0") + (p.status === "sold" ? " · АВСАН" : " · ЦОР ГАНЦ");
-  $("#p-h").textContent = p.name;
-  $("#p-note").textContent = p.next_at ? "Энэ хэлбэр дараагийн галд гарна." : p.note || ""; $("#p-note").hidden = !(p.next_at || p.note);
-  const ps = $("#p-story"), st = p.story || {};
-  for (const k of ["mn", "en"]) { const box = ps.querySelector("." + k); box.replaceChildren(...(st[k] || []).map(t => { const e = document.createElement("p"); e.textContent = t; return e; })); }
-  ps.hidden = !(st.mn && st.mn.length);
-  const pf = $("#p-fit"), fits = [].concat(p.fit || []).filter(k => FITS[k]).filter((k, _, a) => !(k === "gloss" && a.includes("lighter")));   // same size: one row pf.hidden = !fits.length;
-  pf.innerHTML = fits.map(k => `<div class="frow">${fitSvg(k)}<span><b>${FITS[k].t}</b><small>${FITS[k].s} · таг нь дээрээсээ цухуйна</small></span></div>`).join("");
-  const sp = $("#p-spec"), rows = [["Арьс", p.leather], ["Хавчаар", p.clip], ["Чимэглэл", p.studs]].filter(r => r[1]);
-  sp.hidden = !rows.length; sp.innerHTML = rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v[0].toUpperCase() + v.slice(1)}</dd></div>`).join("");
-  const th = $("#p-thumbs"), imgs = p.imgs || []; th.hidden = imgs.length < 2;
-  th.replaceChildren(...imgs.map((src, i) => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", p.name + " зураг " + (i + 1));
-    if (i === 0) b.setAttribute("aria-current", "true"); b.innerHTML = `<img src="${src}" alt="" loading="lazy">`;
-    b.onclick = () => showP(i); return b; }));
-  pImgs = imgs.length ? imgs : [p.img]; pIdx = 0; document.querySelectorAll(".pnav").forEach(b => b.hidden = pImgs.length < 2);
-  $("#p-tier").textContent = p.tier.toUpperCase() + " ЦУВРАЛ";
-  $("#p-price").textContent = TIERS[p.tier];
-  const c = $("#p-cta");
-  $(".pimg").classList.toggle("sold", p.status === "sold"); $(".prow").classList.toggle("sold", p.status === "sold");
-  $("#p-custom").hidden = p.status !== "sold";
-  if (p.next_at) { c.textContent = "ДАРААГИЙН ГАЛ · DM-ЭЭР УРЬДЧИЛЖ ЗАХИАЛ"; c.removeAttribute("aria-disabled"); $("#p-no").textContent = "№ " + String(p.no).padStart(2, "0") + " · ДАРААГИЙН ГАЛ"; }
-  else if (p.status === "sold") { c.textContent = "ӨӨР ХҮНИЙ ГАЛ БОЛСОН"; c.setAttribute("aria-disabled", "true"); }
-  else if (!isOpen) { c.textContent = "DM «ГАЛ» · 1 ЦАГИЙН ӨМНӨ ХОЛБООС"; c.removeAttribute("aria-disabled"); }
-  else { c.textContent = "DM-ЭЭР АВАХ"; c.removeAttribute("aria-disabled"); }
-  const num = "№" + String(p.no).padStart(2, "0") + " " + p.name;
-  pMsg = p.next_at ? `Сайн байна уу. ${num}-г дараагийн галд урьдчилж захиалъя.` : `Сайн байна уу. ${num} (${TIERS[p.tier]}) авъя.`;
-  $("#p-copyt").textContent = num; $("#p-copyb").textContent = "ХУУЛАХ"; $("#p-copy").hidden = p.status === "sold";
-  const sold = p.status === "sold";   // sold: the photo and SOLD OUT, nothing else
-  $("#prodSheet").classList.toggle("soldout", sold);
-  if (sold) { $("#p-no").textContent = "№ " + String(p.no).padStart(2, "0"); $("#p-h").textContent = "SOLD OUT"; $("#p-custom").hidden = true; }
-  openSheet("#prodSheet");
-}
+addEventListener("keydown", e => {
+  if (!$("#piece").classList.contains("open")) return;
+  if (e.key === "Escape") closePiece();
+  if (e.key === "Tab") { const f = $$("#piece button,#piece a").filter(x => x.offsetParent), a = f[0], z = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
+});
+const fromHash = () => { const m = location.hash.match(/^#(\d+)$/); return m ? +m[1] : 0; };
+addEventListener("popstate", () => { const n = fromHash(); if (n) openPiece(n, null, false); else closePiece(true); });
+$("#home").onclick = e => { e.preventDefault(); scrollTo({ top: 0 }); };
 
-/* ---------- live sales: check products.json, burn what just sold ---------- */
-async function syncProducts(first) {
+const MAIL = "", PREVIEW = false;
+if (!MAIL) document.documentElement.classList.add(PREVIEW ? "trial" : "nomail");
+document.addEventListener("submit", async e => {
+  const f = e.target.closest(".mailform"); if (!f) return; e.preventDefault();
+  const fb = f.querySelector(".fb"), i = f.elements.email_address, b = f.querySelector("button"), say = (t, bad) => { fb.textContent = t; fb.classList.toggle("bad", !!bad); };
+  if (!i.value.trim() || !i.checkValidity()) { say("Имэйл хаягаа шалгаарай.", true); i.focus(); return; }
+  if (!MAIL) { say("Туршилт: энэ хаяг хадгалагдаагүй."); return; }
+  b.disabled = true; say("Илгээж байна…");
   try {
-    const r = await fetch("products.json?t=" + Date.now(), { cache: "no-store" });
-    if (!r.ok) return;
-    const list = await r.json();
-    if (!Array.isArray(list)) return;
-    let added = false;
-    for (const q of list) {
-      const i = PRODUCTS.findIndex(p => p.no === q.no);
-      if (i < 0) { PRODUCTS.push({ ...q }); added = true; continue; }
-      const p = PRODUCTS[i];
-      if (q.status === "sold" && p.status !== "sold") {
-        if (!first && ringOpen && ring[i]) sellPiece(i); else p.status = "sold";
-      }
-      if (q.name) p.name = q.name; if (q.tier) p.tier = q.tier; if (q.img) p.img = q.img; if (q.note) p.note = q.note; if (q.fit) p.fit = q.fit;
-    }
-    if (first || (added && !isOpen)) buildItems();
-    else if (added && isOpen) { buildItems(); }
-  } catch (e) { /* offline or blocked: keep the built-in list */ }
+    const d = new FormData(); d.append("email_address", i.value.trim());
+    const r = await fetch(MAIL, { method: "POST", body: d, headers: { Accept: "application/json" } }), j = await r.json();
+    if (!r.ok || j.status !== "success") throw 0;
+    f.classList.add("ok"); say("Бүртгэгдлээ. Имэйлээ шалгаарай."); try { localStorage.setItem("ug-list", "1"); } catch (_) {}
+  } catch (_) { say("Бүртгэж чадсангүй. DM-ээр нэгдээрэй.", true); }
+  b.disabled = false;
+});
+/* The Private List: every join button copies the word; the invitation comes once, only after two pieces or half the page */
+document.addEventListener("click", async e => {
+  if (!e.target.closest("[data-join]")) return;
+  try { localStorage.setItem("ug-list", "1"); } catch (_) {}
+  hideInvite();
+  try { await navigator.clipboard.writeText("ГАЛ"); const n = $("#told"); n.textContent = "«ГАЛ» хууллаа. DM-д паст хий."; n.classList.add("on"); setTimeout(() => n.classList.remove("on"), 4000); } catch (_) {}
+});
+const seen = new Set(); let invited = false;
+try { invited = !!localStorage.getItem("ug-list"); } catch (_) {}
+function hideInvite() { const v = $("#invite"); v.classList.remove("on"); setTimeout(() => { v.hidden = true; }, 400); }
+function invite() {
+  if (invited || document.body.classList.contains("locked") || document.documentElement.classList.contains("opening")) return;
+  const l = $("#list").getBoundingClientRect(); if (l.top < innerHeight && l.bottom > 0) return;
+  invited = true; try { localStorage.setItem("ug-list", "1"); } catch (_) {}
+  const v = $("#invite"); v.hidden = false; v.offsetWidth; v.classList.add("on");
+}
+$("#invite .x").onclick = hideInvite;
+addEventListener("scroll", () => {
+  if ($("#invite").classList.contains("on") && $("#list").getBoundingClientRect().top < innerHeight * .8) return hideInvite();   // the same words are already on the page
+  if (invited) return;
+  if (scrollY > 200 && scrollY + innerHeight / 2 > document.documentElement.scrollHeight / 2) invite();
+}, { passive: true });
+
+/* the DM button also copies the ready message */
+async function copyMsg() {
+  try { await navigator.clipboard.writeText(msg); } catch (_) { const t = document.createElement("textarea"); t.value = msg; document.body.append(t); t.select(); try { document.execCommand("copy"); } catch (_) {} t.remove(); }
+  const n = $("#told"); n.textContent = "Хууллаа. DM-д паст хий."; n.classList.add("on"); setTimeout(() => n.classList.remove("on"), 4000);
+  const c = $("#p-copyb"); if (c) { c.textContent = "Хууллаа"; setTimeout(() => { c.textContent = "Хуулах"; }, 4000); }
+}
+$("#p-dm").addEventListener("click", copyMsg);
+$("#facts").addEventListener("click", e => { if (e.target.closest("#p-copy")) copyMsg(); });
+
+/* ---------- live sales ---------- */
+async function sync() {
+  try {
+    const r = await fetch("products.json?t=" + Date.now(), { cache: "no-store" }); if (!r.ok) return;
+    const list = await r.json(); if (!Array.isArray(list) || !list.length) return;
+    if (JSON.stringify(list) === JSON.stringify(PRODUCTS)) return;
+    const burnt = list.filter(q => q.status === "sold" && open_(by(q.no))).map(q => q.no);
+    const heroBefore = HERO.filter(n => open_(by(n))).join();
+    PRODUCTS = list;
+    burnt.forEach(n => $$(`.case[data-open="${n}"]`).forEach(c => c.classList.add("burn")));
+    setTimeout(() => {
+      drawRows(); if (HERO.filter(n => open_(by(n))).join() !== heroBefore) drawHero();
+      if (cur && burnt.includes(cur.no) && $("#piece").classList.contains("open")) fill(by(cur.no));
+    }, burnt.length ? 1800 : 0);
+  } catch (_) { /* offline: keep the list we have */ }
 }
 
-/* ---------- test buttons ---------- */
-function setPreview(mode) {
-  document.querySelectorAll("#pv button").forEach(b => b.setAttribute("aria-pressed", b.dataset.pv === mode));
-  closeSheets(); touched();
-  PRODUCTS[0].status = mode === "sold" ? "sold" : "open";
-  isOpen = mode === "open" || mode === "sold";
-  angle = 0; vel = BASE;
-  buildItems(); setMode();
-  if (mode === "reveal") setTimeout(ignitionLaunch, 1200);
-  if (mode === "sold") { PRODUCTS[0].status = "open"; buildItems(); vel = 0; hold = true;
-    setTimeout(() => sellPiece(0), 900);
-    setTimeout(() => { hold = false; openProduct(PRODUCTS[0]); }, 4200); }
-}
-if (PREVIEW) {
-  $("#pv").hidden = false; document.body.classList.add("haspv");
-  $("#pv").addEventListener("click", e => { const b = e.target.closest("[data-pv]"); if (b) setPreview(b.dataset.pv); });
+/* ---------- opening ---------- */
+function opening() {
+  const root = document.documentElement; if (!root.classList.contains("opening")) return;
+  const c = $("#opening"), g = c.getContext("2d"), dpr = Math.min(2, devicePixelRatio || 1);
+  const W = c.width = innerWidth * dpr, H = c.height = innerHeight * dpr, im = new Image();
+  const end = () => { root.classList.remove("opening"); c.remove(); rest(); };
+  c.onclick = end; im.onerror = end;
+  im.onload = () => {
+    const iw = im.width, ih = im.height, red = document.createElement("canvas"); red.width = iw; red.height = ih;
+    const r = red.getContext("2d"); r.drawImage(im, 0, 0); r.globalCompositeOperation = "source-in"; r.fillStyle = "#c8101c"; r.fillRect(0, 0, iw, ih);
+    const s0 = Math.min(W * .34 / iw, H * .3 / ih), sp = Array.from({ length: 34 }, () => ({ x: Math.random() - .5, v: .25 + Math.random() * .6, d: Math.random() * 900, r: (.6 + Math.random() * 1.5) * dpr, w: Math.random() * 6 }));
+    const CX = 211, CY = 180;                       // deepest solid point of the flame: we fly through here
+    const A = 950, B = 1350, C = 2250; let t0 = 0;
+    const tick = t => {
+      t0 ||= t; const e = t - t0; if (e > C || !c.isConnected) return end();
+      g.globalCompositeOperation = "source-over"; g.globalAlpha = 1; g.fillStyle = "#000"; g.fillRect(0, 0, W, H);
+      const z = Math.max(0, (e - B) / (C - B)), s = s0 * Math.pow(70, z * z * (3 - 2 * z) * z ** .3) * (1 + .03 * Math.min(1, e / B));
+      const f = Math.min(1, z * 1.6), px = W / 2 + (CX - iw / 2) * s0 * (1 - f), py = H / 2 + (CY - ih / 2) * s0 * (1 - f);
+      const x = px - CX * s, y = py - CY * s;
+      if (e < A + 150) {                                    // catches from below, with an uneven burning edge
+        const k = Math.min(1, e / A), up = (1 - (1 - k) ** 2.2) * 1.12, top = y + ih * s * (1 - up);
+        g.save(); g.beginPath(); g.moveTo(x - 9, y + ih * s + 9);
+        for (let i = 0; i <= 24; i++) g.lineTo(x + iw * s * i / 24, top + Math.sin(i * 1.1 + e / 90) * 9 * dpr + Math.sin(i * 2.7 - e / 60) * 5 * dpr);
+        g.lineTo(x + iw * s + 9, y + ih * s + 9); g.clip(); g.drawImage(red, x, y, iw * s, ih * s); g.restore();
+      } else {
+        if (z > 0) { g.globalCompositeOperation = "destination-out"; g.globalAlpha = Math.min(1, z * 2.4); g.drawImage(red, x, y, iw * s, ih * s); g.globalCompositeOperation = "source-over"; }
+        g.globalAlpha = Math.max(0, 1 - z * 1.9); g.drawImage(red, x, y, iw * s, ih * s);
+      }
+      if (z < .5) for (const p of sp) { const q = (e - p.d) / 1500; if (q < 0 || q > 1) continue;
+        g.globalAlpha = (1 - q) * .9 * (1 - z * 2); g.fillStyle = q < .3 ? "#ff8a4a" : "#d2231b"; g.beginPath();
+        g.arc(W / 2 + p.x * iw * s0 * 1.1 + Math.sin(q * 5 + p.w) * 12 * dpr, H / 2 + ih * s0 * .5 - q * p.v * H * .62, p.r * (1 - q * .6), 0, 7); g.fill(); }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  im.src = "assets/img/flame.png";
 }
 
 /* ---------- start ---------- */
-addEventListener("resize", () => { drawSpray(); sizeEmbers(); sizeFlames(); sizeFuse(); });
-Promise.resolve().then(() => {
-  buildRings(); drawSpray(); sizeEmbers(); sizeFlames(); sizeFuse(); buildItems(); setMode(); tickClock();
-  setInterval(tickClock, 1000); requestAnimationFrame(frame);
-  syncProducts(true); setInterval(() => syncProducts(false), 30000);
-});
+$("#fires").innerHTML = Object.entries(TIERS).map(([k, v]) => `<div><b class="serif">${k}</b><span>${v}</span></div>`).join("");
+drawHero(); drawRows();
+document.fonts?.ready.then(fitNames); addEventListener("resize", fitNames);
+if (fromHash()) openPiece(fromHash(), null, false);
+{ const main = $("#piece.open #strip img") || $(".slide.on img"), wait = $$("#rows img,#gone img,#hero img,#piece img").filter(i => i !== main && i.getAttribute("src"));
+  const hold = wait.map(i => { const a = [i, i.getAttribute("src"), i.getAttribute("srcset")]; i.removeAttribute("srcset"); i.removeAttribute("src"); return a; });
+  let done = false; const go_ = () => { if (done) return; done = true; hold.forEach(([i, a, b]) => { if (b) i.setAttribute("srcset", b); i.setAttribute("src", a); }); };
+  if (!main || main.complete) go_(); else { main.addEventListener("load", go_); main.addEventListener("error", go_); setTimeout(go_, 4000); } }
+opening(); rest(); sync(); setInterval(sync, 30000);
+addEventListener("scroll", () => { $("#top").classList.toggle("solid", scrollY > innerHeight * .5); rest(); }, { passive: true });
+document.addEventListener("visibilitychange", rest);
+new IntersectionObserver(([e]) => { const v = $("#reel"); if (e.isIntersecting) { if (!v.src) { v.poster = v.dataset.poster; v.src = v.dataset.src; } if (!calm) v.play().catch(() => {}); } else v.pause(); }, { rootMargin: "200px 0px" }).observe($("#reel"));
 </script>
 </body>
 </html>
