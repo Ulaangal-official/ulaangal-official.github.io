@@ -519,10 +519,10 @@ const TIERS = { "Оч": "49,000₮", "Дөл": "69,000₮", "Гал": "99,000₮
    The page checks it every 30 seconds; a piece that turns "sold" burns away live.
    This list is only the fallback if that file can't be read. */
 const FITS = {
-  lighter: { t: "Том асаагуур багтана", s: "BIC Maxi хэмжээтэй", i: '<rect x="13" y="10" width="14" height="27" rx="3"/><path d="M15 10V5h10v5M19 3v2"/>' },
+  lighter: { t: "Асаагуур эсвэл Lipgloss багтана", s: "BIC Maxi хэмжээтэй, хоёулаа ижил", i: '<rect x="13" y="10" width="14" height="27" rx="3"/><path d="M15 10V5h10v5M19 3v2"/>' },
   round:   { t: "Дугуй уруулын будаг багтана", s: "Энгийн хэмжээтэй", i: '<rect x="14" y="19" width="12" height="18" rx="1"/><path d="M16 19v-8l8-5v13"/>' },
   square:  { t: "Том дөрвөлжин уруулын будаг багтана", s: "YSL", i: '<rect x="11" y="18" width="18" height="19"/><path d="M14 18v-8l12-4v12"/>' },
-  gloss:   { t: "Уруулын гялгар багтана", s: "Энгийн хэмжээтэй", i: '<rect x="15" y="17" width="10" height="20" rx="2"/><rect x="16" y="5" width="8" height="12" rx="4"/>' },
+  gloss:   { t: "Lipgloss эсвэл асаагуур багтана", s: "BIC Maxi хэмжээтэй, хоёулаа ижил", i: '<rect x="15" y="17" width="10" height="20" rx="2"/><rect x="16" y="5" width="8" height="12" rx="4"/>' },
 };
 const fitSvg = k => `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">${FITS[k].i}</svg>`;
 const PRODUCTS = [
@@ -1318,7 +1318,7 @@ function openProduct(p) {
   const ps = $("#p-story"), st = p.story || {};
   for (const k of ["mn", "en"]) { const box = ps.querySelector("." + k); box.replaceChildren(...(st[k] || []).map(t => { const e = document.createElement("p"); e.textContent = t; return e; })); }
   ps.hidden = !(st.mn && st.mn.length);
-  const pf = $("#p-fit"), fits = [].concat(p.fit || []).filter(k => FITS[k]); pf.hidden = !fits.length;
+  const pf = $("#p-fit"), fits = [].concat(p.fit || []).filter(k => FITS[k]).filter((k, _, a) => !(k === "gloss" && a.includes("lighter")));   // same size: one row pf.hidden = !fits.length;
   pf.innerHTML = fits.map(k => `<div class="frow">${fitSvg(k)}<span><b>${FITS[k].t}</b><small>${FITS[k].s} · таг нь дээрээсээ цухуйна</small></span></div>`).join("");
   const sp = $("#p-spec"), rows = [["Арьс", p.leather], ["Хавчаар", p.clip], ["Чимэглэл", p.studs]].filter(r => r[1]);
   sp.hidden = !rows.length; sp.innerHTML = rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v[0].toUpperCase() + v.slice(1)}</dd></div>`).join("");
