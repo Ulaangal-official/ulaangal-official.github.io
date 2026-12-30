@@ -219,6 +219,8 @@ footer a{display:inline-flex;min-height:44px;align-items:center;color:var(--crea
 .buy span{line-height:1.2;font-size:14px;color:var(--ash);white-space:nowrap}
 .buy strong{display:block;font-weight:500;font-size:23px;color:var(--cream)}
 .buy .btn{flex:1}
+.buy .msgr{flex:none;width:50px;padding:0}.msgr svg{width:26px;height:26px}
+.own .btn{margin:0 10px 10px 0}.terms a{color:var(--cream);text-decoration:underline;text-underline-offset:3px}
 .told{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 92px);z-index:60;transform:translate(-50%,12px);background:var(--cream);color:#160505;padding:10px 18px;border-radius:3px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;white-space:nowrap}
 .told.on{opacity:1;transform:translate(-50%,0)}
 .page .row{margin-top:48px}
@@ -371,12 +373,12 @@ footer{gap:20px}footer span{line-height:1.6}
         <li><b>3</b>Эхэлж төлсөн хүнийх болно.</li>
       </ol>
       <div class="fires" id="fires"></div>
-      <small>Улаанбаатарт хүргэлт үнэгүй.</small>
+      <small>Улаанбаатарт хүргэлт үнэгүй. Буцаалт байхгүй.</small>
     </div>
-    <div class="own">
+    <div class="own" id="own">
       <h3 class="serif">Өөрийн галаа захиал.</h3>
       <p>Өнгө, хэмжээ, дэгээгээ сонго. Чамд зориулж ганцхан ширхэг хийнэ. Үнэ, хугацааг DM-ээр тохирно.</p>
-      <a class="btn quiet" href="https://ig.me/m/ulaangal.official_" target="_blank" rel="noopener">Захиалга өгөх</a>
+      <a class="btn quiet" href="https://ig.me/m/ulaangal.official_" target="_blank" rel="noopener">Захиалга өгөх</a><a class="btn quiet" href="https://m.me/101316149500752" target="_blank" rel="noopener">Messenger-ээр</a>
     </div>
   </section>
 
@@ -401,7 +403,7 @@ footer{gap:20px}footer span{line-height:1.6}
       <button class="step prev" aria-label="Өмнөх зураг">‹</button><button class="step next" aria-label="Дараах зураг">›</button>
       <div class="minis" id="minis"></div></div>
     <div class="facts" id="facts"></div>
-    <div class="buy"><span id="p-tier"></span><a class="btn" id="p-dm" href="https://ig.me/m/ulaangal.official_" target="_blank" rel="noopener">Захиалах</a></div>
+    <div class="buy"><span id="p-tier"></span><a class="btn" id="p-dm" href="https://ig.me/m/ulaangal.official_" target="_blank" rel="noopener">Захиалах</a><a class="btn quiet msgr" id="p-fb" href="https://m.me/101316149500752" target="_blank" rel="noopener" aria-label="Messenger-ээр захиалах"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 2C6.4 2 2 6.1 2 11.6c0 2.9 1.2 5.4 3.1 7.1v3.1l2.9-1.6c1.2.4 2.6.6 4 .6 5.6 0 10-4.1 10-9.6S17.6 2 12 2Zm1 12.6-2.600-2.700-4.900 2.700 5.400-5.700 2.600 2.700 4.900-2.700Z"/></svg></a></div>
     <div id="more"></div>
     </div>
   </div>
@@ -565,7 +567,7 @@ function fill(p) {
     <p class="only">№${p.no}. Нэг л ширхэг. Дахин хийгдэхгүй.</p>
     <div class="fits">${fits.map(k => `<div><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">${FITS[k].i}</svg><span><b>${FITS[k].t}</b><small>${FITS[k].s}</small></span></div>`).join("")}</div>
     <dl>${spec.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(cap(v))}</dd></div>`).join("")}</dl>
-    <p class="terms">Шилжүүлэг + screenshot. Эхэлж төлсөн хүнийх болно. Улаанбаатарт хүргэлт үнэгүй.</p>`;
+    <p class="terms">Шилжүүлэг + screenshot. Эхэлж төлсөн хүнийх болно. Улаанбаатарт хүргэлт үнэгүй.<br>Буцаалт байхгүй. Харин <a href="#own" id="p-own">өөрийн галаа захиалж</a> болно.</p>`;
   $("#p-tier").innerHTML = `<strong>${TIERS[p.tier] || ""}</strong>${esc(p.tier)} цуврал`;
   msg = `Сайн байна уу. №${nn(p.no)} ${p.name} (${TIERS[p.tier]}) авъя.`;
   { const t = $("#p-copyt"); if (t) t.textContent = msg; }
@@ -664,7 +666,9 @@ async function copyMsg() {
   const c = $("#p-copyb"); if (c) { c.textContent = "Хууллаа"; setTimeout(() => { c.textContent = "Хуулах"; }, 4000); }
 }
 $("#p-dm").addEventListener("click", copyMsg);
+$("#p-fb").addEventListener("click", copyMsg);
 $("#facts").addEventListener("click", e => { if (e.target.closest("#p-copy")) copyMsg(); });
+$("#facts").addEventListener("click", e => { if (!e.target.closest("#p-own")) return; e.preventDefault(); invited = true; closePiece(); setTimeout(() => $("#own").scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" }), 450); });
 
 /* ---------- live sales ---------- */
 async function sync() {
