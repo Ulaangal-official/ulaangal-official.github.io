@@ -660,9 +660,10 @@ addEventListener("scroll", () => {
 }, { passive: true });
 
 /* the DM button also copies the ready message */
-async function copyMsg() {
+async function copyMsg(e) {
+  const to = e?.currentTarget?.id === "p-fb" ? "Messenger-т" : "DM-д";
   try { await navigator.clipboard.writeText(msg); } catch (_) { const t = document.createElement("textarea"); t.value = msg; document.body.append(t); t.select(); try { document.execCommand("copy"); } catch (_) {} t.remove(); }
-  const n = $("#told"); n.textContent = "Хууллаа. DM-д паст хий."; n.classList.add("on"); setTimeout(() => n.classList.remove("on"), 4000);
+  const n = $("#told"); n.textContent = `Хууллаа. ${to} паст хий.`; n.classList.add("on"); setTimeout(() => n.classList.remove("on"), 4000);
   const c = $("#p-copyb"); if (c) { c.textContent = "Хууллаа"; setTimeout(() => { c.textContent = "Хуулах"; }, 4000); }
 }
 $("#p-dm").addEventListener("click", copyMsg);
